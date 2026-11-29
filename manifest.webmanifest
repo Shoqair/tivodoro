@@ -6,19 +6,18 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
   "background_color": "#c9402c",
   "theme_color": "#c9402c",
   "lang": "ar",
   "dir": "auto",
   "categories": ["productivity", "utilities"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "screenshots/timer.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Timer and tasks" },
-    { "src": "screenshots/reports.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Focus reports" }
+    { "src": "timer.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Timer and tasks" },
+    { "src": "reports.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Focus reports" }
   ]
 }

@@ -1,8 +1,8 @@
-const CACHE='tivodoro-v1.0.0';
+const CACHE='tivodoro-v1.0.2';
 const ASSETS=['./','index.html','privacy.html','manifest.webmanifest',
-'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/favicon-48.png','icons/apple-touch-icon.png',
-'fonts/plex-ar-400.woff2','fonts/plex-ar-500.woff2','fonts/plex-ar-700.woff2','fonts/plex-la-400.woff2','fonts/plex-la-500.woff2','fonts/plex-la-700.woff2',
-'fonts/readex-300.woff2','fonts/readex-500.woff2','fonts/readex-700.woff2'];
+'icon-192.png','icon-512.png','maskable-512.png','favicon-48.png','apple-touch-icon.png',
+'plex-ar-400.woff2','plex-ar-500.woff2','plex-ar-700.woff2','plex-la-400.woff2','plex-la-500.woff2','plex-la-700.woff2',
+'readex-300.woff2','readex-500.woff2','readex-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
