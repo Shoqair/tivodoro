@@ -213,6 +213,23 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .btn:disabled{opacity:.45;cursor:default}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .foot{color:var(--mute);font-size:13px;margin-top:30px}.foot a{color:inherit}
+.cmenu{position:fixed;z-index:40;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:6px}
+.cmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;text-align:start;min-height:36px;font-size:14px}
+.cmenu button:hover,.cmenu button:focus-visible{background:var(--hover);outline:none}
+.cmenu .dng{color:#c21d1d}
+.cmenu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.cmenu .sw{display:flex;gap:6px;flex-wrap:wrap;padding:4px 10px 8px}
+.cmenu .sw button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;flex:none}
+.cmenu .sw button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.cmenu .sw label{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--mute);position:relative;cursor:pointer;display:grid;place-content:center;color:var(--mute);font-size:14px;line-height:1}
+.cmenu .sw input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}
+.cmenu .lbl{font-size:12px;color:var(--mute);padding:4px 10px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.35);display:grid;place-content:center;padding:16px}
+.modal>div{background:var(--card);border-radius:14px;padding:20px;width:min(420px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 6px;font-size:17px}.modal p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.modal .mb{display:grid;gap:8px}
+.modal .mb button{min-height:42px;border:1px solid var(--line);font-weight:500}
+.modal .mb .dng{background:#c21d1d;color:#fff;border-color:#c21d1d}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:92vw}
 .toast button{color:var(--bg);text-decoration:underline;min-height:30px}
 @media(max-width:1100px){.detail{position:fixed;inset-block:48px 0;inset-inline-end:0;z-index:12;box-shadow:0 0 40px rgba(0,0,0,.2);max-width:92vw}}
@@ -245,6 +262,11 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-pal" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.2-1.7-.4-1 .2-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></symbol>
+<symbol id="i-checks" viewBox="0 0 24 24"><path d="M3 12.5l4 4 8-9M13 16.5l1 1 8-9"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-min" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
 </svg>
@@ -283,6 +305,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
   <div class="fctl"><button class="go" id="go"></button><button id="reset" data-i18n="reset"></button><button id="skip" data-i18n="skip"></button></div>
   <div class="cycle" id="cycle"></div>
 </div>
+<div class="cmenu" id="cmenu" hidden role="menu"></div><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><input type="file" id="ctxImg" accept="image/*" hidden>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo" hidden data-i18n="undo"></button></div>
 <script>
 {
@@ -297,7 +320,7 @@ today:'اليوم',tomorrow:'بكرة',week:'هذا الأسبوع',planned:'ا�
 estTime:'الوقت المتوقع',toDo:'مهام متبقية',elapsed:'الوقت المنقضي',doneCnt:'مهام منجزة',addTo:'أضف مهمة إلى «{p}» واضغط Enter',addPlain:'أضف مهمة واضغط Enter',showDone:'إظهار المنجزة',hideDone:'إخفاء المنجزة',
 empty:'مفيش مهام هنا — اكتب أول مهمة في الشريط اللي فوق',pick:'اختار مهمة وابدأ',focusNoTask:'تركيز بدون مهمة محددة',breakNow:'وقت راحة — قوم اتحرك شوية',
 pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',notesL:'الملاحظات:',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
-delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',addImg:'إضافة صورة للمشروع',chgImg:'تغيير صورة المشروع',rmImg:'إزالة الصورة',badImg:'مقدرتش أقرا الصورة دي، جرّب صورة تانية',
+delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',addImg:'إضافة صورة للمشروع',cRename:'إعادة تسمية',cColor:'اللون',cCustom:'لون مخصص',cUp:'نقل لأعلى',cDown:'نقل لأسفل',cAllDone:'تعليم كل المهام كمنجزة',cDel:'حذف المشروع',dTitle:'حذف «{p}»؟',dBody:'المشروع ده فيه {n} مهمة. تحب تعمل إيه فيهم؟',dBody0:'المشروع ده مفيهوش مهام.',dMove:'انقل المهام لـ «{p}» واحذف المشروع',dAll:'احذف المشروع ومهامه',dOnly:'احذف المشروع',allDoneT:'اتعلّمت {n} مهام كمنجزة',projDeleted:'اتحذف المشروع',lastProj:'لازم يفضل مشروع واحد على الأقل',chgImg:'تغيير صورة المشروع',rmImg:'إزالة الصورة',badImg:'مقدرتش أقرا الصورة دي، جرّب صورة تانية',
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
 projects:'المشاريع',del:'حذف',color:'لون',projName:'اسم المشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',
@@ -307,7 +330,7 @@ today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
 empty:'No tasks here — type your first one in the bar above',pick:'Pick a task and start',focusNoTask:'Focusing without a task',breakNow:'Break time — stand up and stretch',
 pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',notesL:'Notes:',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
-delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',addImg:'Add project picture',chgImg:'Change project picture',rmImg:'Remove picture',badImg:"Couldn't read that image, try another one",
+delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',addImg:'Add project picture',cRename:'Rename',cColor:'Colour',cCustom:'Custom colour',cUp:'Move up',cDown:'Move down',cAllDone:'Mark all tasks completed',cDel:'Delete project',dTitle:'Delete "{p}"?',dBody:'This project has {n} tasks. What should happen to them?',dBody0:'This project has no tasks.',dMove:'Move tasks to "{p}" and delete the project',dAll:'Delete the project and its tasks',dOnly:'Delete project',allDoneT:'{n} tasks marked completed',projDeleted:'Project deleted',lastProj:'At least one project has to stay',chgImg:'Change project picture',rmImg:'Remove picture',badImg:"Couldn't read that image, try another one",
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
 projects:'Projects',del:'Delete',color:'Colour',projName:'Project name',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',
@@ -353,6 +376,53 @@ function renderNav(){
   if(!$('#addpF'))$('#addp').innerHTML=`<button id="addpBtn">${ic('plus')}<span>${esc(t('addProject'))}</span></button>`;
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+/* project context menu */
+let ctxP=null;
+const SW=['#8a7b72','#c9402c','#e08a2e','#d4b106','#2e9e57','#23857b','#2a86c9','#3463a8','#7a4fb5','#b5487a'];
+$('#nav').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-go^="p:"]');if(!b)return;e.preventDefault();
+  const r=b.getBoundingClientRect();openCtx(b.dataset.go.slice(2),e.clientX||r.left+20,e.clientY||r.bottom)});
+function openCtx(id,x,y){
+  const p=state.projects.find(q=>q.id===id);if(!p)return;ctxP=id;const i=state.projects.indexOf(p),m=$('#cmenu'),open=state.tasks.filter(t0=>t0.pid===id&&!t0.completed).length;
+  const it=(a,icn,lab,cls='',dis=false)=>`<button role="menuitem" data-c="${a}" class="${cls}"${dis?' disabled style="opacity:.45"':''}>${ic(icn)}<span>${esc(lab)}</span></button>`;
+  m.innerHTML=`<div class="lbl">${esc(p.name)}</div>${it('rename','pen',t('cRename'))}${it('img','img',p.img?t('chgImg'):t('addImg'))}${p.img?it('rmimg','x',t('rmImg')):''}
+  <div class="lbl">${esc(t('cColor'))}</div><div class="sw">${SW.map(c=>`<button role="menuitemradio" data-col="${c}" class="${c===p.color?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')}<label title="${esc(t('cCustom'))}">+<input type="color" id="ctxCol" value="${esc(p.color)}" aria-label="${esc(t('cCustom'))}"></label></div>
+  <hr>${it('up','up',t('cUp'),'',i===0)}${it('down','dn',t('cDown'),'',i===state.projects.length-1)}${it('alldone','checks',t('cAllDone'),'',!open)}<hr>${it('del','trash',t('cDel'),'dng')}`;
+  m.hidden=false;const W=m.offsetWidth,H=m.offsetHeight;m.style.left=Math.max(6,Math.min(x,innerWidth-W-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-H-6))+'px';
+  m.querySelector('button:not([disabled])')?.focus();
+}
+function closeCtx(){$('#cmenu').hidden=true;ctxP=null}
+$('#cmenu').addEventListener('click',e=>{const p=state.projects.find(q=>q.id===ctxP);if(!p)return closeCtx();
+  const col=e.target.closest('[data-col]');if(col){p.color=col.dataset.col;save();renderAll();openCtxAgain(p);return}
+  const a=e.target.closest('[data-c]')?.dataset.c;if(!a)return;const i=state.projects.indexOf(p);
+  if(a==='rename'){closeCtx();const el=$(`#nav [data-go="p:${CSS.escape(p.id)}"] .n`);if(el)editInline(el,v=>{if(v)p.name=v;save();renderAll()});return}
+  if(a==='img'){closeCtx();$('#ctxImg').dataset.p=p.id;$('#ctxImg').click();return}
+  if(a==='rmimg'){closeCtx();const old=p.img;delete p.img;save();renderAll();toast(t('rmImg'),()=>{p.img=old;save();renderAll()});return}
+  if(a==='up'&&i>0){state.projects.splice(i,1);state.projects.splice(i-1,0,p)}
+  else if(a==='down'&&i<state.projects.length-1){state.projects.splice(i,1);state.projects.splice(i+1,0,p)}
+  else if(a==='alldone'){const ts=state.tasks.filter(x=>x.pid===p.id&&!x.completed),now=Date.now();ts.forEach(x=>{x.completed=true;x.completedAt=now});closeCtx();save();renderAll();toast(t('allDoneT',{n:ts.length}),()=>{ts.forEach(x=>{x.completed=false;x.completedAt=0});save();renderAll()});return}
+  else if(a==='del'){closeCtx();askDelete(p);return}
+  else return;
+  save();renderAll();openCtxAgain(p)});
+function openCtxAgain(p){const m=$('#cmenu');openCtx(p.id,parseFloat(m.style.left),parseFloat(m.style.top))}
+$('#cmenu').addEventListener('input',e=>{if(e.target.id!=='ctxCol')return;const p=state.projects.find(q=>q.id===ctxP);if(!p)return;p.color=e.target.value;save();renderNav();renderCenter()});
+$('#cmenu').addEventListener('keydown',e=>{const bs=[...$('#cmenu').querySelectorAll('[data-c]:not([disabled])')],k=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(k+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length]?.focus()}else if(e.key==='Escape'){e.stopPropagation();closeCtx()}else if(e.key==='Tab')closeCtx()});
+document.addEventListener('pointerdown',e=>{if(!$('#cmenu').hidden&&!e.target.closest('#cmenu'))closeCtx()},true);
+window.addEventListener('blur',()=>{if(document.activeElement?.id!=='ctxCol')closeCtx()});window.addEventListener('resize',closeCtx);$('#nav').addEventListener('scroll',closeCtx);
+$('#ctxImg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const p=state.projects.find(q=>q.id===e.target.dataset.p);if(!f||!p)return;try{p.img=await shrink(f,128);save();renderAll()}catch(err){toast(t('badImg'))}});
+function askDelete(p){
+  if(state.projects.length<2){toast(t('lastProj'));return}
+  const ts=state.tasks.filter(x=>x.pid===p.id),to=state.projects.find(q=>q.id!==p.id),md=$('#modal');
+  md.innerHTML=`<div><h3>${esc(t('dTitle',{p:p.name}))}</h3><p>${esc(ts.length?t('dBody',{n:ts.length}):t('dBody0'))}</p><div class="mb">${ts.length?`<button data-d="move">${esc(t('dMove',{p:to.name}))}</button><button data-d="all" class="dng">${esc(t('dAll'))}</button>`:`<button data-d="all" class="dng">${esc(t('dOnly'))}</button>`}<button data-d="cancel">${esc(t('cancel'))}</button></div></div>`;
+  md.hidden=false;md.querySelector('[data-d=cancel]').focus();
+  md.onclick=ev=>{const d=ev.target.closest('[data-d]')?.dataset.d;if(!d&&ev.target!==md)return;md.hidden=true;md.onclick=null;if(!d||d==='cancel')return;
+    const i=state.projects.indexOf(p),snapT=state.tasks.slice(),moved=[],tid=T().tid;
+    state.projects.splice(i,1);
+    if(d==='move')ts.forEach(x=>{x.pid=to.id;moved.push(x)});else{state.tasks=state.tasks.filter(x=>x.pid!==p.id);if(ts.some(x=>x.id===tid)&&!T().running)T().tid=null;if(sel&&ts.some(x=>x.id===sel))closeDetail()}
+    if(U().view==='p:'+p.id)U().view=d==='move'?'p:'+to.id:'tasks';
+    save();renderAll();toast(t('projDeleted'),()=>{state.projects.splice(i,0,p);if(d==='move')moved.forEach(x=>x.pid=p.id);else state.tasks=snapT;T().tid=T().tid||tid;U().view='p:'+p.id;save();renderAll()})};
+  md.onkeydown=ev=>{if(ev.key==='Escape'){ev.stopPropagation();md.hidden=true}};
+}
 const closeAddP=()=>{$('#addp').innerHTML='';renderNav()};
 $('#addp').addEventListener('click',e=>{
   if(e.target.closest('#addpBtn')){$('#addp').innerHTML=`<form id="addpF"><input id="pn" placeholder="${esc(t('newProj'))}" aria-label="${esc(t('projName'))}" required><button type="button" id="addpX" aria-label="${esc(t('close'))}">${ic('x')}</button></form>`;$('#pn').focus()}
@@ -378,7 +448,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.3.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.0</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -589,7 +659,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.3.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.0</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
