@@ -144,6 +144,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .sub .chk{width:17px;height:17px}
 .addsub{display:flex;align-items:center;gap:8px;color:var(--mute);padding:4px 0}
 .addsub input{flex:1;border:0;background:none;padding:8px 4px}
+.nlab{display:block;padding-top:12px;font-size:13px;font-weight:500;color:var(--mute)}
+.nlab+.note{padding-top:4px}
 .note{width:100%;border:0;background:none;resize:vertical;min-height:120px;padding:12px 2px}
 .df{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 .df span{flex:1;text-align:center}
@@ -279,7 +281,7 @@ ar:{focus:'تركيز',short:'راحة قصيرة',long:'راحة طويلة',st
 today:'اليوم',tomorrow:'بكرة',week:'هذا الأسبوع',planned:'المخطط لها',completed:'المنجزة',tasks:'كل المهام',addProject:'إضافة مشروع',newProj:'اسم المشروع ثم Enter',
 estTime:'الوقت المتوقع',toDo:'مهام متبقية',elapsed:'الوقت المنقضي',doneCnt:'مهام منجزة',addTo:'أضف مهمة إلى «{p}» واضغط Enter',addPlain:'أضف مهمة واضغط Enter',showDone:'إظهار المنجزة',hideDone:'إخفاء المنجزة',
 empty:'مفيش مهام هنا — اكتب أول مهمة في الشريط اللي فوق',pick:'اختار مهمة وابدأ',focusNoTask:'تركيز بدون مهمة محددة',breakNow:'وقت راحة — قوم اتحرك شوية',
-pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
+pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',notesL:'الملاحظات:',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
 delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
@@ -289,7 +291,7 @@ en:{focus:'Focus',short:'Short break',long:'Long break',start:'Start',pause:'Pau
 today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'Completed',tasks:'Tasks',addProject:'Add Project',newProj:'Project name, then Enter',
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
 empty:'No tasks here — type your first one in the bar above',pick:'Pick a task and start',focusNoTask:'Focusing without a task',breakNow:'Break time — stand up and stretch',
-pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
+pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',notesL:'Notes:',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
 delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
@@ -361,7 +363,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.3</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -425,7 +427,7 @@ function renderDetail(){
    <div class="fld">${ic('flag')}<span>${esc(t('priority'))}</span><div class="v"><select id="dPri" aria-label="${esc(t('priority'))}">${t('pri').map((n,i)=>`<option value="${i}"${i===x.pri?' selected':''}>${esc(n)}</option>`).join('')}</select></div></div>
    <div class="subs">${x.subs.map(s=>`<div class="sub${s.done?' done':''}" data-s="${esc(s.id)}"><button class="chk${s.done?' on':''}" data-a="subT" aria-label="${esc(t('doneT'))}">${s.done?ic('check'):''}</button><input type="text" value="${esc(s.title)}" data-a="subE" aria-label="${esc(t('addSub'))}"><button class="clr" data-a="subD" aria-label="${esc(t('del'))}">${ic('x')}</button></div>`).join('')}
     <form class="addsub" id="subF">${ic('plus')}<input id="subIn" autocomplete="off" placeholder="${esc(t('addSub'))}" aria-label="${esc(t('addSub'))}"></form></div>
-   <textarea class="note" id="dNote" placeholder="${esc(t('note'))}" aria-label="${esc(t('note'))}">${esc(x.note)}</textarea>
+   <label class="nlab" id="nlab" for="dNote"${x.note.trim()?'':' hidden'}>${esc(t('notesL'))}</label><textarea class="note" id="dNote" placeholder="${esc(t('note'))}" aria-label="${esc(t('note'))}">${esc(x.note)}</textarea>
   </div>
   <div class="df"><button class="ib" data-a="close" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">${ic('chev','flip')}</button><span>${esc(t('createdOn',{d:new Date(x.created).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}))}</span><button class="ib" data-a="delete" aria-label="${esc(t('delTask'))}" title="${esc(t('delTask'))}">${ic('trash')}</button></div>`;
   fitTitle();
@@ -481,7 +483,7 @@ D.addEventListener('change',e=>{const x=task(sel);if(!x)return;const id=e.target
   else if(id==='dNote'){x.note=e.target.value;save();return}
   else return;
   save();renderAll()});
-D.addEventListener('input',e=>{const x=task(sel);if(!x)return;if(e.target.id==='dNote'){x.note=e.target.value;save()}if(e.target.id==='dTitle')fitTitle()});
+D.addEventListener('input',e=>{const x=task(sel);if(!x)return;if(e.target.id==='dNote'){x.note=e.target.value;$('#nlab').hidden=!x.note.trim();save()}if(e.target.id==='dTitle')fitTitle()});
 D.addEventListener('keydown',e=>{if(e.target.id==='dTitle'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 D.addEventListener('submit',e=>{e.preventDefault();const x=task(sel);const v=$('#subIn').value.trim();if(!x||!v)return;x.subs.push({id:uid(),title:v,done:false});$('#subIn').value='';$('#subIn').blur();save();renderAll();$('#subIn')?.focus()});
 
@@ -564,7 +566,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.3</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
