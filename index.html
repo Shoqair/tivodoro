@@ -50,6 +50,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .si:hover{background:var(--hover)}.si[aria-current=true]{background:var(--sel);font-weight:500}
 .si .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .si .c{color:var(--mute);font-size:13px}
+.si[draggable=true]{cursor:pointer}
+.si.dragging{opacity:.4}
+.si.db{box-shadow:inset 0 2px 0 var(--red)}.si.da{box-shadow:inset 0 -2px 0 var(--red)}
 .si .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-inline:4px}
 .c-today{color:#2e9e57}.c-tom{color:#e08a2e}.c-week{color:#7a4fb5}.c-plan{color:#3463a8}.c-done{color:#8a7a70}.c-all{color:#2a86c9}
 .sep{height:1px;background:var(--line);margin:10px 6px}
@@ -369,13 +372,25 @@ function go(v){U().view=v;save();$('#side').classList.remove('open');renderAll()
 
 function renderNav(){
   const v=U().view;
-  const item=(key,label,icon,cls,cnt,dot)=>`<button class="si" data-go="${esc(key)}" aria-current="${v===key}">${dot?(dot.startsWith('data:image/')?`<img class="pimg" src="${esc(dot)}" alt="">`:`<i class="dot" style="background:${esc(dot)}"></i>`):ic(icon,cls)}<span class="n">${esc(label)}</span><span class="c dig">${cnt}</span></button>`;
+  const item=(key,label,icon,cls,cnt,dot)=>`<button class="si" data-go="${esc(key)}" aria-current="${v===key}"${key.startsWith('p:')?' draggable="true"':''}>${dot?(dot.startsWith('data:image/')?`<img class="pimg" src="${esc(dot)}" alt="">`:`<i class="dot" style="background:${esc(dot)}"></i>`):ic(icon,cls)}<span class="n">${esc(label)}</span><span class="c dig">${cnt}</span></button>`;
   let h=Object.entries(SMART).map(([k,s])=>item(k,t(k),s.ic,s.c,k==='completed'?viewTasks(k).length:viewTasks(k).filter(x=>!x.completed).length)).join('');
   h+='<div class="sep"></div>'+state.projects.map(p=>item('p:'+p.id,p.name,'','',state.tasks.filter(x=>x.pid===p.id&&!x.completed).length,p.img||p.color)).join('');
   $('#nav').innerHTML=h;
   if(!$('#addpF'))$('#addp').innerHTML=`<button id="addpBtn">${ic('plus')}<span>${esc(t('addProject'))}</span></button>`;
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+/* drag to reorder projects */
+let dragId=null;
+const N=$('#nav'),clearDrop=()=>$$('#nav .db,#nav .da').forEach(x=>x.classList.remove('db','da'));
+N.addEventListener('dragstart',e=>{const b=e.target.closest('[data-go^="p:"]');if(!b)return;dragId=b.dataset.go.slice(2);closeCtx();e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(err){}b.classList.add('dragging')});
+N.addEventListener('dragover',e=>{if(!dragId)return;const b=e.target.closest('[data-go^="p:"]');if(!b)return;e.preventDefault();e.dataTransfer.dropEffect='move';clearDrop();
+  if(b.dataset.go.slice(2)===dragId)return;const r=b.getBoundingClientRect();b.classList.add(e.clientY<r.top+r.height/2?'db':'da')});
+N.addEventListener('drop',e=>{if(!dragId)return;const b=e.target.closest('[data-go^="p:"]');e.preventDefault();
+  if(b){const tid=b.dataset.go.slice(2);if(tid!==dragId){const r=b.getBoundingClientRect(),after=e.clientY>=r.top+r.height/2,P=state.projects,p=P.find(x=>x.id===dragId);
+    P.splice(P.indexOf(p),1);let k=P.findIndex(x=>x.id===tid)+(after?1:0);P.splice(k,0,p);save()}}
+  dragId=null;clearDrop();renderNav()});
+N.addEventListener('dragend',()=>{dragId=null;clearDrop();$$('#nav .dragging').forEach(x=>x.classList.remove('dragging'))});
+N.addEventListener('dragleave',e=>{if(!N.contains(e.relatedTarget))clearDrop()});
 /* project context menu */
 let ctxP=null;
 const SW=['#8a7b72','#c9402c','#e08a2e','#d4b106','#2e9e57','#23857b','#2a86c9','#3463a8','#7a4fb5','#b5487a'];
@@ -448,7 +463,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.1</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -659,7 +674,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.1</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
