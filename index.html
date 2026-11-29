@@ -60,6 +60,16 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .center{overflow:auto;padding:22px clamp(14px,3vw,36px) 110px;min-height:0}
 .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .head h1{font-size:24px;margin:0;line-height:1.3;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.pav{position:relative;width:44px;height:44px;flex:none}
+.pav>button{width:44px;height:44px;border-radius:50%;padding:0;overflow:hidden;display:grid;place-content:center;border:1.5px dashed var(--mute);color:var(--mute)}
+.pav>button:hover{border-color:var(--red);color:var(--red);background:var(--hover)}
+.pav>button.has{border:0}
+.pav>button img{width:44px;height:44px;object-fit:cover;display:block}
+.pav .rm{position:absolute;top:-4px;inset-inline-end:-4px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-content:center;padding:0}
+.pav .rm svg{width:12px;height:12px;stroke-width:2.6}
+.pav:hover .rm,.pav .rm:focus-visible{display:grid}
+.si .pimg{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;margin-inline:-2px}
+.ptag .pimg{width:14px;height:14px;border-radius:50%;object-fit:cover}
 .head h1.ed{cursor:text}.head h1.ed:hover{background:var(--hover)}
 [contenteditable=true],[contenteditable=plaintext-only]{background:var(--hover);outline:1px solid var(--red)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 6px;margin-bottom:14px;text-align:center}
@@ -234,6 +244,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-min" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
 </svg>
@@ -286,7 +297,7 @@ today:'اليوم',tomorrow:'بكرة',week:'هذا الأسبوع',planned:'ا�
 estTime:'الوقت المتوقع',toDo:'مهام متبقية',elapsed:'الوقت المنقضي',doneCnt:'مهام منجزة',addTo:'أضف مهمة إلى «{p}» واضغط Enter',addPlain:'أضف مهمة واضغط Enter',showDone:'إظهار المنجزة',hideDone:'إخفاء المنجزة',
 empty:'مفيش مهام هنا — اكتب أول مهمة في الشريط اللي فوق',pick:'اختار مهمة وابدأ',focusNoTask:'تركيز بدون مهمة محددة',breakNow:'وقت راحة — قوم اتحرك شوية',
 pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',notesL:'الملاحظات:',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
-delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',
+delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',addImg:'إضافة صورة للمشروع',chgImg:'تغيير صورة المشروع',rmImg:'إزالة الصورة',badImg:'مقدرتش أقرا الصورة دي، جرّب صورة تانية',
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
 projects:'المشاريع',del:'حذف',color:'لون',projName:'اسم المشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',
@@ -296,7 +307,7 @@ today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
 empty:'No tasks here — type your first one in the bar above',pick:'Pick a task and start',focusNoTask:'Focusing without a task',breakNow:'Break time — stand up and stretch',
 pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',notesL:'Notes:',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
-delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',
+delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',addImg:'Add project picture',chgImg:'Change project picture',rmImg:'Remove picture',badImg:"Couldn't read that image, try another one",
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
 projects:'Projects',del:'Delete',color:'Colour',projName:'Project name',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',
@@ -335,9 +346,9 @@ function go(v){U().view=v;save();$('#side').classList.remove('open');renderAll()
 
 function renderNav(){
   const v=U().view;
-  const item=(key,label,icon,cls,cnt,dot)=>`<button class="si" data-go="${esc(key)}" aria-current="${v===key}">${dot?`<i class="dot" style="background:${esc(dot)}"></i>`:ic(icon,cls)}<span class="n">${esc(label)}</span><span class="c dig">${cnt}</span></button>`;
+  const item=(key,label,icon,cls,cnt,dot)=>`<button class="si" data-go="${esc(key)}" aria-current="${v===key}">${dot?(dot.startsWith('data:image/')?`<img class="pimg" src="${esc(dot)}" alt="">`:`<i class="dot" style="background:${esc(dot)}"></i>`):ic(icon,cls)}<span class="n">${esc(label)}</span><span class="c dig">${cnt}</span></button>`;
   let h=Object.entries(SMART).map(([k,s])=>item(k,t(k),s.ic,s.c,k==='completed'?viewTasks(k).length:viewTasks(k).filter(x=>!x.completed).length)).join('');
-  h+='<div class="sep"></div>'+state.projects.map(p=>item('p:'+p.id,p.name,'','',state.tasks.filter(x=>x.pid===p.id&&!x.completed).length,p.color)).join('');
+  h+='<div class="sep"></div>'+state.projects.map(p=>item('p:'+p.id,p.name,'','',state.tasks.filter(x=>x.pid===p.id&&!x.completed).length,p.img||p.color)).join('');
   $('#nav').innerHTML=h;
   if(!$('#addpF'))$('#addp').innerHTML=`<button id="addpBtn">${ic('plus')}<span>${esc(t('addProject'))}</span></button>`;
 }
@@ -362,12 +373,12 @@ function renderCenter(){
   const elM=state.sessions.filter(s=>ids.has(s.tid)).reduce((a,s)=>a+s.min,0);
   const big=m=>m<60?`${Math.round(m)}<small>${t('m')}</small>`:`${+(m/60).toFixed(1)}<small>${t('h')}</small>`;
   const showList=v==='completed'?done:open;
-  c.innerHTML=`<div class="head"><h1 id="ptitle"${isP?` class="ed" title="${esc(t('renameHint'))}"`:''}>${esc(isP?p.name:t(v))}</h1></div>
+  c.innerHTML=`<div class="head">${isP?`<div class="pav"><button id="pimgBtn" class="${p.img?'has':''}" title="${esc(p.img?t('chgImg'):t('addImg'))}" aria-label="${esc(p.img?t('chgImg'):t('addImg'))}">${p.img?`<img src="${esc(p.img)}" alt="">`:ic('img')}</button>${p.img?`<button class="rm" id="pimgRm" title="${esc(t('rmImg'))}" aria-label="${esc(t('rmImg'))}">${ic('x')}</button>`:''}<input type="file" id="pimgF" accept="image/*" hidden></div>`:''}<h1 id="ptitle"${isP?` class="ed" title="${esc(t('renameHint'))}"`:''}>${esc(isP?p.name:t(v))}</h1></div>
   <div class="stats"><div><b class="dig">${big(estM)}</b><span>${esc(t('estTime'))}</span></div><div><b class="dig">${open.length}</b><span>${esc(t('toDo'))}</span></div><div><b class="dig">${big(elM)}</b><span>${esc(t('elapsed'))}</span></div><div><b class="dig">${done.length}</b><span>${esc(t('doneCnt'))}</span></div></div>
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.5</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.3.0</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -378,7 +389,7 @@ function rowHTML(x){
   <button class="chk p${x.pri}${x.completed?' on':''}" data-a="toggle" aria-label="${esc(t('doneT'))}">${x.completed?ic('check'):''}</button>
   ${x.completed?'':`<button class="play${run?' run':''}" data-a="play" aria-label="${esc(run?t('pause'):t('start'))}" title="${esc(run?t('pause'):t('start'))}"><svg><use href="#i-${run?'pause':'play'}"/></svg></button>`}
   <span class="tt" data-a="title" title="${esc(t('renameHint'))}">${esc(x.title)}</span><span class="fill"></span>
-  <span class="meta">${!U().view.startsWith('p:')?`<span class="ptag"><i class="pdot" style="background:${esc(p.color)}"></i>${esc(p.name)}</span>`:''}${x.subs.length?`<span class="dig ltr">${x.subs.filter(s=>s.done).length}/${x.subs.length}</span>`:''}<span class="mp">${pips}</span>${x.due?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}</span></div>`;
+  <span class="meta">${!U().view.startsWith('p:')?`<span class="ptag">${p.img?`<img class="pimg" src="${esc(p.img)}" alt="">`:`<i class="pdot" style="background:${esc(p.color)}"></i>`}${esc(p.name)}</span>`:''}${x.subs.length?`<span class="dig ltr">${x.subs.filter(s=>s.done).length}/${x.subs.length}</span>`:''}<span class="mp">${pips}</span>${x.due?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}</span></div>`;
 }
 const C=$('#center');
 C.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();const title=$('#at').value.trim();if(!title)return;
@@ -389,6 +400,8 @@ C.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault(
 C.addEventListener('click',e=>{
   const eb=e.target.closest('[data-e]');if(eb){const n=+eb.dataset.e;newEst=(n===newEst&&n<=5&&n>1)?n-1:Math.min(20,n);renderToms();return}
   if(e.target.closest('#tgDone')){U().showDone=!U().showDone;save();renderCenter();return}
+  if(e.target.closest('#pimgBtn')){$('#pimgF').click();return}
+  if(e.target.closest('#pimgRm')){const p=state.projects.find(x=>x.id===U().view.slice(2));if(p){const old=p.img;delete p.img;save();renderAll();toast(t('rmImg'),()=>{p.img=old;save();renderAll()})}return}
   const h=e.target.closest('#ptitle.ed');if(h){if(!h.isContentEditable){const pid=U().view.slice(2);editInline(h,v=>{const p=state.projects.find(x=>x.id===pid);if(p&&v)p.name=v;save();renderAll()})}return}
   const row=e.target.closest('.row');if(!row)return;const x=task(row.dataset.id);if(!x)return;
   const a=e.target.closest('[data-a]')?.dataset.a;
@@ -397,7 +410,13 @@ C.addEventListener('click',e=>{
   if(a==='title'){const el=e.target.closest('.tt');if(el.isContentEditable)return;editInline(el,v=>{if(v)x.title=v;save();renderAll()});return}
   openDetail(x.id);
 });
-C.addEventListener('change',e=>{if(e.target.id==='ad'){newDue=e.target.value;e.target.closest('.datebtn').classList.toggle('set',!!newDue)}});
+C.addEventListener('change',async e=>{if(e.target.id==='pimgF'){const f=e.target.files[0];e.target.value='';const p=state.projects.find(x=>x.id===U().view.slice(2));if(!f||!p)return;
+    try{p.img=await shrink(f,128);save();renderAll()}catch(err){toast(t('badImg'))}return}
+  if(e.target.id==='ad'){newDue=e.target.value;e.target.closest('.datebtn').classList.toggle('set',!!newDue)}});
+function shrink(file,size){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),m=Math.min(im.naturalWidth,im.naturalHeight);if(!m){URL.revokeObjectURL(u);return rej()}
+    g.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,size,size);URL.revokeObjectURL(u);let d=c.toDataURL('image/webp',.85);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/jpeg',.85);res(d)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 function editInline(el,done){
   const old=el.textContent;el.setAttribute('contenteditable','plaintext-only');if(!el.isContentEditable)el.setAttribute('contenteditable','true');el.focus();
   const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);
@@ -570,7 +589,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.5</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.3.0</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
