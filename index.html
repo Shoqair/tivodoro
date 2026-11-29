@@ -171,6 +171,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mini .mb2{width:30px;height:30px;display:grid;place-content:center;color:rgba(255,255,255,.75);padding:0;flex:none;border-radius:8px}
 .mini .mb2:hover{background:rgba(255,255,255,.12);color:#fff}
 .mini .mb2 svg{width:16px;height:16px}
+:root[dir=ltr] body.minihid .center,:root[dir=ltr] body.minihid .detail{margin-bottom:96px}
+:root[dir=rtl] body.minihid .side{margin-bottom:96px}
+@media(max-width:1100px){:root[dir=ltr] body.minihid .detail{margin-bottom:0;inset-block-end:96px}}
+@media(max-width:820px){:root[dir=rtl] body.minihid .side{margin-bottom:0;inset-block-end:96px}:root[dir=rtl] body.minihid .center{margin-bottom:96px}}
 .mini.hid{left:100%;transform:translateX(-74px);border-radius:14px 0 0 14px}
 .mini.hid .ring::after{content:"";position:absolute;left:-8px;top:50%;width:4px;height:22px;margin-top:-11px;border-radius:2px;background:rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){.mini{transition:none}}
@@ -687,7 +691,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.3</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -720,7 +724,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.2</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.3</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -933,7 +937,7 @@ function renderTimer(){
   const pr=tk&&state.projects.find(p=>p.id===tk.pid),showP=!!pr&&x.mode==='focus';
   for(const el of [$('#miniProj'),$('#fproj')]){el.hidden=!showP;if(showP){el.innerHTML=`<i style="background:${esc(pr.color)}"></i><span></span>`;el.lastChild.textContent=pr.name}}
   $('#miniGo').innerHTML=`<svg><use href="#i-${x.running?'pause':'play'}"/></svg>`;$('#miniGo').setAttribute('aria-label',x.running?t('pause'):t('start'));
-  $('#mini').hidden=!active()||!$('#focus').hidden;$('#mini').classList.toggle('hid',!!U().miniHid);$('#miniRing').title=U().miniHid?t('showT'):t('focusMode');
+  $('#mini').hidden=!active()||!$('#focus').hidden;$('#mini').classList.toggle('hid',!!U().miniHid);document.body.classList.toggle('minihid',!!U().miniHid&&!$('#mini').hidden);$('#miniRing').title=U().miniHid?t('showT'):t('focusMode');
   syncAmb();
   if(!$('#focus').hidden&&lastBg!==JSON.stringify(BG())+'|'+bgKey()){applyBg();$('#bgpop').hidden=true}
   const n=S().every,c=x.count%n;$('#cycle').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('');
@@ -1088,7 +1092,7 @@ function settingsHTML(){
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.8.3</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
