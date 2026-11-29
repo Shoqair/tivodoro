@@ -110,6 +110,27 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .fld>span{flex:1}
 .fld .v{color:var(--ink);display:flex;align-items:center;gap:6px}
 .fld input,.fld select{border:0;background:var(--hover);padding:4px 8px;font-size:14px;max-width:190px}
+.pbtn{display:grid;justify-items:end;line-height:1.35;padding:4px 8px;font-size:13px}
+.pbtn:hover{background:var(--hover)}
+.pbtn b{color:var(--red);font-weight:500;font-size:14px;display:flex;align-items:center;gap:4px}
+.pbtn small{color:var(--mute);display:flex;align-items:center;gap:4px}
+.tm{width:11px;height:11px;border-radius:50%;background:var(--red);display:inline-block}.tm.o{background:light-dark(#f4b6aa,#7a3a2e)}
+.pop{position:absolute;z-index:15;inset-inline-end:12px;top:100px;width:300px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:16px}
+.pop h3{margin:0;text-align:center;font-size:16px;font-weight:500}
+.pop .eq{text-align:center;color:var(--mute);font-size:13px;margin:2px 0 12px}
+.wheels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wcol{display:grid;gap:6px;text-align:center;font-size:13px;color:var(--mute)}
+.wheel{position:relative;height:180px;overflow-y:auto;scroll-snap-type:y mandatory;background:var(--hover);border-radius:8px;scrollbar-width:none;padding:72px 0;outline:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel:focus-visible{outline:2px solid var(--red)}
+.wheel div{height:36px;display:grid;place-content:center;scroll-snap-align:center;color:var(--mute);font:400 17px Readex,sans-serif;cursor:pointer}
+.wheel div.on{color:var(--ink);font-weight:500;font-size:19px}
+.wsel{position:absolute;inset-inline:0;top:72px;height:36px;border-block:1px solid var(--line);pointer-events:none}
+.wwrap{position:relative}
+.pop .btns{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pop .btns button{min-height:40px;border:1px solid var(--line)}
+.pop .ok{background:#f0544f;color:#fff;border-color:#f0544f!important}
+.detail{position:relative}
 .step{display:flex;align-items:center;gap:8px}
 .step button{width:26px;height:26px;background:var(--hover);display:grid;place-content:center;padding:0;font-size:16px}
 .pomo{display:grid;justify-items:center;font-size:13px;line-height:1.3}
@@ -257,7 +278,7 @@ today:'اليوم',tomorrow:'بكرة',week:'هذا الأسبوع',planned:'ا�
 estTime:'الوقت المتوقع',toDo:'مهام متبقية',elapsed:'الوقت المنقضي',doneCnt:'مهام منجزة',addTo:'أضف مهمة إلى «{p}» واضغط Enter',addPlain:'أضف مهمة واضغط Enter',showDone:'إظهار المنجزة',hideDone:'إخفاء المنجزة',
 empty:'مفيش مهام هنا — اكتب أول مهمة في الشريط اللي فوق',pick:'اختار مهمة وابدأ',focusNoTask:'تركيز بدون مهمة محددة',breakNow:'وقت راحة — قوم اتحرك شوية',
 pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
-delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',renameHint:'اضغط لتغيير الاسم',
+delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
 projects:'المشاريع',del:'حذف',color:'لون',projName:'اسم المشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',
@@ -267,7 +288,7 @@ today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
 empty:'No tasks here — type your first one in the bar above',pick:'Pick a task and start',focusNoTask:'Focusing without a task',breakNow:'Break time — stand up and stretch',
 pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
-delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',renameHint:'Click to rename',
+delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
 projects:'Projects',del:'Delete',color:'Colour',projName:'Project name',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',
@@ -283,12 +304,13 @@ function defaults(){
     sessions:[],timer:{mode:'focus',running:false,endAt:0,left:25*60,count:0,tid:null},ui:{view:'tasks',showDone:false}};
 }
 if(!state||!state.settings||!Array.isArray(state.projects)||!state.projects.length||!Array.isArray(state.tasks))state=defaults();
-function migrate(s){s.v=2;s.ui=s.ui||{view:'tasks',showDone:false};s.sessions=s.sessions||[];s.tasks.forEach(x=>{x.note??='';x.subs??=[];x.remind??='';x.reminded??=false;x.pri=+x.pri||0;x.est=+x.est||1;x.done=+x.done||0;x.created??=Date.now()});s.settings.notify??=true;return s}
+function migrate(s){s.v=2;s.ui=s.ui||{view:'tasks',showDone:false};s.sessions=s.sessions||[];s.tasks.forEach(x=>{x.note??='';x.subs??=[];x.remind??='';x.reminded??=false;x.pri=+x.pri||0;x.est=Number.isFinite(+x.est)?Math.max(0,+x.est):1;x.len=+x.len||0;x.done=+x.done||0;x.created??=Date.now()});s.settings.notify??=true;return s}
 migrate(state);
 let sel=null,undoFn=null;
 const L=()=>I[state.lang]||I.ar,t=(k,v)=>{let s=L()[k];if(v)for(const a in v)s=s.replace('{'+a+'}',v[a]);return s};
 const S=()=>state.settings,T=()=>state.timer,U=()=>state.ui;
-const dur=m=>(S()[m]||1)*60;
+const tlen=x=>(x&&x.len)||S().focus;
+const dur=m=>m==='focus'?tlen(task(T().tid))*60:(S()[m]||1)*60;
 const proj=id=>state.projects.find(p=>p.id===id)||state.projects[0];
 const task=id=>state.tasks.find(x=>x.id===id);
 const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -328,7 +350,7 @@ function renderCenter(){
   if((isP&&!p)||(!isP&&!SMART[v])){U().view='tasks';return renderCenter()}
   const all=viewTasks(v),open=sortT(all.filter(x=>!x.completed)),done=all.filter(x=>x.completed).sort((a,b)=>(b.completedAt||0)-(a.completedAt||0));
   const ids=new Set(all.map(x=>x.id));
-  const estM=open.reduce((a,x)=>a+Math.max(0,x.est-x.done),0)*S().focus;
+  const estM=open.reduce((a,x)=>a+Math.max(0,x.est-x.done)*tlen(x),0);
   const elM=state.sessions.filter(s=>ids.has(s.tid)).reduce((a,s)=>a+s.min,0);
   const big=m=>m<60?`${Math.round(m)}<small>${t('m')}</small>`:`${+(m/60).toFixed(1)}<small>${t('h')}</small>`;
   const showList=v==='completed'?done:open;
@@ -337,7 +359,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.1.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.0</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -389,12 +411,12 @@ function renderDetail(){
   const d=$('#detail'),x=task(sel);if(!x){closeDetail();return}
   if(d.contains(document.activeElement)&&/^(dTitle|dNote|subIn)$/.test(document.activeElement.id||'')&&!d.hidden){refreshDetailBits(x);return}
   const T0=T(),run=T0.tid===x.id&&T0.mode==='focus'&&T0.running;
-  d.hidden=false;
+  closePomo();d.hidden=false;
   d.innerHTML=`<div class="dh"><button class="chk p${x.pri}${x.completed?' on':''}" data-a="toggle" aria-label="${esc(t('doneT'))}">${x.completed?ic('check'):''}</button>
    ${x.completed?'':`<button class="play${run?' run':''}" data-a="play" aria-label="${esc(run?t('pause'):t('start'))}"><svg><use href="#i-${run?'pause':'play'}"/></svg></button>`}
    <textarea id="dTitle" rows="1" aria-label="${esc(t('cTask'))}">${esc(x.title)}</textarea></div>
   <div class="db">
-   <div class="fld">${ic('timer')}<span>${esc(t('pomodoro'))}</span><div class="v"><div class="step"><button data-a="em" aria-label="-1">−</button><div class="pomo"><b class="dig" dir="ltr" id="dPomo">${x.done} / ${x.est}</b><small class="dig">${x.est*S().focus} ${esc(t('minW'))}</small></div><button data-a="ep" aria-label="+1">+</button></div></div></div>
+   <div class="fld">${ic('timer')}<span>${esc(t('pomodoro'))}</span><div class="v"><button class="pbtn" data-a="pomo" aria-haspopup="dialog"><b class="dig" dir="ltr" id="dPomo"><i class="tm"></i>${x.done} / <i class="tm o"></i>${x.est}</b><small class="dig"><i class="tm o"></i>${state.lang==='en'?`= ${tlen(x)}m`:`${tlen(x)} ${esc(t('minW'))}`}</small></button></div></div>
    <div class="fld">${ic('cal')}<span>${esc(t('dueDate'))}</span><div class="v"><input type="date" id="dDue" value="${esc(x.due)}" aria-label="${esc(t('dueDate'))}">${x.due?`<button class="clr" data-a="clrDue" aria-label="${esc(t('none'))}" title="${esc(t('none'))}">${ic('x')}</button>`:''}</div></div>
    <div class="fld">${ic('folder')}<span>${esc(t('project'))}</span><div class="v"><select id="dProj" aria-label="${esc(t('project'))}">${state.projects.map(p=>`<option value="${esc(p.id)}"${p.id===x.pid?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div></div>
    <div class="fld">${ic('bell')}<span>${esc(t('reminder'))}</span><div class="v"><input type="datetime-local" id="dRem" value="${esc(x.remind)}" aria-label="${esc(t('reminder'))}">${x.remind?`<button class="clr" data-a="clrRem" aria-label="${esc(t('none'))}" title="${esc(t('none'))}">${ic('x')}</button>`:''}</div></div>
@@ -406,7 +428,36 @@ function renderDetail(){
   <div class="df"><button class="ib" data-a="close" aria-label="${esc(t('close'))}" title="${esc(t('close'))}">${ic('chev','flip')}</button><span>${esc(t('createdOn',{d:new Date(x.created).toLocaleDateString(t('locale'),{day:'numeric',month:'long',year:'numeric'})}))}</span><button class="ib" data-a="delete" aria-label="${esc(t('delTask'))}" title="${esc(t('delTask'))}">${ic('trash')}</button></div>`;
   fitTitle();
 }
-function refreshDetailBits(x){const p=$('#dPomo');if(p)p.textContent=`${x.done} / ${x.est}`}
+function refreshDetailBits(x){const p=$('#dPomo');if(p)p.innerHTML=`<i class="tm"></i>${x.done} / <i class="tm o"></i>${x.est}`}
+function openPomo(x){
+  closePomo();
+  const EST=Array.from({length:51},(_,i)=>i),LEN=Array.from({length:86},(_,i)=>i+5);
+  let e=Math.min(50,x.est),l=tlen(x);
+  const pop=document.createElement('div');pop.className='pop';pop.id='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t('pTitle'));
+  const fld=$('#detail .fld');pop.style.top=(fld.offsetTop+fld.offsetHeight+4)+'px';
+  const col=(id,arr,v,label)=>`<div class="wcol"><div class="wwrap"><div class="wheel dig" id="${id}" tabindex="0" aria-label="${esc(label)}">${arr.map(n=>`<div data-n="${n}"${n===v?' class="on"':''}>${n}</div>`).join('')}</div><span class="wsel"></span></div><span>${esc(label)}</span></div>`;
+  pop.innerHTML=`<h3>${esc(t('pTitle'))}</h3><div class="eq dig" id="peq"></div><div class="wheels">${col('wEst',EST,e,t('pEst'))}${col('wLen',LEN,l,t('pLen'))}</div><div class="btns"><button data-p="cancel">${esc(t('cancel'))}</button><button class="ok" data-p="ok">${esc(t('ok'))}</button></div>`;
+  $('#detail').appendChild(pop);
+  const eq=()=>{$('#peq').textContent=state.lang==='en'?`${e} x ${l}m = ${dur2(e*l)}`:`${e} × ${l} ${t('minW')} = ${dur2(e*l)}`};eq();
+  const H=36;
+  const wire=(el,arr,get,set)=>{
+    el.scrollTop=arr.indexOf(get())*H;
+    let tm;el.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const k=Math.max(0,Math.min(arr.length-1,Math.round(el.scrollTop/H)));set(arr[k]);[...el.children].forEach((c,i)=>c.classList.toggle('on',i===k));eq()},70)});
+    el.addEventListener('click',ev=>{const d=ev.target.closest('[data-n]');if(d)el.scrollTo({top:[...el.children].indexOf(d)*H,behavior:'smooth'})});
+    const step=d=>{const k=Math.max(0,Math.min(arr.length-1,arr.indexOf(get())+d));set(arr[k]);eq();[...el.children].forEach((c,i)=>c.classList.toggle('on',i===k));el.scrollTo({top:k*H,behavior:'smooth'})};
+    el.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();step(ev.key==='ArrowDown'?1:-1)}});
+    el.addEventListener('wheel',ev=>{ev.preventDefault();if(Math.abs(ev.deltaY)>2)step(Math.sign(ev.deltaY))},{passive:false});
+  };
+  wire($('#wEst'),EST,()=>e,v=>e=v);wire($('#wLen'),LEN,()=>l,v=>l=v);
+  pop.addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');if(!b)return;ev.stopPropagation();
+    if(b.dataset.p==='ok'){const T0=T(),cur=T0.tid===x.id&&T0.mode==='focus',full=cur&&!T0.running&&T0.left===dur('focus');
+      x.est=e;x.len=l===S().focus?0:l;if(full)T0.left=dur('focus');save();closePomo();renderAll()}
+    else closePomo()});
+  setTimeout(()=>document.addEventListener('pointerdown',outside),0);
+  $('#wEst').focus();
+}
+function outside(e){const p=$('#pop');if(p&&!p.contains(e.target)&&!e.target.closest('[data-a=pomo]'))closePomo()}
+function closePomo(){$('#pop')?.remove();document.removeEventListener('pointerdown',outside)}
 function fitTitle(){const ta=$('#dTitle');if(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'}}
 const D=$('#detail');
 D.addEventListener('click',e=>{const x=task(sel);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
@@ -414,8 +465,8 @@ D.addEventListener('click',e=>{const x=task(sel);if(!x)return;const a=e.target.c
   if(a==='play')return playTask(x);
   if(a==='close')return closeDetail();
   if(a==='delete'){const i=state.tasks.indexOf(x);state.tasks.splice(i,1);if(T().tid===x.id&&!T().running)T().tid=null;closeDetail();save();renderAll();toast(t('delT'),()=>{state.tasks.splice(i,0,x);save();renderAll();openDetail(x.id)});return}
-  if(a==='em')x.est=Math.max(1,x.est-1);else if(a==='ep')x.est=Math.min(20,x.est+1);
-  else if(a==='clrDue')x.due='';else if(a==='clrRem'){x.remind='';x.reminded=false}
+  if(a==='pomo')return openPomo(x);
+  if(a==='clrDue')x.due='';else if(a==='clrRem'){x.remind='';x.reminded=false}
   else if(a==='subT'){const s=x.subs.find(s=>s.id===e.target.closest('[data-s]').dataset.s);s.done=!s.done}
   else if(a==='subD')x.subs=x.subs.filter(s=>s.id!==e.target.closest('[data-s]').dataset.s);
   else return;
@@ -448,7 +499,7 @@ function pauseT(){const x=T();x.left=remaining();x.running=false}
 function complete(record){
   const x=T();
   if(x.mode==='focus'){
-    if(record){const tk=task(x.tid);state.sessions.push({t:Date.now(),min:S().focus,tid:x.tid||null,pid:tk?tk.pid:null});if(tk)tk.done++;beep();notify(t('focusDoneN'));toast(t('focusDone'))}
+    if(record){const tk=task(x.tid);state.sessions.push({t:Date.now(),min:tk?tlen(tk):S().focus,tid:x.tid||null,pid:tk?tk.pid:null});if(tk)tk.done++;beep();notify(t('focusDoneN'));toast(t('focusDone'))}
     x.count++;setMode(x.count%S().every===0?'long':'short',S().autoBreak&&record);
   }else{if(record){beep();notify(t('breakDoneN'));toast(t('breakDone'))}setMode('focus',S().autoFocus&&record)}
 }
@@ -509,7 +560,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.1.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.2.0</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
@@ -537,7 +588,7 @@ function renderAll(){renderNav();renderCenter();if(sel)renderDetail();renderTime
 $$('.top [data-v]').forEach(b=>b.addEventListener('click',()=>go(U().view===b.dataset.v?'tasks':b.dataset.v)));
 $('#lang').addEventListener('click',()=>{state.lang=state.lang==='en'?'ar':'en';save();applyLang();renderAll()});
 $('#menu').addEventListener('click',()=>$('#side').classList.toggle('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#focus').hidden)closeFocus();else if(sel&&!e.target.isContentEditable)closeDetail()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#pop'))closePomo();else if(!$('#focus').hidden)closeFocus();else if(sel&&!e.target.isContentEditable)closeDetail()}
   if(e.code==='Space'&&!e.target.closest('input,textarea,select,button')&&!e.target.isContentEditable&&active()){e.preventDefault();T().running?pauseT():startT();save();renderAll()}});
 window.addEventListener('storage',e=>{if(e.key===LS&&e.newValue){try{state=migrate(JSON.parse(e.newValue));applyLang();renderAll()}catch(err){}}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
