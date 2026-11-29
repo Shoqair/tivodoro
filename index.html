@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tivodoro</title>
+<meta name="description" content="Tivodoro — Pomodoro timer and to-do list. مؤقّت بومودورو وقائمة مهام.">
+<meta name="theme-color" content="#c9402c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-la-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-la-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-la-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Readex;font-weight:300;font-display:swap;src:url(fonts/readex-300.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(fonts/readex-500.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(fonts/readex-700.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#17120f);--card:light-dark(#fff,#221b17);--ink:light-dark(#2a1f1a,#f3ebe5);--mute:light-dark(#7d6d64,#a8978d);--line:light-dark(#ecdfd6,#3a2e28);--mode:#c9402c;--soft:light-dark(#fbe3dd,#3d211b)}
+body[data-mode=short]{--mode:#23857b;--soft:light-dark(#d8efec,#16302d)}
+body[data-mode=long]{--mode:#3463a8;--soft:light-dark(#dce6f5,#18243a)}
+*{box-sizing:border-box;min-width:0}
+input[type=checkbox]{accent-color:var(--mode)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Plex,"Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+.num{font-family:Readex,Plex,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--soft);color:var(--ink);font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mode);outline-offset:2px}
+input,select,textarea{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
+textarea{padding:10px 12px;width:100%;min-height:90px}
+.hero{background:var(--mode);color:#fff;transition:background .5s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 26px/1 Readex,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.lang{background:rgba(255,255,255,.16);color:#fff;min-height:36px}
+.modes{display:flex;gap:6px;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
+.modes button{background:rgba(255,255,255,.14);color:#fff}
+.modes button[aria-pressed=true]{background:#fff;color:var(--mode)}
+.dial{position:relative;width:min(340px,78vw);aspect-ratio:1;margin:10px auto}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dial .face{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.time{font:300 clamp(56px,15vw,88px)/1 Readex,sans-serif}
+.now{font-size:15px;opacity:.9;max-width:240px;margin:8px auto 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ctl .go{background:#fff;color:var(--mode);min-width:150px;font-size:18px;font-weight:700}
+.ctl button{background:rgba(255,255,255,.16);color:#fff}
+.cycle{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.cycle i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3)}
+.cycle i.on{background:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tabs button{background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--mute);flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--mode)}
+[hidden]{display:none!important}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 150px 90px 150px auto;gap:8px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:14px;margin-bottom:16px}
+.add button{background:var(--mode);color:#fff}
+.list{display:grid;gap:8px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.task.cur{border-color:var(--mode);box-shadow:0 0 0 1px var(--mode)}
+.task.done .tt{text-decoration:line-through;color:var(--mute)}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);background:none;min-height:0;padding:0;display:grid;place-content:center}
+.task.done .chk{background:var(--mode);border-color:var(--mode);color:#fff}
+.tt{font-weight:500;overflow-wrap:anywhere}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:2px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px}
+.tag b{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.pips{display:inline-flex;gap:3px;align-items:center}
+.pips i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mode)}
+.pips i.f{background:var(--mode)}
+.pri1{color:#b07b00}.pri2{color:#d4542c}.pri3{color:#c21d1d;font-weight:700}
+.late{color:#c21d1d}
+.acts{display:flex;gap:4px}
+.acts button{min-height:38px;padding:0 10px;font-size:14px}
+.acts .play{background:var(--mode);color:#fff}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 140px 80px 140px 110px;gap:6px;grid-column:1/-1}
+.empty{text-align:center;color:var(--mute);padding:30px;border:1px dashed var(--line);border-radius:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--mute);font-size:13px;display:block}
+.kpi strong{font:500 clamp(24px,4vw,32px)/1.2 Readex,sans-serif;display:block}
+.meter{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--mode)}
+h2{font-size:20px;margin:24px 0 10px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:200px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 0}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.bar i{width:min(38px,80%);background:var(--mode);border-radius:6px 6px 0 0;min-height:2px}
+.bar.today span{color:var(--ink);font-weight:700}
+.bar em{font-style:normal;color:var(--ink);font-size:12px;white-space:nowrap}
+.bar span{padding-bottom:8px;white-space:nowrap}
+.prow{display:grid;grid-template-columns:140px minmax(0,1fr) 80px;gap:10px;align-items:center;padding:6px 0}
+.prow .tr{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.prow .tr i{display:block;height:100%}
+.prow .v{text-align:end;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mute);font-weight:500}
+td.n{text-align:end;white-space:nowrap}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.set label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.set label.tg{display:flex;align-items:center;gap:10px;color:var(--ink);min-height:44px}
+.set label.tg input{width:22px;height:22px;min-height:0}
+.projs{display:grid;gap:8px}
+.projs div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.projs input[type=color]{padding:2px;width:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.foot{color:var(--mute);font-size:13px;text-align:center;padding-bottom:30px}
+.foot a{color:inherit}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:92vw}
+.toast button{min-height:34px;background:transparent;color:var(--bg);text-decoration:underline}
+@media(max-width:760px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.edit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.edit input:first-child{grid-column:1/-1}.set{grid-template-columns:minmax(0,1fr)}.prow{grid-template-columns:100px minmax(0,1fr) 64px}}
+@media(max-width:600px){table{font-size:13px}.task{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-end}.bar em{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-mode="focus">
+<header class="hero band">
+  <div class="wrap">
+    <div class="top"><div class="brand"><img src="icons/icon-192.png" alt="">Tivodoro</div><button class="lang" id="lang">English</button></div>
+    <div class="modes" role="group">
+      <button data-m="focus" data-i18n="focus"></button><button data-m="short" data-i18n="short"></button><button data-m="long" data-i18n="long"></button>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle id="arc" cx="100" cy="100" r="90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0" style="transition:stroke-dashoffset .3s linear"/></svg>
+      <div class="face"><div class="time num" id="time" role="timer">25:00</div><div class="now" id="now"></div></div>
+    </div>
+    <div class="ctl"><button class="go" id="go"></button><button id="reset" data-i18n="reset"></button><button id="skip" data-i18n="skip"></button></div>
+    <div class="cycle" id="cycle"></div>
+  </div>
+</header>
+<main class="band"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="tasks" aria-selected="true" data-i18n="tTasks"></button><button role="tab" data-t="reports" data-i18n="tReports"></button><button role="tab" data-t="settings" data-i18n="tSettings"></button>
+  </div>
+  <section id="tasks">
+    <div class="chips" id="chips"></div>
+    <form class="add" id="addf">
+      <input id="at" data-i18n-ph="newTask" required>
+      <select id="ap"></select>
+      <input id="ae" type="number" min="1" max="20" value="1" data-i18n-title="estS">
+      <input id="ad" type="date">
+      <button data-i18n="add"></button>
+    </form>
+    <div class="list" id="list"></div>
+  </section>
+  <section id="reports" hidden></section>
+  <section id="settings" hidden>
+    <div class="set" id="setf">
+      <label><span data-i18n="sFocus"></span><input type="number" min="1" max="180" data-k="focus"></label>
+      <label><span data-i18n="sShort"></span><input type="number" min="1" max="60" data-k="short"></label>
+      <label><span data-i18n="sLong"></span><input type="number" min="1" max="90" data-k="long"></label>
+      <label><span data-i18n="sEvery"></span><input type="number" min="2" max="12" data-k="every"></label>
+      <label><span data-i18n="sGoal"></span><input type="number" min="1" max="30" data-k="goal"></label>
+      <label class="tg"><input type="checkbox" data-k="autoBreak"><span data-i18n="sAutoB"></span></label>
+      <label class="tg"><input type="checkbox" data-k="autoFocus"><span data-i18n="sAutoF"></span></label>
+      <label class="tg"><input type="checkbox" data-k="sound"><span data-i18n="sSound"></span></label>
+      <label class="tg"><input type="checkbox" data-k="notify"><span data-i18n="sNotify"></span></label>
+    </div>
+    <h2 data-i18n="projects"></h2>
+    <div class="projs" id="projs"></div>
+    <form class="row" id="addp"><input id="pn" data-i18n-ph="newProj" required style="flex:1"><button data-i18n="addProj"></button></form>
+    <h2 data-i18n="backup"></h2>
+    <div class="row"><button id="exp" data-i18n="export"></button><button id="impb" data-i18n="import"></button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+  </section>
+</div></main>
+<footer class="foot wrap"><a href="privacy.html" data-i18n="privacy"></a> · Tivodoro <span class="num">1.0.0</span></footer>
+<div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo" hidden data-i18n="undo"></button></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const LS='tivodoro.v1';
+const I={
+ar:{focus:'تركيز',short:'راحة قصيرة',long:'راحة طويلة',start:'ابدأ',pause:'إيقاف مؤقت',resume:'كمّل',reset:'إعادة',skip:'تخطّي',tTasks:'المهام',tReports:'التقارير',tSettings:'الإعدادات',all:'الكل',doneF:'المنجزة',newTask:'مهمة جديدة…',estS:'جلسات متوقعة',add:'إضافة',focusNoTask:'تركيز بدون مهمة محددة',pick:'اختار مهمة وابدأ',breakNow:'وقت راحة — قوم اتحرك شوية',play:'ركّز',edit:'تعديل',del:'حذف',save:'حفظ',cancel:'إلغاء',markDone:'تم',unDone:'إلغاء الإنجاز',late:'متأخرة',pri:['عادية','متوسطة','عالية','عاجلة'],emptyDone:'لسه مفيش مهام منجزة',empty:'مفيش مهام هنا — ضيف أول مهمة من فوق',delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',kToday:'تركيز النهارده (ساعة:دقيقة)',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام (ساعة:دقيقة)',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة',projects:'المشاريع',newProj:'اسم مشروع جديد',addProj:'إضافة مشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',color:'لون',projName:'اسم المشروع',title:'العنوان',due:'الاستحقاق',priL:'الأولوية',other:'English',locale:'ar-EG',defP:['عام','العمل','الدراسة','شخصي'],sample:'مثال: اكتب أول مهمة ودوس ركّز'},
+en:{focus:'Focus',short:'Short break',long:'Long break',start:'Start',pause:'Pause',resume:'Resume',reset:'Reset',skip:'Skip',tTasks:'Tasks',tReports:'Reports',tSettings:'Settings',all:'All',doneF:'Completed',newTask:'New task…',estS:'Estimated sessions',add:'Add',focusNoTask:'Focusing without a task',pick:'Pick a task and start',breakNow:'Break time — stand up and stretch',play:'Focus',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',markDone:'Done',unDone:'Mark not done',late:'Overdue',pri:['Normal','Medium','High','Urgent'],emptyDone:'No completed tasks yet',empty:'No tasks here — add your first one above',delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',kToday:'Focus today (h:mm)',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days (h:mm)',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notification when a session ends',projects:'Projects',newProj:'New project name',addProj:'Add project',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',color:'Colour',projName:'Project name',title:'Title',due:'Due date',priL:'Priority',other:'العربية',locale:'en-GB',defP:['General','Work','Study','Personal'],sample:'Example: write your first task and press Focus'}
+};
+let state;
+try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
+function defaults(){
+  const lang=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
+  const cols=['#8a7b72','#c9402c','#3463a8','#23857b'];
+  const P=I[lang].defP.map((name,i)=>({id:uid(),name,color:cols[i]}));
+  return {v:1,u:0,lang,settings:{focus:25,short:5,long:15,every:4,autoBreak:true,autoFocus:false,sound:true,notify:true,goal:8},projects:P,
+    tasks:[{id:uid(),title:I[lang].sample,pid:P[0].id,est:1,done:0,due:'',pri:0,completed:false,created:Date.now()}],
+    sessions:[],timer:{mode:'focus',running:false,endAt:0,left:25*60,count:0,tid:null}};
+}
+if(!state||!state.settings)state=defaults();
+let view='tasks',filter='all',editing=null,undoFn=null;
+const L=()=>I[state.lang]||I.ar,t=k=>L()[k];
+const S=()=>state.settings,T=()=>state.timer;
+const dur=m=>(S()[m]||1)*60;
+const proj=id=>state.projects.find(p=>p.id===id)||state.projects[0]||{name:'—',color:'#888'};
+const task=id=>state.tasks.find(x=>x.id===id);
+const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>dayKey(Date.now());
+function save(){state.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+try{navigator.storage?.persist?.()}catch(e){}
+
+function applyLang(){
+  const ar=state.lang!=='en';document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.dataset.i18nPh);e.setAttribute('aria-label',t(e.dataset.i18nPh))});
+  $$('[data-i18n-title]').forEach(e=>{e.title=t(e.dataset.i18nTitle);e.setAttribute('aria-label',t(e.dataset.i18nTitle))});
+  $('#lang').textContent=t('other');$('#ad').setAttribute('aria-label',t('due'));$('#ap').setAttribute('aria-label',t('cProj'));
+}
+
+let ac=null;
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+function beep(){if(!S().sound||!ac)return;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+d;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.25);o.start(s);o.stop(s+.3)})}
+function notify(msg){if(!S().notify)return;try{if(window.Notification&&Notification.permission==='granted'){const opts={body:msg,icon:'icons/icon-192.png',tag:'tivodoro'};navigator.serviceWorker?.ready?.then(r=>r.showNotification('Tivodoro',opts)).catch(()=>new Notification('Tivodoro',opts))}}catch(e){}}
+function askNotify(){try{if(S().notify&&window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}}
+
+function remaining(){const x=T();return x.running?Math.max(0,Math.round((x.endAt-Date.now())/1000)):x.left}
+function setMode(m,start){const x=T();x.mode=m;x.running=false;x.left=dur(m);if(start)startT();save();render()}
+function startT(){const x=T();unlock();askNotify();x.endAt=Date.now()+x.left*1000;x.running=true}
+function pauseT(){const x=T();x.left=remaining();x.running=false}
+function complete(record){
+  const x=T();
+  if(x.mode==='focus'){
+    if(record){const tk=task(x.tid);state.sessions.push({t:Date.now(),min:S().focus,tid:x.tid||null,pid:tk?tk.pid:null});if(tk)tk.done++;beep();notify(t('focusDoneN'));toast(t('focusDone'))}
+    x.count++;
+    setMode(x.count%S().every===0?'long':'short',S().autoBreak&&record);
+  }else{
+    if(record){beep();notify(t('breakDoneN'));toast(t('breakDone'))}
+    setMode('focus',S().autoFocus&&record);
+  }
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function drawTimer(){
+  const x=T(),r=remaining();
+  $('#time').textContent=fmt(r);
+  $('#arc').style.strokeDashoffset=565.5*(1-r/dur(x.mode));
+  document.body.dataset.mode=x.mode;
+  document.title=x.running?fmt(r)+' · '+t(x.mode):'Tivodoro';
+  if(x.running&&r<=0)complete(true);
+}
+setInterval(drawTimer,500);
+document.addEventListener('visibilitychange',drawTimer);
+function renderHero(){
+  const x=T();
+  $$('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===x.mode));
+  $('#go').textContent=x.running?t('pause'):(x.left<dur(x.mode)?t('resume'):t('start'));
+  const tk=task(x.tid);
+  $('#now').textContent=x.mode!=='focus'?t('breakNow'):(tk?tk.title:(x.running?t('focusNoTask'):t('pick')));
+  const n=S().every,c=x.count%n;
+  $('#cycle').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('');
+  drawTimer();
+}
+
+function renderTasks(){
+  const ps=state.projects,P=t('pri');
+  $('#chips').innerHTML=[['all',t('all')],...ps.map(p=>[p.id,p.name]),['done',t('doneF')]].map(([k,n])=>`<button data-f="${esc(k)}" aria-pressed="${filter===k}">${esc(n)}</button>`).join('');
+  const ap=$('#ap'),keep=ap.value;ap.innerHTML=ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  if(ps.some(p=>p.id===filter))ap.value=filter;else if(keep&&ps.some(p=>p.id===keep))ap.value=keep;
+  const list=state.tasks.filter(x=>filter==='done'?x.completed:!x.completed&&(filter==='all'||x.pid===filter));
+  list.sort((a,b)=>(b.pri-a.pri)||((a.due||'9')>(b.due||'9')?1:(a.due||'9')<(b.due||'9')?-1:0)||a.created-b.created);
+  const td=today();
+  $('#list').innerHTML=list.length?list.map(x=>{
+    const p=proj(x.pid);
+    if(editing===x.id)return `<div class="task" data-id="${esc(x.id)}"><form class="edit">
+      <input name="title" value="${esc(x.title)}" aria-label="${esc(t('title'))}" required>
+      <select name="pid" aria-label="${esc(t('cProj'))}">${ps.map(y=>`<option value="${esc(y.id)}"${y.id===x.pid?' selected':''}>${esc(y.name)}</option>`).join('')}</select>
+      <input name="est" type="number" min="1" max="20" value="${+x.est}" aria-label="${esc(t('estS'))}">
+      <input name="due" type="date" value="${esc(x.due)}" aria-label="${esc(t('due'))}">
+      <select name="pri" aria-label="${esc(t('priL'))}">${P.map((n,i)=>`<option value="${i}"${i===x.pri?' selected':''}>${esc(n)}</option>`).join('')}</select>
+      <div class="row" style="grid-column:1/-1;margin:0"><button style="background:var(--mode);color:#fff">${esc(t('save'))}</button><button type="button" data-a="cancel">${esc(t('cancel'))}</button></div></form></div>`;
+    const pips=Array.from({length:Math.min(20,Math.max(x.est,x.done))},(_,i)=>`<i class="${i<x.done?'f':''}"></i>`).join('');
+    const late=x.due&&x.due<td&&!x.completed;
+    return `<div class="task${x.completed?' done':''}${T().tid===x.id?' cur':''}" data-id="${esc(x.id)}">
+      <button class="chk" data-a="toggle" aria-label="${esc(x.completed?t('unDone'):t('markDone'))}">${x.completed?'✓':''}</button>
+      <div><div class="tt">${esc(x.title)}</div><div class="meta"><span class="tag"><b style="background:${esc(p.color)}"></b>${esc(p.name)}</span><span class="pips">${pips}</span><span class="num">${+x.done}/${+x.est}</span>${x.due?`<span class="${late?'late':''}">${late?esc(t('late'))+' · ':''}<span class="num">${esc(x.due)}</span></span>`:''}${x.pri?`<span class="pri${+x.pri}">${esc(P[x.pri])}</span>`:''}</div></div>
+      <div class="acts">${x.completed?'':`<button class="play" data-a="play">${esc(t('play'))}</button>`}<button data-a="edit">${esc(t('edit'))}</button><button data-a="del">${esc(t('del'))}</button></div></div>`;
+  }).join(''):`<div class="empty">${esc(filter==='done'?t('emptyDone'):t('empty'))}</div>`;
+}
+$('#addf').addEventListener('submit',e=>{e.preventDefault();const title=$('#at').value.trim();if(!title)return;
+  state.tasks.push({id:uid(),title,pid:$('#ap').value,est:Math.max(1,Math.min(20,+$('#ae').value||1)),done:0,due:$('#ad').value,pri:0,completed:false,created:Date.now()});
+  $('#at').value='';$('#ae').value=1;$('#ad').value='';save();renderTasks();$('#at').focus()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderTasks()}});
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.task').dataset.id,x=task(id),a=b.dataset.a;if(!x)return;
+  if(a==='toggle'){x.completed=!x.completed;if(x.completed&&T().tid===id&&!T().running)T().tid=null;save();render();if(x.completed)toast(t('doneT'))}
+  else if(a==='play'){T().tid=id;if(T().mode!=='focus'||!T().running){T().mode='focus';T().left=dur('focus');startT()}save();render();scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='edit'){editing=id;renderTasks()}
+  else if(a==='cancel'){editing=null;renderTasks()}
+  else if(a==='del'){const i=state.tasks.indexOf(x);state.tasks.splice(i,1);save();render();toast(t('delT'),()=>{state.tasks.splice(i,0,x);save();render()})}
+});
+$('#list').addEventListener('submit',e=>{e.preventDefault();const f=e.target,x=task(f.closest('.task').dataset.id);if(!x)return;const d=new FormData(f);
+  x.title=String(d.get('title')).trim()||x.title;x.pid=d.get('pid');x.est=Math.max(1,Math.min(20,+d.get('est')||1));x.due=d.get('due');x.pri=+d.get('pri')||0;editing=null;save();render()});
+
+const hm=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
+function renderReports(){
+  const ss=state.sessions,td=today(),loc=t('locale');
+  const ws=new Date();ws.setHours(0,0,0,0);ws.setDate(ws.getDate()-6);
+  const tdS=ss.filter(s=>dayKey(s.t)===td),wk=ss.filter(s=>s.t>=ws.getTime());
+  const goal=S().goal,pct=Math.min(100,tdS.length/goal*100);
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);const k=dayKey(d);return{k,lab:d.toLocaleDateString(loc,{weekday:'short'}),m:ss.filter(s=>dayKey(s.t)===k).reduce((a,s)=>a+s.min,0)}});
+  const mx=Math.max(60,...days.map(d=>d.m));
+  const byP={};wk.forEach(s=>{const k=s.pid&&state.projects.some(p=>p.id===s.pid)?s.pid:'_';byP[k]=(byP[k]||0)+s.min});
+  const wTot=Object.values(byP).reduce((a,b)=>a+b,0);
+  const prow=Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const p=k==='_'?{name:t('noTask'),color:'#999'}:proj(k);return `<div class="prow"><span class="tag"><b style="background:${esc(p.color)}"></b>${esc(p.name)}</span><div class="tr"><i style="width:${v/wTot*100}%;background:${esc(p.color)}"></i></div><span class="v num">${esc(hm(v))}</span></div>`}).join('');
+  const recent=ss.slice(-10).reverse().map(s=>{const x=task(s.tid),d=new Date(s.t);return `<tr><td>${esc(x?x.title:t('noTask'))}</td><td>${esc(s.pid?proj(s.pid).name:'—')}</td><td class="n num">${d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</td><td class="n num">${esc(hm(s.min))}</td></tr>`}).join('');
+  $('#reports').innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><small>${esc(t('kToday'))}</small><strong class="num">${esc(hm(tdS.reduce((a,s)=>a+s.min,0)))}</strong></div>
+      <div class="kpi"><small>${esc(t('kGoal'))}</small><strong class="num">${tdS.length}/${+goal}</strong><div class="meter"><i style="width:${pct}%"></i></div></div>
+      <div class="kpi"><small>${esc(t('kWeek'))}</small><strong class="num">${esc(hm(wk.reduce((a,s)=>a+s.min,0)))}</strong></div>
+      <div class="kpi"><small>${esc(t('kDone'))}</small><strong class="num">${state.tasks.filter(x=>x.completed).length}</strong></div>
+    </div>
+    <h2>${esc(t('hDaily'))}</h2>
+    <div class="bars">${days.map(d=>`<div class="bar${d.k===td?' today':''}"><em class="num">${d.m?esc(hm(d.m)):''}</em><i style="height:${d.m/mx*80}%"></i><span>${esc(d.lab)}</span></div>`).join('')}</div>
+    <h2>${esc(t('hProj'))}</h2>
+    ${prow||`<div class="empty">${esc(t('noWeek'))}</div>`}
+    <h2>${esc(t('hRecent'))}</h2>
+    ${recent?`<div class="scroll"><table><thead><tr><th>${esc(t('cTask'))}</th><th>${esc(t('cProj'))}</th><th>${esc(t('cTime'))}</th><th>${esc(t('cDur'))}</th></tr></thead><tbody>${recent}</tbody></table></div>`:`<div class="empty">${esc(t('noRecent'))}</div>`}`;
+}
+
+function renderSettings(){
+  $$('#setf [data-k]').forEach(i=>{const v=S()[i.dataset.k];if(i.type==='checkbox')i.checked=!!v;else if(document.activeElement!==i)i.value=v});
+  $('#projs').innerHTML=state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('');
+}
+$('#setf').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
+  S()[k]=i.type==='checkbox'?i.checked:Math.max(+i.min||1,Math.min(+i.max||999,Math.round(+i.value)||1));
+  if(k==='notify'&&i.checked)askNotify();
+  if(!T().running&&T().mode===k)T().left=dur(k);
+  save();renderHero();renderSettings()});
+$('#projs').addEventListener('change',e=>{const r=e.target.closest('[data-id]');const p=state.projects.find(x=>x.id===r.dataset.id);if(!p)return;
+  if(e.target.type==='color')p.color=e.target.value;else p.name=e.target.value.trim()||p.name;save();render()});
+$('#projs').addEventListener('click',e=>{if(!e.target.closest('[data-a=pdel]')||state.projects.length<2)return;const id=e.target.closest('[data-id]').dataset.id;
+  const i=state.projects.findIndex(p=>p.id===id),p=state.projects[i];state.projects.splice(i,1);const to=state.projects[0],moved=[];
+  state.tasks.forEach(x=>{if(x.pid===id){x.pid=to.id;moved.push(x)}});if(filter===id)filter='all';save();render();
+  toast(`${t('projDel')} «${to.name}»`,()=>{state.projects.splice(i,0,p);moved.forEach(x=>x.pid=id);save();render()})});
+$('#addp').addEventListener('submit',e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n)return;
+  const cols=['#7a4fb5','#b5487a','#4f8fb5','#6b8f2a','#b5874f','#c9402c'];state.projects.push({id:uid(),name:n,color:cols[state.projects.length%cols.length]});$('#pn').value='';save();render()});
+$('#exp').addEventListener('click',()=>{const b=new Blob([JSON.stringify(state,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`tivodoro-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(t('exported'))});
+$('#impb').addEventListener('click',()=>$('#impf').click());
+$('#impf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const r=JSON.parse(await f.text());if(!r.settings||!Array.isArray(r.tasks)||!Array.isArray(r.projects)||!r.projects.length||!Array.isArray(r.sessions)||!r.timer)throw 0;
+    const old=state;state=r;r.timer.running=false;save();applyLang();render();toast(t('imported'),()=>{state=old;save();applyLang();render()})}catch(err){toast(t('badFile'))}});
+
+let tT;
+function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo||null;$('#tundo').hidden=!undo;$('#toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('#toast').hidden=true,undo?6000:3000)}
+$('#tundo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true});
+function render(){renderHero();renderTasks();if(view==='reports')renderReports();if(view==='settings')renderSettings()}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.t;$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tasks','reports','settings'].forEach(s=>$('#'+s).hidden=s!==view);render()}));
+$$('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m,false)));
+$('#go').addEventListener('click',()=>{T().running?pauseT():startT();save();renderHero()});
+$('#reset').addEventListener('click',()=>{T().running=false;T().left=dur(T().mode);save();renderHero()});
+$('#skip').addEventListener('click',()=>complete(false));
+$('#lang').addEventListener('click',()=>{state.lang=state.lang==='en'?'ar':'en';save();applyLang();render()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('input,textarea,select,button')){e.preventDefault();$('#go').click()}});
+window.addEventListener('storage',e=>{if(e.key===LS&&e.newValue){try{state=JSON.parse(e.newValue);applyLang();render()}catch(err){}}});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+applyLang();
+if(T().running&&remaining()<=0)complete(true);
+render();
+}
+</script>
+</body>
+</html>
