@@ -175,7 +175,30 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .fproj{font-size:13px;opacity:.85;margin-top:6px;justify-content:center;max-width:240px;overflow:hidden;white-space:nowrap}
 .mini .ctl{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:grid;place-content:center;color:#fff;padding:0;flex:none}
 .mini .ctl svg{width:13px;height:13px;fill:#fff;stroke:none}
-.focus{position:fixed;inset:0;background:var(--mode);color:#fff;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;transition:background .4s}
+.focus{position:fixed;inset:0;background:var(--mode);color:#fff;z-index:20;display:grid;place-items:center;padding:20px;transition:background .4s;overflow:hidden}
+.fbg{position:absolute;inset:0;background-size:cover;background-position:center}
+.fbg svg{width:100%;height:100%;display:block}
+.fpanel{position:relative;display:grid;gap:14px;justify-items:center;padding:26px 34px;border-radius:30px;transition:background .3s}
+.focus.custom .fpanel{background:rgba(18,12,10,.34);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.focus.custom .fpanel,.focus.custom .x{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.focus.custom .modes button[aria-pressed=true],.focus.custom .fctl .go{color:#2a1f1a;text-shadow:none}
+.focus .x.bgb{inset-inline-end:auto;inset-inline-start:20px}
+.focus .x{z-index:2}
+.bgpop{position:absolute;z-index:3;top:104px;inset-inline-start:20px;width:min(340px,calc(100vw - 40px));max-height:calc(100vh - 130px);overflow:auto;background:#211915;color:#f3ebe5;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-shadow:none}
+.bgpop h4{margin:12px 0 8px;font-size:13px;font-weight:500;color:#b8a89e}.bgpop h4:first-child{margin-top:0}
+.bgpop .auto{width:100%;min-height:40px;border:1px solid rgba(255,255,255,.15);color:inherit;display:flex;align-items:center;gap:10px;padding:0 12px}
+.bgpop .auto i{width:20px;height:20px;border-radius:50%;background:conic-gradient(#c9402c 0 33%,#23857b 0 66%,#3463a8 0)}
+.bgpop .on{outline:2px solid #fff;outline-offset:2px}
+.bgsw{display:flex;flex-wrap:wrap;gap:8px}
+.bgsw button{width:28px;height:28px;border-radius:50%;padding:0}
+.bgsw label{width:28px;height:28px;border-radius:50%;border:1.5px dashed #b8a89e;position:relative;display:grid;place-content:center;color:#b8a89e;cursor:pointer}
+.bgsw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scenes button{padding:0;display:grid;gap:4px;color:inherit;font-size:12px;text-align:center;border-radius:8px}
+.scenes button span.th{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+.scenes svg{width:100%;height:100%;display:block}
+.bgpop .row2{display:flex;gap:8px;flex-wrap:wrap}
+.bgpop .row2 button{min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.15);color:inherit}
 .focus .x{position:absolute;top:56px;inset-inline-end:20px;color:#fff;background:rgba(255,255,255,.15);padding:8px 14px;display:flex;gap:6px;align-items:center}
 .modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .modes button{background:rgba(255,255,255,.15);color:#fff;padding:8px 16px;min-height:40px}
@@ -299,7 +322,11 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
   <button class="ctl" id="miniStop" data-i18n-title="stop"><svg><use href="#i-stop"/></svg></button>
 </div>
 <div class="focus" id="focus" hidden>
+  <div class="fbg" id="fbg" aria-hidden="true"></div>
   <button class="x" id="closeFocus"><svg class="i"><use href="#i-min"/></svg><span data-i18n="minimize"></span></button>
+  <button class="x bgb" id="bgBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-pal"/></svg><span data-i18n="bg"></span></button>
+  <div class="bgpop" id="bgpop" hidden role="dialog"></div>
+  <div class="fpanel">
   <div class="modes"><button data-m="focus" data-i18n="focus"></button><button data-m="short" data-i18n="short"></button><button data-m="long" data-i18n="long"></button></div>
   <div class="dial">
     <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="8"/><circle id="arc" cx="100" cy="100" r="90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="565.5" style="transition:stroke-dashoffset .3s linear"/></svg>
@@ -307,7 +334,9 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
   </div>
   <div class="fctl"><button class="go" id="go"></button><button id="reset" data-i18n="reset"></button><button id="skip" data-i18n="skip"></button></div>
   <div class="cycle" id="cycle"></div>
+  </div>
 </div>
+<input type="file" id="bgFile" accept="image/*" hidden>
 <div class="cmenu" id="cmenu" hidden role="menu"></div><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><input type="file" id="ctxImg" accept="image/*" hidden>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo" hidden data-i18n="undo"></button></div>
 <script>
@@ -323,7 +352,7 @@ today:'اليوم',tomorrow:'بكرة',week:'هذا الأسبوع',planned:'ا�
 estTime:'الوقت المتوقع',toDo:'مهام متبقية',elapsed:'الوقت المنقضي',doneCnt:'مهام منجزة',addTo:'أضف مهمة إلى «{p}» واضغط Enter',addPlain:'أضف مهمة واضغط Enter',showDone:'إظهار المنجزة',hideDone:'إخفاء المنجزة',
 empty:'مفيش مهام هنا — اكتب أول مهمة في الشريط اللي فوق',pick:'اختار مهمة وابدأ',focusNoTask:'تركيز بدون مهمة محددة',breakNow:'وقت راحة — قوم اتحرك شوية',
 pomodoro:'بومودورو',dueDate:'تاريخ الاستحقاق',project:'المشروع',reminder:'تذكير',priority:'الأولوية',pri:['بدون','منخفضة','متوسطة','عالية'],addSub:'إضافة مهمة فرعية…',note:'إضافة ملاحظة…',notesL:'الملاحظات:',createdOn:'اتعملت يوم {d}',none:'إلغاء',close:'إغلاق',delTask:'حذف المهمة',
-delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',addImg:'إضافة صورة للمشروع',cRename:'إعادة تسمية',cColor:'اللون',cCustom:'لون مخصص',cUp:'نقل لأعلى',cDown:'نقل لأسفل',cAllDone:'تعليم كل المهام كمنجزة',cDel:'حذف المشروع',dTitle:'حذف «{p}»؟',dBody:'المشروع ده فيه {n} مهمة. تحب تعمل إيه فيهم؟',dBody0:'المشروع ده مفيهوش مهام.',dMove:'انقل المهام لـ «{p}» واحذف المشروع',dAll:'احذف المشروع ومهامه',dOnly:'احذف المشروع',allDoneT:'اتعلّمت {n} مهام كمنجزة',projDeleted:'اتحذف المشروع',lastProj:'لازم يفضل مشروع واحد على الأقل',chgImg:'تغيير صورة المشروع',rmImg:'إزالة الصورة',badImg:'مقدرتش أقرا الصورة دي، جرّب صورة تانية',
+delT:'اتحذفت المهمة',undo:'تراجع',doneT:'تم إنجاز المهمة',focusDone:'أحسنت! جلسة تركيز كاملة',focusDoneN:'خلصت جلسة تركيز، خد راحة',breakDone:'الراحة خلصت',breakDoneN:'الراحة خلصت، يلا نكمل',remindN:'تذكير',estS:'جلسات متوقعة',pTitle:'الوقت المتوقع للبومودورو',pEst:'عدد البومودورو المتوقع',pLen:'مدة البومودورو (دقيقة)',ok:'موافق',cancel:'إلغاء',renameHint:'اضغط لتغيير الاسم',addImg:'إضافة صورة للمشروع',cRename:'إعادة تسمية',bg:'الخلفية',bgAuto:'تلقائي (لون حسب الوضع)',bgColors:'ألوان',bgScenes:'مناظر طبيعية',bgImage:'صورة من جهازك',bgUpload:'اختيار صورة',bgRemove:'إزالة الصورة',bgBig:'الصورة كبيرة ومقدرتش أحفظها، جرّب صورة أصغر',sc:{mount:'جبال وقت الغروب',sea:'بحر الصبح',forest:'غابة',desert:'صحرا',night:'سماء بالليل',aurora:'شفق قطبي'},cColor:'اللون',cCustom:'لون مخصص',cUp:'نقل لأعلى',cDown:'نقل لأسفل',cAllDone:'تعليم كل المهام كمنجزة',cDel:'حذف المشروع',dTitle:'حذف «{p}»؟',dBody:'المشروع ده فيه {n} مهمة. تحب تعمل إيه فيهم؟',dBody0:'المشروع ده مفيهوش مهام.',dMove:'انقل المهام لـ «{p}» واحذف المشروع',dAll:'احذف المشروع ومهامه',dOnly:'احذف المشروع',allDoneT:'اتعلّمت {n} مهام كمنجزة',projDeleted:'اتحذف المشروع',lastProj:'لازم يفضل مشروع واحد على الأقل',chgImg:'تغيير صورة المشروع',rmImg:'إزالة الصورة',badImg:'مقدرتش أقرا الصورة دي، جرّب صورة تانية',
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
 projects:'المشاريع',del:'حذف',color:'لون',projName:'اسم المشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',
@@ -333,7 +362,7 @@ today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
 empty:'No tasks here — type your first one in the bar above',pick:'Pick a task and start',focusNoTask:'Focusing without a task',breakNow:'Break time — stand up and stretch',
 pomodoro:'Pomodoro',dueDate:'Due Date',project:'Project',reminder:'Reminder',priority:'Priority',pri:['None','Low','Medium','High'],addSub:'Add a subtask…',note:'Add a note…',notesL:'Notes:',createdOn:'Created on {d}',none:'Clear',close:'Close',delTask:'Delete task',
-delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',addImg:'Add project picture',cRename:'Rename',cColor:'Colour',cCustom:'Custom colour',cUp:'Move up',cDown:'Move down',cAllDone:'Mark all tasks completed',cDel:'Delete project',dTitle:'Delete "{p}"?',dBody:'This project has {n} tasks. What should happen to them?',dBody0:'This project has no tasks.',dMove:'Move tasks to "{p}" and delete the project',dAll:'Delete the project and its tasks',dOnly:'Delete project',allDoneT:'{n} tasks marked completed',projDeleted:'Project deleted',lastProj:'At least one project has to stay',chgImg:'Change project picture',rmImg:'Remove picture',badImg:"Couldn't read that image, try another one",
+delT:'Task deleted',undo:'Undo',doneT:'Task completed',focusDone:'Nice! Full focus session',focusDoneN:'Focus session done — take a break',breakDone:'Break is over',breakDoneN:'Break is over — back to it',remindN:'Reminder',estS:'Estimated sessions',pTitle:'Estimated Pomodoro Time',pEst:'Estimated Pomodoros',pLen:'Pomodoro Length',ok:'OK',cancel:'Cancel',renameHint:'Click to rename',addImg:'Add project picture',cRename:'Rename',bg:'Background',bgAuto:'Automatic (colour per mode)',bgColors:'Colours',bgScenes:'Nature scenes',bgImage:'Your own picture',bgUpload:'Choose picture',bgRemove:'Remove picture',bgBig:"That picture is too big to save, try a smaller one",sc:{mount:'Sunset mountains',sea:'Morning sea',forest:'Forest',desert:'Desert',night:'Night sky',aurora:'Aurora'},cColor:'Colour',cCustom:'Custom colour',cUp:'Move up',cDown:'Move down',cAllDone:'Mark all tasks completed',cDel:'Delete project',dTitle:'Delete "{p}"?',dBody:'This project has {n} tasks. What should happen to them?',dBody0:'This project has no tasks.',dMove:'Move tasks to "{p}" and delete the project',dAll:'Delete the project and its tasks',dOnly:'Delete project',allDoneT:'{n} tasks marked completed',projDeleted:'Project deleted',lastProj:'At least one project has to stay',chgImg:'Change project picture',rmImg:'Remove picture',badImg:"Couldn't read that image, try another one",
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
 projects:'Projects',del:'Delete',color:'Colour',projName:'Project name',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',
@@ -463,7 +492,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   <div class="list" id="list">${showList.length?showList.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.1</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.5.0</span></div>`;
   renderToms();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
@@ -639,7 +668,49 @@ function renderTimer(){
   const n=S().every,c=x.count%n;$('#cycle').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('');
   drawTimer();
 }
-const openFocus=()=>{$('#focus').hidden=false;renderTimer()},closeFocus=()=>{$('#focus').hidden=true;renderTimer()};
+/* focus background */
+const BGK='tivodoro.bgimg';
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function scene(k,u){const g=(id,stops,x2=0,y2=1)=>`<linearGradient id="${id}${u}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`,F=id=>`url(#${id}${u})`;
+  let d='',b='';const r=rnd(k.length*977+13);
+  if(k==='mount'){d=g('a',[[0,'#2b1b4a'],[.45,'#b9476b'],[.75,'#f39a5b'],[1,'#ffd28a']]);
+    b=`<rect width="1600" height="900" fill="${F('a')}"/><circle cx="1080" cy="560" r="120" fill="#ffe2a6" opacity=".92"/><path d="M0 620L180 480 320 560 520 380 720 560 900 450 1100 600 1300 470 1600 620V900H0Z" fill="#7a3159"/><path d="M0 700L220 580 420 680 640 560 860 700 1080 590 1320 700 1600 610V900H0Z" fill="#4c2143"/><path d="M0 790L300 700 600 780 900 690 1200 790 1600 720V900H0Z" fill="#28132c"/>`}
+  else if(k==='sea'){d=g('a',[[0,'#7fb8e0'],[.55,'#cfe0ea'],[1,'#f9c9a4']])+g('b',[[0,'#4f8db5'],[1,'#123552']]);
+    b=`<rect width="1600" height="560" fill="${F('a')}"/><circle cx="800" cy="520" r="95" fill="#fff3dc"/><rect y="540" width="1600" height="360" fill="${F('b')}"/>`+Array.from({length:9},(_,i)=>`<rect x="${800-(140-i*12)}" y="${560+i*26}" width="${280-i*24}" height="5" rx="2.5" fill="#fff3dc" opacity="${.7-i*.06}"/>`).join('')+Array.from({length:14},()=>{const y=600+r()*280,x=r()*1500;return `<path d="M${x} ${y}q30 -10 60 0t60 0" stroke="#bfe0f2" stroke-width="3" fill="none" opacity=".35"/>`}).join('')}
+  else if(k==='forest'){d=g('a',[[0,'#d9ebe0'],[1,'#8fb89c']]);b=`<rect width="1600" height="900" fill="${F('a')}"/><circle cx="1200" cy="260" r="90" fill="#f4f8e8" opacity=".8"/>`;
+    [['#7aa58a',520,.35],['#4e7f63',640,.6],['#2b5440',760,.85],['#163526',870,1]].forEach(([c,y,sc])=>{let x=-40,p='';while(x<1640){const w=(50+r()*50)*sc+20,h=(160+r()*200)*sc;p+=`M${x} ${y}L${x+w/2} ${y-h}L${x+w} ${y}Z`;x+=w*.6}b+=`<path d="${p}" fill="${c}"/><rect y="${y-2}" width="1600" height="${900-y+2}" fill="${c}"/>`})}
+  else if(k==='desert'){d=g('a',[[0,'#f2b880'],[.6,'#f6d8ae'],[1,'#fbe9cf']]);
+    b=`<rect width="1600" height="900" fill="${F('a')}"/><circle cx="420" cy="260" r="80" fill="#fff6e2"/><path d="M0 600C300 520 520 540 800 620S1300 640 1600 560V900H0Z" fill="#e3a465"/><path d="M0 700C260 640 600 660 900 740S1400 720 1600 680V900H0Z" fill="#cd8648"/><path d="M0 800C400 760 700 790 1000 840S1450 820 1600 800V900H0Z" fill="#a9652f"/>`}
+  else if(k==='night'){d=g('a',[[0,'#070d26'],[.7,'#1f2f6b'],[1,'#3b4a8c']]);
+    b=`<rect width="1600" height="900" fill="${F('a')}"/>`+Array.from({length:160},()=>`<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*620).toFixed(0)}" r="${(r()*1.8+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`).join('')+`<circle cx="1250" cy="200" r="70" fill="#f3efd8"/><circle cx="1280" cy="180" r="62" fill="#0c1536"/><path d="M0 720C250 640 450 660 700 720S1200 640 1600 700V900H0Z" fill="#0b1230"/><path d="M0 800C300 760 600 780 900 820S1400 780 1600 800V900H0Z" fill="#050a1d"/>`}
+  else{d=g('a',[[0,'#041019'],[1,'#0e2b3b']])+g('b',[[0,'#3df2a0'],[.5,'#2bc6c9'],[1,'#7a5cff']],1,0)+`<filter id="f${u}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>`;
+    b=`<rect width="1600" height="900" fill="${F('a')}"/>`+Array.from({length:90},()=>`<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*500).toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity=".6"/>`).join('')+`<g filter="url(#f${u})" opacity=".75"><path d="M-50 380C250 200 500 420 800 260S1300 160 1650 300" stroke="${F('b')}" stroke-width="90" fill="none"/><path d="M-50 470C300 330 600 520 900 380S1400 300 1650 420" stroke="${F('b')}" stroke-width="50" fill="none" opacity=".7"/></g><path d="M0 700L260 520 420 620 640 460 880 650 1080 540 1320 660 1600 560V900H0Z" fill="#c9d6e0"/><path d="M0 760L300 640 560 740 820 620 1100 740 1400 650 1600 720V900H0Z" fill="#1b2a38"/>`}
+  return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${d}</defs>${b}</svg>`}
+const SCN=['mount','sea','forest','desert','night','aurora'],BGC=['#c9402c','#b5487a','#7a4fb5','#3463a8','#2a86c9','#23857b','#2e9e57','#6b8f2a','#e08a2e','#5a4a42','#2a1f1a','#1b2a38'];
+const BG=()=>S().fbg||{t:'auto'};
+function applyBg(){const f=$('#focus'),el=$('#fbg'),b=BG();el.innerHTML='';el.style.background='';
+  if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'bg');
+  else if(b.t==='img'){let d=null;try{d=localStorage.getItem(BGK)}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else{S().fbg={t:'auto'}}}
+  f.classList.toggle('custom',BG().t!=='auto')}
+function renderBgPop(){const b=BG(),p=$('#bgpop');let has=false;try{has=!!localStorage.getItem(BGK)}catch(e){}
+  p.innerHTML=`<button class="auto${b.t==='auto'?' on':''}" data-bg="auto"><i></i>${esc(t('bgAuto'))}</button>
+  <h4>${esc(t('bgColors'))}</h4><div class="bgsw">${BGC.map(c=>`<button data-bg="color" data-v="${c}" style="background:${c}" class="${b.t==='color'&&b.v===c?'on':''}" aria-label="${c}"></button>`).join('')}<label title="${esc(t('cCustom'))}">+<input type="color" id="bgCol" value="${esc(b.t==='color'?b.v:'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label></div>
+  <h4>${esc(t('bgScenes'))}</h4><div class="scenes">${SCN.map(k=>`<button data-bg="scene" data-v="${k}"><span class="th${b.t==='scene'&&b.v===k?' on':''}">${scene(k,'t'+k)}</span>${esc(t('sc')[k])}</button>`).join('')}</div>
+  <h4>${esc(t('bgImage'))}</h4><div class="row2"><button data-bg="pick"${b.t==='img'?' class="on"':''}>${esc(t('bgUpload'))}</button>${has?`<button data-bg="rmimg">${esc(t('bgRemove'))}</button>`:''}</div>`}
+function setBg(v){S().fbg=v;save();applyBg();renderBgPop()}
+$('#bgBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('#bgpop');if(p.hidden){renderBgPop();p.hidden=false}else p.hidden=true});
+$('#bgpop').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;const k=x.dataset.bg;
+  if(k==='auto')setBg({t:'auto'});else if(k==='color')setBg({t:'color',v:x.dataset.v});else if(k==='scene')setBg({t:'scene',v:x.dataset.v});
+  else if(k==='pick')$('#bgFile').click();else if(k==='rmimg'){try{localStorage.removeItem(BGK)}catch(err){}if(BG().t==='img')setBg({t:'auto'});else renderBgPop()}});
+$('#bgpop').addEventListener('input',e=>{if(e.target.id==='bgCol'){S().fbg={t:'color',v:e.target.value};save();applyBg()}});
+$('#bgpop').addEventListener('change',e=>{if(e.target.id==='bgCol')renderBgPop()});
+$('#focus').addEventListener('pointerdown',e=>{if(!$('#bgpop').hidden&&!e.target.closest('#bgpop,#bgBtn'))$('#bgpop').hidden=true});
+$('#bgFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const W=1920,H=1200,k=Math.min(1,Math.max(W/im.naturalWidth,H/im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL('image/jpeg',.8);
+    try{localStorage.setItem(BGK,d)}catch(err){try{d=c.toDataURL('image/jpeg',.55);localStorage.setItem(BGK,d)}catch(err2){toast(t('bgBig'));return}}setBg({t:'img'})};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast(t('badImg'))};im.src=u});
+const openFocus=()=>{applyBg();$('#bgpop').hidden=true;$('#focus').hidden=false;renderTimer()},closeFocus=()=>{$('#bgpop').hidden=true;$('#focus').hidden=true;renderTimer()};
 $('#openFocus').addEventListener('click',openFocus);$('#miniRing').addEventListener('click',openFocus);$('#miniName').addEventListener('click',openFocus);$('#closeFocus').addEventListener('click',closeFocus);
 $('#miniGo').addEventListener('click',()=>{T().running?pauseT():startT();save();renderAll()});
 $('#miniStop').addEventListener('click',()=>{const x=T();x.running=false;x.mode='focus';x.left=dur('focus');x.tid=null;save();renderAll()});
@@ -674,7 +745,7 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.4.1</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.5.0</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
@@ -703,7 +774,7 @@ $$('.top [data-v]').forEach(b=>b.addEventListener('click',()=>go(U().view===b.da
 $('#lang').addEventListener('click',()=>{state.lang=state.lang==='en'?'ar':'en';save();applyLang();renderAll()});
 $('#menu').addEventListener('click',()=>$('#side').classList.toggle('open'));
 document.addEventListener('pointerdown',e=>{if(sel&&e.button===0&&!e.target.closest('#detail,.row,#pop,#mini,#toast,#focus'))closeDetail()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#pop'))closePomo();else if(!$('#focus').hidden)closeFocus();else if(sel&&!e.target.isContentEditable)closeDetail()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#pop'))closePomo();else if(!$('#bgpop').hidden)$('#bgpop').hidden=true;else if(!$('#focus').hidden)closeFocus();else if(sel&&!e.target.isContentEditable)closeDetail()}
   if(e.code==='Space'&&!e.target.closest('input,textarea,select,button')&&!e.target.isContentEditable&&active()){e.preventDefault();T().running?pauseT():startT();save();renderAll()}});
 window.addEventListener('storage',e=>{if(e.key===LS&&e.newValue){try{state=migrate(JSON.parse(e.newValue));applyLang();renderAll()}catch(err){}}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
