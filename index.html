@@ -7,18 +7,18 @@
 <meta name="description" content="Tivodoro — Pomodoro timer and to-do list. مؤقّت بومودورو وقائمة مهام.">
 <meta name="theme-color" content="#c9402c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon-48.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(plex-la-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(plex-la-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(plex-la-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Readex;font-weight:300;font-display:swap;src:url(readex-300.woff2) format("woff2")}
-@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(readex-500.woff2) format("woff2")}
-@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(readex-700.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-la-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/plex-la-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-la-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Readex;font-weight:300;font-display:swap;src:url(fonts/readex-300.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:500;font-display:swap;src:url(fonts/readex-500.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:700;font-display:swap;src:url(fonts/readex-700.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#17120f);--card:light-dark(#fff,#221b17);--ink:light-dark(#2a1f1a,#f3ebe5);--mute:light-dark(#7d6d64,#a8978d);--line:light-dark(#ecdfd6,#3a2e28);--mode:#c9402c;--soft:light-dark(#fbe3dd,#3d211b)}
 body[data-mode=short]{--mode:#23857b;--soft:light-dark(#d8efec,#16302d)}
 body[data-mode=long]{--mode:#3463a8;--soft:light-dark(#dce6f5,#18243a)}
@@ -35,9 +35,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 input,select,textarea{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
 textarea{padding:10px 12px;width:100%;min-height:90px}
 .hero{background:var(--mode);color:#fff;transition:background .5s}
-.hero{-webkit-app-region:drag;app-region:drag}
-.hero button,.hero input,.hero a{-webkit-app-region:no-drag;app-region:no-drag}
-@media (display-mode: window-controls-overlay){.hero{padding-top:calc(env(titlebar-area-height,32px) + 12px)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font:700 26px/1 Readex,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
 .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
@@ -125,7 +122,7 @@ td.n{text-align:end;white-space:nowrap}
 <body data-mode="focus">
 <header class="hero band">
   <div class="wrap">
-    <div class="top"><div class="brand"><img src="icon-192.png" alt="">Tivodoro</div><button class="lang" id="lang">English</button></div>
+    <div class="top"><div class="brand"><img src="icons/icon-192.png" alt="">Tivodoro</div><button class="lang" id="lang">English</button></div>
     <div class="modes" role="group">
       <button data-m="focus" data-i18n="focus"></button><button data-m="short" data-i18n="short"></button><button data-m="long" data-i18n="long"></button>
     </div>
@@ -217,7 +214,7 @@ function applyLang(){
 let ac=null;
 const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 function beep(){if(!S().sound||!ac)return;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+d;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.25);o.start(s);o.stop(s+.3)})}
-function notify(msg){if(!S().notify)return;try{if(window.Notification&&Notification.permission==='granted'){const opts={body:msg,icon:'icon-192.png',tag:'tivodoro'};navigator.serviceWorker?.ready?.then(r=>r.showNotification('Tivodoro',opts)).catch(()=>new Notification('Tivodoro',opts))}}catch(e){}}
+function notify(msg){if(!S().notify)return;try{if(window.Notification&&Notification.permission==='granted'){const opts={body:msg,icon:'icons/icon-192.png',tag:'tivodoro'};navigator.serviceWorker?.ready?.then(r=>r.showNotification('Tivodoro',opts)).catch(()=>new Notification('Tivodoro',opts))}}catch(e){}}
 function askNotify(){try{if(S().notify&&window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}catch(e){}}
 
 function remaining(){const x=T();return x.running?Math.max(0,Math.round((x.endAt-Date.now())/1000)):x.left}
