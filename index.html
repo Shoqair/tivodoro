@@ -726,7 +726,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.3</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -759,7 +759,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.2</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.3</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -772,12 +772,12 @@ const maxOrder=()=>state.tasks.reduce((m,x)=>Math.max(m,x.order||0),0);
 function newTask(title,o){return Object.assign({id:uid(),title,pid:state.projects[0].id,est:1,done:0,due:'',pri:0,completed:false,created:Date.now(),order:maxOrder()+1,note:'',subs:[],remind:'',reminded:false,sec:'',tags:[],repeat:''},o)}
 C.addEventListener('submit',e=>{
   if(e.target.id==='secF'){e.preventDefault();const n=$('#secN').value.trim();if(!n)return;state.sections.push({id:uid(),pid:U().view.slice(2),name:n,collapsed:false});secForm=false;save();renderAll();return}
-  if(e.target.dataset.addsec){e.preventDefault();const inp=e.target.querySelector('input'),title=inp.value.trim();if(!title)return;state.tasks.push(newTask(title,{pid:U().view.slice(2),sec:e.target.dataset.addsec}));save();renderAll();return}
+  if(e.target.dataset.addsec){e.preventDefault();const inp=e.target.querySelector('input'),title=inp.value.trim();if(!title)return;state.tasks.push(newTask(title,{pid:U().view.slice(2),sec:e.target.dataset.addsec,...(pend.st?{st:{...pend.st}}:{})}));delete pend.st;save();renderAll();return}
   if(e.target.id!=='addf')return;e.preventDefault();const title=$('#at').value.trim();if(!title)return;
   const v=U().view;let pid=state.projects.find(p=>!p.archived)?.id||state.projects[0].id,due=newDue,tags=[];
   if(v.startsWith('p:'))pid=v.slice(2);if(v.startsWith('t:'))tags=[v.slice(2)];if(!due){if(v==='today')due=today();else if(v==='tomorrow')due=addDays(1);else if(v==='week'||v==='planned')due=today()}
-  state.tasks.push(newTask(title,{pid,est:newEst,due,tags}));
-  newEst=1;newDue='';save();renderAll();$('#at')?.focus()});
+  state.tasks.push(newTask(title,{pid,est:newEst,due,tags,...(pend.st?{st:{...pend.st}}:{})}));
+  newEst=1;newDue='';delete pend.st;save();renderAll();$('#at')?.focus()});
 C.addEventListener('click',e=>{
   const eb=e.target.closest('[data-e]');if(eb){const n=+eb.dataset.e;newEst=(n===newEst&&n<=5&&n>1)?n-1:Math.min(20,n);renderToms();return}
   if(e.target.closest('#tgDone')){U().showDone=!U().showDone;save();renderCenter();return}
@@ -804,6 +804,11 @@ C.addEventListener('keydown',e=>{if(e.key==='Escape'){if(e.target.classList.cont
 C.addEventListener('change',async e=>{if(e.target.id==='pimgF'){const f=e.target.files[0];e.target.value='';const p=state.projects.find(x=>x.id===U().view.slice(2));if(!f||!p)return;
     try{p.img=await shrink(f,128);save();renderAll()}catch(err){toast(t('badImg'))}return}
   if(e.target.id==='ad'){newDue=e.target.value;e.target.closest('.datebtn').classList.toggle('set',!!newDue)}});
+/* style toolbar for new-task inputs */
+const pend={};let aBar=null,aInp=null;
+function closeABar(){aBar?.remove();aBar=null;aInp=null}
+C.addEventListener('focusin',e=>{const inp=e.target.closest('#at,.secin');if(!inp||aInp===inp)return;closeABar();aInp=inp;inp.style.cssText=stCSS(pend.st);aBar=styleBar(inp,pend,()=>inp.focus())});
+C.addEventListener('focusout',e=>{const inp=e.target.closest('#at,.secin');if(!inp||inp!==aInp)return;if(aBar&&aBar.contains(e.relatedTarget))return;setTimeout(()=>{if(!aBar||aBar.contains(document.activeElement)||document.activeElement===aInp)return;closeABar()},0)});
 /* drag sections */
 let dragSec=null;
 C.addEventListener('dragstart',e=>{const sh=e.target.closest?.('.sech[draggable=true]');if(!sh||e.target.closest('.row'))return;dragSec=sh.dataset.sec;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','sec:'+dragSec)}catch(err){}setTimeout(()=>sh.classList.add('dragging'),0)});
@@ -1179,7 +1184,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.3</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
