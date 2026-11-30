@@ -765,7 +765,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -798,7 +798,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.3</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -910,8 +910,8 @@ function lazyBar(el,obj,refocus,after,opt){
   const open=()=>{if(!bar)bar=styleBar(el,obj,refocus,after,opt)},close=()=>{bar?.remove();bar=null};
   const hasSel=()=>{if(isField){try{return el.selectionStart!==el.selectionEnd}catch(e){return false}}const q=getSelection();return !!q&&!q.isCollapsed&&el.contains(q.anchorNode)&&el.contains(q.focusNode)};
   let dead=false;
-  const onSel=()=>setTimeout(()=>{if(!dead&&hasSel())open()},0),onKey=e=>{if(e.shiftKey||e.key==='Shift'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'))onSel()},onDbl=()=>setTimeout(()=>{if(!dead)open()},0);
-  const onEsc=e=>{if(e.key==='Escape'&&bar){e.preventDefault();e.stopImmediatePropagation();close()}};
+  const onSel=()=>setTimeout(()=>{if(!dead&&hasSel())open()},0),onKey=e=>{if(e.shiftKey||e.key==='Shift')onSel()},onDbl=()=>setTimeout(()=>{if(!dead)open()},0);
+  const onEsc=e=>{if(e.key==='Escape'&&bar){e.preventDefault();e.stopImmediatePropagation();close()}else if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.code==='KeyA')setTimeout(()=>{if(!dead)open()},0)};
   el.addEventListener('keydown',onEsc,true);el.addEventListener('input',close);el.addEventListener('mouseup',onSel);el.addEventListener('keyup',onKey);el.addEventListener('dblclick',onDbl);
   return{open,close,toggle(){bar?close():open()},get bar(){return bar},contains:n=>!!(bar&&n&&bar.contains(n)),destroy(){dead=true;close();el.removeEventListener('keydown',onEsc,true);el.removeEventListener('input',close);el.removeEventListener('mouseup',onSel);el.removeEventListener('keyup',onKey);el.removeEventListener('dblclick',onDbl)}}}
 function styleBar(el,obj,refocus,after,opt={}){
@@ -1263,7 +1263,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
@@ -1301,6 +1301,19 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp
   else if(e.key==='Enter'){e.preventDefault();pickSearch(sIdx)}else if(e.key==='Escape'){e.stopPropagation();closeSearch()}});
 $('#sres').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pickSearch(+b.dataset.i)});
 $('#search').addEventListener('pointerdown',e=>{if(e.target.id==='search')closeSearch()});
+/* undo / redo for every text field */
+const UM=new WeakMap();let umApplying=false;
+const isTxt=el=>el&&(el.isContentEditable||el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|email|url|)$/i.test(el.type||'')));
+const umGet=el=>el.isContentEditable?el.textContent:el.value;
+const umSel=el=>{if(el.isContentEditable){const q=getSelection();if(!q.rangeCount||!el.contains(q.anchorNode))return[umGet(el).length,umGet(el).length];const r=q.getRangeAt(0),a=document.createRange();a.selectNodeContents(el);a.setEnd(r.startContainer,r.startOffset);const st=a.toString().length;return[st,st+r.toString().length]}return[el.selectionStart??0,el.selectionEnd??0]};
+function umSet(el,e){umApplying=true;if(el.isContentEditable){el.textContent=e.v;const n=el.firstChild,q=getSelection(),r=document.createRange();if(n){r.setStart(n,Math.min(e.s,n.length));r.setEnd(n,Math.min(e.e,n.length))}else{r.selectNodeContents(el);r.collapse(true)}q.removeAllRanges();q.addRange(r)}
+  else{el.value=e.v;try{el.setSelectionRange(e.s,e.e)}catch(x){}}el.dispatchEvent(new Event('input',{bubbles:true}));umApplying=false}
+function umInit(el){if(!UM.has(el)){const[s0,e0]=umSel(el);UM.set(el,{st:[{v:umGet(el),s:s0,e:e0}],i:0,t:0})}return UM.get(el)}
+document.addEventListener('focusin',e=>{if(isTxt(e.target))umInit(e.target)},true);
+document.addEventListener('input',e=>{const el=e.target;if(umApplying||!isTxt(el))return;const m=umInit(el),[s0,e0]=umSel(el),v=umGet(el),now=Date.now();if(m.st[m.i].v===v)return;
+  m.st.length=m.i+1;const ty=e.inputType||'';if(now-m.t<700&&m.i>0&&m.last===ty&&/insertText|deleteContent/.test(ty))m.st[m.i]={v,s:s0,e:e0};else{m.st.push({v,s:s0,e:e0});m.i=m.st.length-1;if(m.st.length>200){m.st.shift();m.i--}}m.t=now;m.last=ty},true);
+document.addEventListener('keydown',e=>{const el=e.target;if(!(e.ctrlKey||e.metaKey)||e.altKey||!isTxt(el))return;const undo=e.code==='KeyZ'&&!e.shiftKey,redo=e.code==='KeyY'||(e.code==='KeyZ'&&e.shiftKey);if(!undo&&!redo)return;
+  e.preventDefault();e.stopPropagation();const m=umInit(el);if(undo&&m.i>0){m.i--;umSet(el,m.st[m.i])}else if(redo&&m.i<m.st.length-1){m.i++;umSet(el,m.st[m.i])}m.t=0},true);
 /* guided tour */
 let tour=null;
 const unionRect=els=>{els=els.filter(Boolean);if(!els.length)return null;let l=1e9,tp=1e9,r=-1e9,b=-1e9;els.forEach(e=>{const q=e.getBoundingClientRect();if(!q.width&&!q.height)return;l=Math.min(l,q.left);tp=Math.min(tp,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});return r<l?null:{left:l,top:tp,width:r-l,height:b-tp}};
