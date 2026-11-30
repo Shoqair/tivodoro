@@ -82,6 +82,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .addbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin-bottom:12px}
 .addbar:focus-within{border-color:var(--red)}
 .addbar>svg{color:var(--mute)}
+.brush{width:30px;height:30px;display:grid;place-content:center;padding:0;color:var(--mute);flex:none;border-radius:8px}.brush:hover{background:var(--hover);color:var(--red)}.brush svg{width:17px;height:17px}
 .addbar input[type=text]{flex:1;border:0;background:none;padding:8px 4px;min-height:40px}
 .addbar input[type=text]:focus{outline:none}
 .toms{display:flex;gap:1px;align-items:center}
@@ -393,7 +394,6 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .stbar .sr>button.fbb span{font:700 10px/1 Readex,sans-serif;color:var(--ink);background:var(--card);padding:1px 2px;border-radius:3px;letter-spacing:.3px}
 .stbar .sr>button.fbb.has span{background:transparent;color:#2a1f1a}
 .stbar .sr>button.fbb.has{border-color:light-dark(#cbbdb3,#6b5a50)}
-.stbar .sr>button.fbb[aria-expanded=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--red)}
 .sech[style*=background]{border-radius:8px;padding-inline:6px;border-bottom-color:transparent}
 .stbar .rst{margin-inline-start:auto;width:32px;height:32px;display:grid;place-content:center}.stbar .rst:hover{background:var(--hover)}
 .sech[draggable=true]{cursor:grab}.sech.dragging{opacity:.4}
@@ -448,6 +448,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L11 18l-5-5z"/><path d="M6 13c-2 0-3 1.5-3 3.2 0 1.6-1 2.8-1 2.8s3.5.6 5.3-1.1A3 3 0 0 0 8 15.5"/><path d="M17 2l5 5"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-min" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
 </svg>
@@ -725,17 +726,17 @@ function renderCenter(){
     const loose=byOrder(open.filter(x=>!valid.has(x.sec)));
     body=`<div class="list" data-sec="">${loose.map(rowHTML).join('')}</div>${!loose.length&&!secs.length?`<div class="empty">${esc(t('empty'))}</div>`:''}`;
     body+=secs.map(z=>{const ts=byOrder(open.filter(x=>x.sec===z.id));return `<div class="sech" data-sec="${esc(z.id)}" draggable="true"${z.st?.fb?` style="${esc(fbS(z.st))}"`:''}><button class="tg" data-s="tg" aria-expanded="${!z.collapsed}">${ic(z.collapsed?'chev':'down','flip')}</button><span class="grip" aria-hidden="true">${ic('grip')}</span><span class="sn" data-s="name" title="${esc(t('renameHint'))}"${stA(z.st)}>${esc(z.name)}</span><span class="c dig">${ts.length}</span><span class="sp"></span><button class="ib" data-s="add" title="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}">${ic('plus')}</button><button class="ib" data-s="del" title="${esc(t('secDel'))}" aria-label="${esc(t('secDel'))}">${ic('trash')}</button></div>
-      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${ts.map(rowHTML).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<input class="secin" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"></form>`:''}`}`}).join('');
+      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${ts.map(rowHTML).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input class="secin" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"></form>`:''}`}`}).join('');
     body+=secForm?`<form class="addsec" id="secF"><input id="secN" placeholder="${esc(t('secName'))}" aria-label="${esc(t('secName'))}" autocomplete="off"><button type="button" class="btn" id="secX">${esc(t('cancel'))}</button></form>`:`<button class="secbtn" id="secBtn">${ic('plus')}${esc(t('secAdd'))}</button>`}
   else{const ls=sortT(open);body=`<div class="list" data-sec="">${ls.length?ls.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>`}
   const title=isP?p.name:isT?'#'+g.name:t(v);
   c.innerHTML=`<div class="head">${isP?`<div class="pav"><button id="pimgBtn" class="${p.img?'has':''}" title="${esc(p.img?t('chgImg'):t('addImg'))}" aria-label="${esc(p.img?t('chgImg'):t('addImg'))}">${p.img?`<img src="${esc(p.img)}" alt="">`:ic('img')}</button>${p.img?`<button class="rm" id="pimgRm" title="${esc(t('rmImg'))}" aria-label="${esc(t('rmImg'))}">${ic('x')}</button>`:''}<input type="file" id="pimgF" accept="image/*" hidden></div>`:''}<h1 id="ptitle"${isP?` class="ed" title="${esc(t('renameHint'))}"${stA(p.st)}`:''}${isT?` style="color:${esc(g.color)}"`:''}>${esc(title)}</h1></div>
   ${isP&&p.archived?`<div class="banner">${ic('arch')}<span>${esc(t('archBanner'))}</span><span class="sp"></span><button class="btn" id="unarch">${esc(t('cUnarch'))}</button></div>`:''}
   <div class="stats"><div><b class="dig">${big(estM)}</b><span>${esc(t('estTime'))}</span></div><div><b class="dig">${open.length}</b><span>${esc(t('toDo'))}</span></div><div><b class="dig">${big(elM)}</b><span>${esc(t('elapsed'))}</span></div><div><b class="dig">${done.length}</b><span>${esc(t('doneCnt'))}</span></div></div>
-  ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
+  ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.5</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.6</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -768,7 +769,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.5</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.6</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -814,10 +815,13 @@ C.addEventListener('change',async e=>{if(e.target.id==='pimgF'){const f=e.target
     try{p.img=await shrink(f,128);save();renderAll()}catch(err){toast(t('badImg'))}return}
   if(e.target.id==='ad'){newDue=e.target.value;e.target.closest('.datebtn').classList.toggle('set',!!newDue)}});
 /* style toolbar for new-task inputs */
-const pend={};let aBar=null,aInp=null;
-function closeABar(){aBar?.remove();aBar=null;aInp=null}
-C.addEventListener('focusin',e=>{const inp=e.target.closest('#at,.secin');if(!inp||aInp===inp)return;closeABar();aInp=inp;inp.style.cssText=stCSS(pend.st);aBar=styleBar(inp,pend,()=>inp.focus(),null,{field:true,box:()=>inp.closest('#addf,.addin')})});
-C.addEventListener('focusout',e=>{const inp=e.target.closest('#at,.secin');if(!inp||inp!==aInp)return;if(aBar&&aBar.contains(e.relatedTarget))return;setTimeout(()=>{if(!aBar||aBar.contains(document.activeElement)||document.activeElement===aInp)return;closeABar()},0)});
+const pend={};let aCtl=null,aInp=null;
+function closeABar(){aCtl?.destroy();aCtl=null;aInp=null}
+function ensureA(inp){if(aInp===inp&&aCtl)return aCtl;closeABar();aInp=inp;inp.style.cssText=stCSS(pend.st);const box=inp.closest('#addf,.addin');const fb=safeCol(pend.st?.fb);if(box){box.style.background=fb;box.style.color=fb?'#2a1f1a':''}aCtl=lazyBar(inp,pend,()=>inp.focus(),null,{field:true,box:()=>inp.closest('#addf,.addin')});return aCtl}
+C.addEventListener('focusin',e=>{const inp=e.target.closest('#at,.secin');if(inp)ensureA(inp)});
+C.addEventListener('focusout',e=>{const inp=e.target.closest('#at,.secin');if(!inp||inp!==aInp)return;if(aCtl?.contains(e.relatedTarget)||e.relatedTarget?.closest?.('.brush'))return;setTimeout(()=>{if(!aCtl||aCtl.contains(document.activeElement)||document.activeElement===aInp||document.activeElement?.closest?.('.brush'))return;closeABar()},0)});
+C.addEventListener('pointerdown',e=>{if(e.target.closest('.brush'))e.preventDefault()});
+C.addEventListener('click',e=>{const b=e.target.closest('.brush');if(!b)return;const inp=b.closest('form').querySelector('#at,.secin');if(!inp)return;inp.focus();ensureA(inp).toggle()});
 /* drag sections */
 let dragSec=null;
 C.addEventListener('dragstart',e=>{const sh=e.target.closest?.('.sech[draggable=true]');if(!sh||e.target.closest('.row'))return;dragSec=sh.dataset.sec;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','sec:'+dragSec)}catch(err){}setTimeout(()=>sh.classList.add('dragging'),0)});
@@ -854,21 +858,30 @@ const stA=(st,noSize)=>{const c=stCSS(st,noSize);return c?` style="${esc(c)}"`:'
 function editInline(el,done,obj){
   const old=el.textContent,oldSt=obj?JSON.stringify(obj.st||null):null;el.setAttribute('contenteditable','plaintext-only');if(!el.isContentEditable)el.setAttribute('contenteditable','true');el.focus();
   const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);
-  let fin=false,bar=null;
+  let fin=false,bar=null,ctl=null;
   const key=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};
-  const end=ok=>{if(fin)return;fin=true;bar?.remove();document.removeEventListener('focusin',fin2);const rw=el.closest('.row');if(rw&&!rw.classList.contains('done'))rw.draggable=true;const sh=el.closest('.sech');if(sh)sh.draggable=true;el.removeEventListener('keydown',key);el.removeEventListener('blur',blur);el.removeAttribute('contenteditable');
+  const end=ok=>{if(fin)return;fin=true;bar?.remove();ctl?.destroy();document.removeEventListener('focusin',fin2);const rw=el.closest('.row');if(rw&&!rw.classList.contains('done'))rw.draggable=true;const sh=el.closest('.sech');if(sh)sh.draggable=true;el.removeEventListener('keydown',key);el.removeEventListener('blur',blur);el.removeAttribute('contenteditable');
     if(!ok&&obj){const o=JSON.parse(oldSt);if(o)obj.st=o;else delete obj.st}
     const v=el.textContent.replace(/\s+/g,' ').trim();if(!ok||!v){el.textContent=old;if(obj){el.style.cssText=stCSS(obj.st,el.dataset.nosz==='1')}if(!ok&&obj){save();renderAll()}return}
     if(obj&&oldSt!==JSON.stringify(obj.st||null)){save();if(v===old){renderAll();return}}done(v!==old?v:null)};
-  const inBar=n=>bar&&n&&bar.contains(n);
+  const inBar=n=>!!n&&((bar&&bar.contains(n))||(ctl&&ctl.contains(n)));
   const blur=e=>{if(inBar(e.relatedTarget))return;setTimeout(()=>{if(!fin&&!inBar(document.activeElement)&&document.activeElement!==el)end(true)},0)};
   const fin2=e=>{if(!fin&&e.target!==el&&!inBar(e.target))end(true)};
   el.addEventListener('keydown',key);el.addEventListener('blur',blur);
   if(!obj)return;
   const sh=el.closest('.sech');if(sh)sh.draggable=false;
-  const fbox=el.closest('.row,.sech');bar=styleBar(el,obj,()=>el.focus(),null,{field:!!fbox,box:()=>fbox});
+  const fbox=el.closest('.row,.sech');
+  if(fbox){const q=getSelection();q.collapse(el,el.childNodes.length);ctl=lazyBar(el,obj,()=>el.focus(),null,{field:true,box:()=>fbox})}
+  else bar=styleBar(el,obj,()=>el.focus(),null,{field:false});
   setTimeout(()=>document.addEventListener('focusin',fin2),0);
 }
+function lazyBar(el,obj,refocus,after,opt){
+  let bar=null;const isField=el.tagName==='INPUT'||el.tagName==='TEXTAREA';
+  const open=()=>{if(!bar)bar=styleBar(el,obj,refocus,after,opt)},close=()=>{bar?.remove();bar=null};
+  const hasSel=()=>{if(isField){try{return el.selectionStart!==el.selectionEnd}catch(e){return false}}const q=getSelection();return !!q&&!q.isCollapsed&&el.contains(q.anchorNode)&&el.contains(q.focusNode)};
+  const onSel=()=>setTimeout(()=>{if(hasSel())open()},0),onKey=e=>{if(e.shiftKey||e.key==='Shift'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'))onSel()},onDbl=()=>setTimeout(open,0);
+  el.addEventListener('input',close);el.addEventListener('mouseup',onSel);el.addEventListener('keyup',onKey);el.addEventListener('dblclick',onDbl);
+  return{open,close,toggle(){bar?close():open()},get bar(){return bar},contains:n=>!!(bar&&n&&bar.contains(n)),destroy(){close();el.removeEventListener('input',close);el.removeEventListener('mouseup',onSel);el.removeEventListener('keyup',onKey);el.removeEventListener('dblclick',onDbl)}}}
 function styleBar(el,obj,refocus,after,opt={}){
   const bar=document.createElement('div');bar.className='stbar';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label',t('stTitle'));document.body.appendChild(bar);
   const st=()=>obj.st||(obj.st={});let fbOpen=false;
@@ -975,8 +988,8 @@ function closePomo(){$('#pop')?.remove();document.removeEventListener('pointerdo
 function fitTitle(){const ta=$('#dTitle');if(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'}}
 const D=$('#detail');
 let dBar=null,dBarSt=null,dBarId=null;
-function closeDBar(rerender){if(!dBar)return;const x=task(dBarId);dBar.remove();dBar=null;if(x&&dBarSt!==JSON.stringify(x.st||null)){save();if(rerender)renderAll();else setTimeout(renderAll,0)}}
-D.addEventListener('focusin',e=>{if(e.target.id!=='dTitle'||dBar)return;const x=task(sel);if(!x)return;dBarId=x.id;dBarSt=JSON.stringify(x.st||null);const ta=e.target;dBar=styleBar(ta,x,()=>ta.focus(),fitTitle,{field:true,box:()=>[$(`.row[data-id="${CSS.escape(x.id)}"]`),$('#detail .dh')]})});
+function closeDBar(rerender){if(!dBar)return;const x=task(dBarId);dBar.destroy();dBar=null;if(x&&dBarSt!==JSON.stringify(x.st||null)){save();if(rerender)renderAll();else setTimeout(renderAll,0)}}
+D.addEventListener('focusin',e=>{if(e.target.id!=='dTitle'||dBar)return;const x=task(sel);if(!x)return;dBarId=x.id;dBarSt=JSON.stringify(x.st||null);const ta=e.target;dBar=lazyBar(ta,x,()=>ta.focus(),fitTitle,{field:true,box:()=>[$(`.row[data-id="${CSS.escape(x.id)}"]`),$('#detail .dh')]})});
 D.addEventListener('focusout',e=>{if(e.target.id!=='dTitle'||!dBar)return;if(dBar.contains(e.relatedTarget))return;setTimeout(()=>{if(!dBar||dBar.contains(document.activeElement)||document.activeElement?.id==='dTitle')return;closeDBar(true)},0)});
 D.addEventListener('click',e=>{const x=task(sel);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
   if(a==='toggle')return toggleDone(x);
@@ -1200,7 +1213,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.5</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.6</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
