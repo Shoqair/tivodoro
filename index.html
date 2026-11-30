@@ -431,7 +431,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .stbar .sr>button.fbb.has{border-color:light-dark(#cbbdb3,#6b5a50)}
 .sech[style*=background]{border-radius:8px;padding-inline:6px;border-bottom-color:transparent}
 .stbar .rst{margin-inline-start:auto;width:32px;height:32px;display:grid;place-content:center}.stbar .rst:hover{background:var(--hover)}
-.sech[draggable=true]{cursor:grab}.sech.dragging{opacity:.4}
+.sech[draggable=true]{cursor:pointer}.sech[draggable=true]:active{cursor:grabbing}.sech.dragging{opacity:.4}
 .sech.db{box-shadow:0 -3px 0 var(--red)}.sech.da{box-shadow:0 3px 0 var(--red)}
 .sech .grip{color:var(--mute);opacity:0;width:16px;display:grid;place-content:center}.sech:hover .grip{opacity:.8}.sech .grip svg{width:14px;height:14px}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:92vw}
@@ -772,7 +772,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.9</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -805,7 +805,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.9</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -831,7 +831,7 @@ C.addEventListener('click',e=>{
   if(e.target.closest('#secBtn')){secForm=true;addSec=null;renderCenter();return}
   if(e.target.closest('#secX')){secForm=false;renderCenter();return}
   const sh=e.target.closest('.sech');if(sh){$$('.sech.act').forEach(q=>q!==sh&&q.classList.remove('act'));sh.classList.add('act');const z=state.sections.find(q=>q.id===sh.dataset.sec);if(!z)return;const a=e.target.closest('[data-s]')?.dataset.s;
-    if(a==='tg'){z.collapsed=!z.collapsed;save();renderCenter()}
+    if(a==='tg'||(!a&&!e.target.closest('button,input,form'))){z.collapsed=!z.collapsed;save();renderCenter()}
     else if(a==='add'){z.collapsed=false;addSec=addSec===z.id?null:z.id;secForm=false;renderCenter()}
     else if(a==='name'){const el=e.target.closest('.sn');if(!el.isContentEditable)editInline(el,v=>{if(v)z.name=v;save();renderCenter()},z)}
     else if(a==='del'){const i=state.sections.indexOf(z),moved=state.tasks.filter(x=>x.sec===z.id);state.sections.splice(i,1);moved.forEach(x=>x.sec='');save();renderAll();toast(t('secDeleted'),()=>{state.sections.splice(i,0,z);moved.forEach(x=>x.sec=z.id);save();renderAll()})}
@@ -1272,7 +1272,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.9</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
