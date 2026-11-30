@@ -291,7 +291,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .sech .tg{width:26px;height:26px;display:grid;place-content:center;padding:0;color:var(--mute)}
 .sech .sn{font-weight:500;font-size:15px;padding:2px 6px;border-radius:6px;cursor:text}.sech .sn:hover{background:var(--hover)}
 .sech .c{color:var(--mute);font-size:13px}.sech .sp{flex:1}
-.sech .ib{width:30px;height:30px;opacity:0}.sech:hover .ib,.sech .ib:focus-visible{opacity:1}
+.sech .ib{width:30px;height:30px}.sech .ib:focus-visible{opacity:1}
 .sech.dropin{background:var(--hover);border-radius:8px}
 .addsec{display:flex;gap:8px;margin-top:14px}.addsec input{flex:1;min-height:40px}
 .secbtn{margin-top:16px;color:var(--mute);display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:14px}.secbtn:hover{background:var(--hover);color:var(--ink)}
@@ -411,7 +411,9 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .hasfb .bpill .chk{background:#fff}.hasfb .bpill .chk.on{background:#8a7a70}
 .card.hasfb .cm{justify-self:start}
 .row.hasfb .meta:not(:empty),.card.hasfb .cm{background:#fff;color:#7d6d64;border-radius:999px;padding:2px 8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.sech.hasfb .tg,.sech.hasfb .ib,.sech.hasfb .c,.sech.hasfb .grip{background:#fff;color:#7d6d64;border-radius:999px;opacity:1}
+.sech.hasfb .tg,.sech.hasfb .ib,.sech.hasfb .c,.sech.hasfb .grip{background:#fff;color:#7d6d64;border-radius:999px}
+.sech .ib,.sech .grip{opacity:0;transition:opacity .15s}
+.sech:hover .ib,.sech:focus-within .ib,.sech.act .ib,.sech:hover .grip,.sech.act .grip{opacity:1}
 .sech.hasfb .c{padding:0 7px}
 .addbar.hasfb>svg,.addin.hasfb>svg{color:inherit}.addbar.hasfb .brush,.addbar.hasfb .toms,.addbar.hasfb .datebtn,.addin.hasfb .brush{background:#fff;border-radius:999px}
 .addbar.hasfb .toms{padding:2px 4px}
@@ -765,7 +767,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.5</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -798,7 +800,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.5</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -823,7 +825,7 @@ C.addEventListener('click',e=>{
   if(e.target.closest('#unarch')){const p=state.projects.find(x=>x.id===U().view.slice(2));if(p){p.archived=false;save();renderAll();toast(t('unarchived'))}return}
   if(e.target.closest('#secBtn')){secForm=true;addSec=null;renderCenter();return}
   if(e.target.closest('#secX')){secForm=false;renderCenter();return}
-  const sh=e.target.closest('.sech');if(sh){const z=state.sections.find(q=>q.id===sh.dataset.sec);if(!z)return;const a=e.target.closest('[data-s]')?.dataset.s;
+  const sh=e.target.closest('.sech');if(sh){$$('.sech.act').forEach(q=>q!==sh&&q.classList.remove('act'));sh.classList.add('act');const z=state.sections.find(q=>q.id===sh.dataset.sec);if(!z)return;const a=e.target.closest('[data-s]')?.dataset.s;
     if(a==='tg'){z.collapsed=!z.collapsed;save();renderCenter()}
     else if(a==='add'){z.collapsed=false;addSec=addSec===z.id?null:z.id;secForm=false;renderCenter()}
     else if(a==='name'){const el=e.target.closest('.sn');if(!el.isContentEditable)editInline(el,v=>{if(v)z.name=v;save();renderCenter()},z)}
@@ -1263,7 +1265,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.4</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.5</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
@@ -1301,6 +1303,7 @@ $('#sq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp
   else if(e.key==='Enter'){e.preventDefault();pickSearch(sIdx)}else if(e.key==='Escape'){e.stopPropagation();closeSearch()}});
 $('#sres').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pickSearch(+b.dataset.i)});
 $('#search').addEventListener('pointerdown',e=>{if(e.target.id==='search')closeSearch()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sech'))$$('.sech.act').forEach(q=>q.classList.remove('act'))},true);
 /* undo / redo for every text field */
 const UM=new WeakMap();let umApplying=false;
 const isTxt=el=>el&&(el.isContentEditable||el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|email|url|)$/i.test(el.type||'')));
