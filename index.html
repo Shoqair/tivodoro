@@ -168,6 +168,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .df{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 .df span{flex:1;text-align:center}
 .mini{direction:ltr;transition:left .35s ease,transform .35s ease,border-radius .35s;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#231b17;color:#fff;border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:8;max-width:calc(100vw - 24px)}
+.mini{isolation:isolate;overflow:hidden}
+.mini .mbg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;border-radius:inherit}
+.mini .mbg svg{position:absolute;inset:0;width:100%;height:100%}
+.mini.custom{background:#231b17}
+.mini.custom .mbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,10,.55),rgba(18,12,10,.35));}
+.mini.custom .nm,.mini.custom .ring b{text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mini.custom .ctl,.mini.custom .mb2{background:rgba(18,12,10,.35)}
 .mini .msep{width:1px;height:28px;background:rgba(255,255,255,.18);flex:none}
 .mini .mb2{width:30px;height:30px;display:grid;place-content:center;color:rgba(255,255,255,.75);padding:0;flex:none;border-radius:8px}
 .mini .mb2:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -321,8 +328,10 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .tpls{display:grid;gap:8px;max-width:760px}
 .tpls div{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .tpls div span{flex:1}.tpls small{color:var(--mute)}
-.focus .x.sndb{inset-inline-end:auto;inset-inline-start:150px}
-.sndpop{top:104px;inset-inline-start:150px;width:min(280px,calc(100vw - 40px))}
+.focus .fbtns{position:absolute;top:56px;inset-inline-start:20px;display:flex;gap:8px;z-index:3}
+.focus .fbtns>.x{position:static}
+.focus .fbtns .bgpop{top:48px;inset-inline-start:0}
+.sndpop{top:104px;inset-inline-start:20px;width:min(280px,calc(100vw - 40px))}
 .sndpop .opts{display:grid;gap:6px}
 .sndpop .opts button{min-height:38px;border:1px solid rgba(255,255,255,.15);color:inherit;text-align:start;padding:0 12px}
 .sndpop .usnd{display:flex;gap:6px}.sndpop .usnd [data-amb]{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.sndpop .usnd [data-amb] span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sndpop .usnd small{color:#b8a89e}
@@ -487,6 +496,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
   </div>
 </div>
 <div class="mini" id="mini" hidden>
+  <div class="mbg" id="mbg" aria-hidden="true"></div>
   <button class="ring" id="miniRing" data-i18n-title="focusMode"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle id="miniArc" cx="27" cy="27" r="24" fill="none" stroke="#e8634c" stroke-width="3" stroke-linecap="round" stroke-dasharray="150.8"/></svg><b id="miniMin" class="ltr">25:00</b></button>
   <span class="nm" id="miniName" dir="auto"><b id="miniTask"></b><small id="miniProj" class="pj" hidden></small></span>
   <button class="ctl" id="miniGo"><svg><use href="#i-play"/></svg></button>
@@ -498,9 +508,9 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <div class="focus" id="focus" hidden>
   <div class="fbg" id="fbg" aria-hidden="true"></div>
   <button class="x" id="closeFocus"><svg class="i"><use href="#i-min"/></svg><span data-i18n="minimize"></span></button>
-  <button class="x bgb" id="bgBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-pal"/></svg><span data-i18n="bg"></span></button>
+  <div class="fbtns"><button class="x bgb" id="bgBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-pal"/></svg><span data-i18n="bg"></span></button>
   <div class="bgpop" id="bgpop" hidden role="dialog"></div>
-  <button class="x sndb" id="sndBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-snd"/></svg><span data-i18n="amb"></span></button>
+  <button class="x sndb" id="sndBtn" aria-haspopup="dialog"><svg class="i"><use href="#i-snd"/></svg><span data-i18n="amb"></span></button></div>
   <div class="bgpop sndpop" id="sndpop" hidden role="dialog"></div>
   <div class="fpanel">
   <div class="modes"><button data-m="focus" data-i18n="focus"></button><button data-m="short" data-i18n="short"></button><button data-m="long" data-i18n="long"></button></div>
@@ -749,7 +759,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.9</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -782,7 +792,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.9</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1086,7 +1096,7 @@ function renderTimer(){
   const pr=tk&&state.projects.find(p=>p.id===tk.pid),showP=!!pr&&x.mode==='focus';
   for(const el of [$('#miniProj'),$('#fproj')]){el.hidden=!showP;if(showP){el.innerHTML=`<i style="background:${esc(pr.color)}"></i><span></span>`;el.lastChild.textContent=pr.name}}
   $('#miniGo').innerHTML=`<svg><use href="#i-${x.running?'pause':'play'}"/></svg>`;$('#miniGo').setAttribute('aria-label',x.running?t('pause'):t('start'));
-  $('#mini').hidden=!active()||!$('#focus').hidden;$('#mini').classList.toggle('hid',!!U().miniHid);document.body.classList.toggle('minihid',!!U().miniHid&&!$('#mini').hidden);$('#miniRing').title=U().miniHid?t('showT'):t('focusMode');
+  $('#mini').hidden=!active()||!$('#focus').hidden;applyMiniBg();$('#mini').classList.toggle('hid',!!U().miniHid);document.body.classList.toggle('minihid',!!U().miniHid&&!$('#mini').hidden);$('#miniRing').title=U().miniHid?t('showT'):t('focusMode');
   syncAmb();
   if(!$('#focus').hidden&&lastBg!==JSON.stringify(BG())+'|'+bgKey()){applyBg();$('#bgpop').hidden=true}
   const n=S().every,c=x.count%n;$('#cycle').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('');
@@ -1112,21 +1122,27 @@ function scene(k,u){const g=(id,stops,x2=0,y2=1)=>`<linearGradient id="${id}${u}
   return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${d}</defs>${b}</svg>`}
 const SCN=['mount','sea','forest','desert','night','aurora'],BGC=['#c9402c','#b5487a','#7a4fb5','#3463a8','#2a86c9','#23857b','#2e9e57','#6b8f2a','#e08a2e','#5a4a42','#2a1f1a','#1b2a38'];
 const bgTask=()=>task(T().tid);
-const BG=()=>{const x=bgTask();return (x?x.fbg:S().fbg)||{t:'auto'}};
+const DEFBG={t:'scene',v:'mount'};
+const BG=()=>{const x=bgTask();return (x?x.fbg:S().fbg)||DEFBG};
 const bgKey=()=>{const x=bgTask();return x?BGK+'.'+x.id:BGK};
 let lastBg='';
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith(BGK+'.')&&!task(k.slice(BGK.length+1)))localStorage.removeItem(k)}}catch(e){}
+let lastMini='';
+function applyMiniBg(){const b=BG(),k=JSON.stringify(b)+'|'+bgKey()+'|'+T().mode;if(k===lastMini)return;lastMini=k;const el=$('#mbg'),m=$('#mini');el.innerHTML='';el.style.background='';
+  if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'mini');else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else el.innerHTML=scene(DEFBG.v,'mini')}
+  else if(b.t==='auto')el.style.background=getComputedStyle(document.body).getPropertyValue('--mode');
+  m.classList.toggle('custom',true)}
 function applyBg(){const f=$('#focus'),el=$('#fbg'),b=BG();lastBg=JSON.stringify(b)+'|'+bgKey();el.innerHTML='';el.style.background='';
   if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'bg');
-  else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else setBgRaw({t:'auto'})}
+  else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else{setBgRaw(DEFBG);el.innerHTML=scene(DEFBG.v,'bg')}}
   f.classList.toggle('custom',BG().t!=='auto')}
 function renderBgPop(){const b=BG(),p=$('#bgpop'),x=bgTask();let has=false;try{has=!!localStorage.getItem(bgKey())}catch(e){}
   p.innerHTML=`<div class="bgfor">${esc(x?t('bgFor'):t('bgForNone'))}${x?` <b></b>`:''}</div><button class="auto${b.t==='auto'?' on':''}" data-bg="auto"><i></i>${esc(t('bgAuto'))}</button>
   <h4>${esc(t('bgColors'))}</h4><div class="bgsw">${BGC.map(c=>`<button data-bg="color" data-v="${c}" style="background:${c}" class="${b.t==='color'&&b.v===c?'on':''}" aria-label="${c}"></button>`).join('')}<label title="${esc(t('cCustom'))}">+<input type="color" id="bgCol" value="${esc(b.t==='color'?b.v:'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label></div>
   <h4>${esc(t('bgScenes'))}</h4><div class="scenes">${SCN.map(k=>`<button data-bg="scene" data-v="${k}"><span class="th${b.t==='scene'&&b.v===k?' on':''}">${scene(k,'t'+k)}</span>${esc(t('sc')[k])}</button>`).join('')}</div>
   <h4>${esc(t('bgImage'))}</h4><div class="row2"><button data-bg="pick"${b.t==='img'?' class="on"':''}>${esc(t('bgUpload'))}</button>${has?`<button data-bg="rmimg">${esc(t('bgRemove'))}</button>`:''}</div>`}
-function setBgRaw(v){const x=bgTask();if(x){if(v.t==='auto')delete x.fbg;else x.fbg=v}else{if(v.t==='auto')delete S().fbg;else S().fbg=v}}
-function setBg(v){setBgRaw(v);save();applyBg();renderBgPop();const nb=$('#bgpop .bgfor b');if(nb)nb.textContent=bgTask().title}
+function setBgRaw(v){const x=bgTask(),def=v.t==='scene'&&v.v===DEFBG.v;if(x){if(def)delete x.fbg;else x.fbg=v}else{if(def)delete S().fbg;else S().fbg=v}}
+function setBg(v){setBgRaw(v);save();applyBg();lastMini='';renderBgPop();const nb=$('#bgpop .bgfor b');if(nb)nb.textContent=bgTask().title}
 $('#bgBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('#bgpop');$('#sndpop').hidden=true;if(p.hidden){renderBgPop();const nb=p.querySelector('.bgfor b');if(nb)nb.textContent=bgTask().title;p.hidden=false}else p.hidden=true});
 $('#bgpop').addEventListener('click',e=>{const x=e.target.closest('[data-bg]');if(!x)return;const k=x.dataset.bg;
   if(k==='auto')setBg({t:'auto'});else if(k==='color')setBg({t:'color',v:x.dataset.v});else if(k==='scene')setBg({t:'scene',v:x.dataset.v});
@@ -1241,7 +1257,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.10.9</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
