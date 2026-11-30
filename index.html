@@ -200,6 +200,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .fpanel{position:relative;display:grid;gap:14px;justify-items:center;padding:26px 34px;border-radius:30px;transition:background .3s}
 .focus.custom .fpanel{background:rgba(18,12,10,.34);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .focus.custom .fpanel,.focus.custom .x{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.focus.custom .x{background:rgba(18,12,10,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.focus.lightbg .fpanel{background:rgba(18,12,10,.62);border-color:rgba(0,0,0,.15)}
+.focus.lightbg .x{background:rgba(18,12,10,.66)}
+.mini.lightbg .mbg::after{background:linear-gradient(90deg,rgba(18,12,10,.78),rgba(18,12,10,.62))}
 .focus.custom .modes button[aria-pressed=true],.focus.custom .fctl .go{color:#2a1f1a;text-shadow:none}
 .focus .x.bgb{inset-inline-end:auto;inset-inline-start:20px}
 .focus .x{z-index:2}
@@ -212,6 +216,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .bgsw{display:flex;flex-wrap:wrap;gap:8px}
 .bgsw button{width:28px;height:28px;border-radius:50%;padding:0}
 .bgsw label{width:28px;height:28px;border-radius:50%;border:1.5px dashed #b8a89e;position:relative;display:grid;place-content:center;color:#b8a89e;cursor:pointer}
+.bgsw label.cu{border:0}.bgsw label.cu svg{width:14px;height:14px;stroke-width:3}
+.bgpop .bgsw label.on{outline:2px solid #fff;outline-offset:2px}
 .bgsw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
 .scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .scenes button{padding:0;display:grid;gap:4px;color:inherit;font-size:12px;text-align:center;border-radius:8px}
@@ -389,6 +395,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .stbar .sr>button.sw0{border:1.5px solid var(--mute);background:linear-gradient(135deg,transparent 45%,var(--mute) 45% 55%,transparent 55%)!important;box-shadow:none!important;border-radius:50%}
 .stbar .biu{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:0 2px}.stbar .biu button{min-height:30px;min-width:30px;padding:0 6px;font-size:15px}.stbar .biu button.on{background:var(--ink);color:var(--bg)}
 .stbar .cus{border:1.5px dashed var(--mute);position:relative;display:grid;place-content:center;color:var(--mute);font-size:13px;line-height:1;cursor:pointer}
+.stbar .cus.cu{border:0;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .stbar .cus input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
 .stbar .fsel{position:relative}
 .stbar .fbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);min-height:32px;padding:0 10px;font-size:14px;max-width:170px}
@@ -759,7 +766,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.1</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -792,7 +799,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.1</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -921,9 +928,9 @@ function styleBar(el,obj,refocus,after,opt={}){
       ${el.dataset.nobi==='1'?'':`<span class="biu"><button data-s="b" class="${v.b?'on':''}" aria-pressed="${!!v.b}" title="${esc(t('stBold'))}" aria-label="${esc(t('stBold'))}"><b>B</b></button><button data-s="i" class="${v.i?'on':''}" aria-pressed="${!!v.i}" title="${esc(t('stItalic'))}" aria-label="${esc(t('stItalic'))}"><i style="font-family:Georgia,serif">I</i></button></span>`}
       ${opt.field?`<button data-s="fb" class="fbb${v.fb?' has':''}" style="${v.fb?`background:${esc(v.fb)}`:''}" title="${esc(t('stField'))}" aria-label="${esc(t('stField'))}" aria-expanded="${!!fbOpen}"><span>BG</span></button>`:''}
       <button data-s="reset" class="rst" title="${esc(t('stReset'))}" aria-label="${esc(t('stReset'))}">${ic('rep')}</button></div>
-      <div class="cgrid">${opt.field?`<div class="sr fbr"${fbOpen?'':' hidden'}><span class="lb">${esc(t('stField'))}</span><button data-fb="" class="sw0${!v.fb?' on':''}" title="${esc(t('stNone'))}" aria-label="${esc(t('stNone'))}"></button>${FCOL.map(c=>`<button data-fb="${c}" style="background:${c}" class="${v.fb===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus" title="${esc(t('cCustom'))}">+<input type="color" data-ci="fb" value="${esc(v.fb||'#fff4d6')}" aria-label="${esc(t('cCustom'))}"></label></div>`:''}
-      <div class="sr"><span class="lb">${esc(t('stColor'))}</span><button data-c="" class="sw0${!v.c?' on':''}" title="${esc(t('fDefault'))}" aria-label="${esc(t('fDefault'))}"></button>${TCOL.map(c=>`<button data-c="${c}" style="background:${c}" class="${v.c===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus" title="${esc(t('cCustom'))}">+<input type="color" data-ci="c" value="${esc(v.c||'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label></div>
-      <div class="sr"><span class="lb">${esc(t('stBg'))}</span><button data-b="" class="sw0${!v.bg?' on':''}" title="${esc(t('stNone'))}" aria-label="${esc(t('stNone'))}"></button>${BCOL.map(c=>`<button data-b="${c}" style="background:${c}" class="${v.bg===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus" title="${esc(t('cCustom'))}">+<input type="color" data-ci="bg" value="${esc(v.bg||'#fbf3c4')}" aria-label="${esc(t('cCustom'))}"></label></div></div>`;
+      <div class="cgrid">${opt.field?`<div class="sr fbr"${fbOpen?'':' hidden'}><span class="lb">${esc(t('stField'))}</span><button data-fb="" class="sw0${!v.fb?' on':''}" title="${esc(t('stNone'))}" aria-label="${esc(t('stNone'))}"></button>${FCOL.map(c=>`<button data-fb="${c}" style="background:${c}" class="${v.fb===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus${v.fb&&!FCOL.includes(v.fb)?' cu':''}" title="${esc(t('cCustom'))}"${v.fb&&!FCOL.includes(v.fb)?` style="background:${esc(v.fb)}"`:''}>${v.fb&&!FCOL.includes(v.fb)?'':'+'}<input type="color" data-ci="fb" value="${esc(v.fb||'#fff4d6')}" aria-label="${esc(t('cCustom'))}"></label></div>`:''}
+      <div class="sr"><span class="lb">${esc(t('stColor'))}</span><button data-c="" class="sw0${!v.c?' on':''}" title="${esc(t('fDefault'))}" aria-label="${esc(t('fDefault'))}"></button>${TCOL.map(c=>`<button data-c="${c}" style="background:${c}" class="${v.c===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus${v.c&&!TCOL.includes(v.c)?' cu':''}" title="${esc(t('cCustom'))}"${v.c&&!TCOL.includes(v.c)?` style="background:${esc(v.c)}"`:''}>${v.c&&!TCOL.includes(v.c)?'':'+'}<input type="color" data-ci="c" value="${esc(v.c||'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label></div>
+      <div class="sr"><span class="lb">${esc(t('stBg'))}</span><button data-b="" class="sw0${!v.bg?' on':''}" title="${esc(t('stNone'))}" aria-label="${esc(t('stNone'))}"></button>${BCOL.map(c=>`<button data-b="${c}" style="background:${c}" class="${v.bg===c?'on':''}" aria-label="${c}"></button>`).join('')}<label class="cus${v.bg&&!BCOL.includes(v.bg)?' cu':''}" title="${esc(t('cCustom'))}"${v.bg&&!BCOL.includes(v.bg)?` style="background:${esc(v.bg)}"`:''}>${v.bg&&!BCOL.includes(v.bg)?'':'+'}<input type="color" data-ci="bg" value="${esc(v.bg||'#fbf3c4')}" aria-label="${esc(t('cCustom'))}"></label></div></div>`;
     place()}
   function place(){const q=el.getBoundingClientRect(),W=bar.offsetWidth,H=bar.offsetHeight;let y=q.top-H-8;if(y<54)y=q.bottom+8;bar.style.top=Math.min(y,innerHeight-H-8)+'px';bar.style.left=Math.max(8,Math.min(q.left+q.width/2-W/2,innerWidth-W-8))+'px'}
   bar.addEventListener('pointerdown',e=>{if(!e.target.closest('input'))e.preventDefault()});
@@ -1131,16 +1138,16 @@ let lastMini='';
 function applyMiniBg(){const b=BG(),k=JSON.stringify(b)+'|'+bgKey()+'|'+T().mode;if(k===lastMini)return;lastMini=k;const el=$('#mbg'),m=$('#mini');el.innerHTML='';el.style.background='';
   if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'mini');else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else el.innerHTML=scene(DEFBG.v,'mini')}
   else if(b.t==='auto')el.style.background=getComputedStyle(document.body).getPropertyValue('--mode');
-  m.classList.toggle('custom',true)}
+  m.classList.toggle('custom',true);m.classList.toggle('lightbg',b.t==='color'&&onCol(b.v)!=='#fff')}
 function applyBg(){const f=$('#focus'),el=$('#fbg'),b=BG();lastBg=JSON.stringify(b)+'|'+bgKey();el.innerHTML='';el.style.background='';
   if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'bg');
   else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else{setBgRaw(DEFBG);el.innerHTML=scene(DEFBG.v,'bg')}}
-  f.classList.toggle('custom',BG().t!=='auto')}
+  f.classList.toggle('custom',BG().t!=='auto');f.classList.toggle('lightbg',b.t==='color'&&onCol(b.v)!=='#fff')}
 function renderBgPop(){const b=BG(),p=$('#bgpop'),x=bgTask();let has=false;try{has=!!localStorage.getItem(bgKey())}catch(e){}
   p.innerHTML=`<div class="bgfor">${esc(x?t('bgFor'):t('bgForNone'))}${x?` <b></b>`:''}</div><button class="auto${b.t==='auto'?' on':''}" data-bg="auto"><i></i>${esc(t('bgAuto'))}</button>
-  <h4>${esc(t('bgColors'))}</h4><div class="bgsw">${BGC.map(c=>`<button data-bg="color" data-v="${c}" style="background:${c}" class="${b.t==='color'&&b.v===c?'on':''}" aria-label="${c}"></button>`).join('')}<label title="${esc(t('cCustom'))}">+<input type="color" id="bgCol" value="${esc(b.t==='color'?b.v:'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label></div>
+  <h4>${esc(t('bgColors'))}</h4><div class="bgsw">${BGC.map(c=>`<button data-bg="color" data-v="${c}" style="background:${c}" class="${b.t==='color'&&b.v===c?'on':''}" aria-label="${c}"></button>`).join('')}${(()=>{const cu=b.t==='color'&&!BGC.includes(b.v)&&safeCol(b.v);return `<label title="${esc(t('cCustom'))}" class="${cu?'cu on':''}"${cu?` style="background:${cu};color:${onCol(cu)}"`:''}>${cu?ic('check'):'+'}<input type="color" id="bgCol" value="${esc(b.t==='color'?b.v:'#c9402c')}" aria-label="${esc(t('cCustom'))}"></label>`})()}</div>
   <h4>${esc(t('bgScenes'))}</h4><div class="scenes">${SCN.map(k=>`<button data-bg="scene" data-v="${k}"><span class="th${b.t==='scene'&&b.v===k?' on':''}">${scene(k,'t'+k)}</span>${esc(t('sc')[k])}</button>`).join('')}</div>
-  <h4>${esc(t('bgImage'))}</h4><div class="row2"><button data-bg="pick"${b.t==='img'?' class="on"':''}>${esc(t('bgUpload'))}</button>${has?`<button data-bg="rmimg">${esc(t('bgRemove'))}</button>`:''}</div>`}
+  <h4>${esc(t('bgImage'))}</h4><div class="row2"><button data-bg="pick"${b.t==='img'?' class="on"':''}>${esc(t('bgUpload'))}</button>${has?`<button data-bg="rmimg">${esc(t('bgRemove'))}</button>`:''}</div>`;const nb=p.querySelector('.bgfor b');if(nb&&x)nb.textContent=x.title}
 function setBgRaw(v){const x=bgTask(),def=v.t==='scene'&&v.v===DEFBG.v;if(x){if(def)delete x.fbg;else x.fbg=v}else{if(def)delete S().fbg;else S().fbg=v}}
 function setBg(v){setBgRaw(v);save();applyBg();lastMini='';renderBgPop();const nb=$('#bgpop .bgfor b');if(nb)nb.textContent=bgTask().title}
 $('#bgBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('#bgpop');$('#sndpop').hidden=true;if(p.hidden){renderBgPop();const nb=p.querySelector('.bgfor b');if(nb)nb.textContent=bgTask().title;p.hidden=false}else p.hidden=true});
@@ -1257,7 +1264,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.0</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.1</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
