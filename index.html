@@ -287,6 +287,11 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .modal .mb{display:grid;gap:8px}
 .modal .mb button{min-height:42px;border:1px solid var(--line);font-weight:500}
 .modal .mb .dng{background:#c21d1d;color:#fff;border-color:#c21d1d}
+.secbox{margin:14px 0}
+.secbox:not(.col){border:1.5px solid light-dark(#d6c9bf,#4a3c33);border-radius:14px;padding:6px 10px 12px}
+.secbox:not(.col)>.sech{margin:0 0 8px}
+.secbox>.list[data-sec],.secbox>.addin{margin-inline-start:30px}
+.secbox.col>.sech{margin:0}
 .sech{display:flex;align-items:center;gap:8px;margin:18px 0 8px;padding:4px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
 .sech .tg{width:26px;height:26px;display:grid;place-content:center;padding:0;color:var(--mute)}
 .sech .sn{font-weight:500;font-size:15px;padding:2px 6px;border-radius:6px;cursor:text}.sech .sn:hover{background:var(--hover)}
@@ -756,8 +761,8 @@ function renderCenter(){
   else if(isP){const secs=state.sections.filter(z=>z.pid===p.id),valid=new Set(secs.map(z=>z.id));
     const loose=byOrder(open.filter(x=>!valid.has(x.sec)));
     body=`<div class="list" data-sec="">${loose.map(rowHTML).join('')}</div>${!loose.length&&!secs.length?`<div class="empty">${esc(t('empty'))}</div>`:''}`;
-    body+=secs.map(z=>{const ts=byOrder(open.filter(x=>x.sec===z.id));return `<div class="sech${safeCol(z.st?.fb)?' hasfb':''}" data-sec="${esc(z.id)}" draggable="true"${z.st?.fb?` style="${esc(fbS(z.st))}"`:''}><button class="tg" data-s="tg" aria-expanded="${!z.collapsed}">${ic(z.collapsed?'chev':'down','flip')}</button><span class="grip" aria-hidden="true">${ic('grip')}</span><span class="sn" data-s="name" title="${esc(t('renameHint'))}"${stA(z.st)}>${esc(z.name)}</span><span class="c dig">${ts.length}</span><span class="sp"></span><button class="ib" data-s="add" title="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}">${ic('plus')}</button><button class="ib" data-s="del" title="${esc(t('secDel'))}" aria-label="${esc(t('secDel'))}">${ic('trash')}</button></div>
-      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${ts.map(rowHTML).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input class="secin" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"></form>`:''}`}`}).join('');
+    body+=secs.map(z=>{const ts=byOrder(open.filter(x=>x.sec===z.id));return `<div class="secbox${z.collapsed?' col':''}" data-box="${esc(z.id)}"><div class="sech${safeCol(z.st?.fb)?' hasfb':''}" data-sec="${esc(z.id)}" draggable="true"${z.st?.fb?` style="${esc(fbS(z.st))}"`:''}><button class="tg" data-s="tg" aria-expanded="${!z.collapsed}">${ic(z.collapsed?'chev':'down','flip')}</button><span class="grip" aria-hidden="true">${ic('grip')}</span><span class="sn" data-s="name" title="${esc(t('renameHint'))}"${stA(z.st)}>${esc(z.name)}</span><span class="c dig">${ts.length}</span><span class="sp"></span><button class="ib" data-s="add" title="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}">${ic('plus')}</button><button class="ib" data-s="del" title="${esc(t('secDel'))}" aria-label="${esc(t('secDel'))}">${ic('trash')}</button></div>
+      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${ts.map(rowHTML).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input class="secin" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"></form>`:''}`}</div>`}).join('');
     body+=secForm?`<form class="addsec" id="secF"><input id="secN" placeholder="${esc(t('secName'))}" aria-label="${esc(t('secName'))}" autocomplete="off"><button type="button" class="btn" id="secX">${esc(t('cancel'))}</button></form>`:`<button class="secbtn" id="secBtn">${ic('plus')}${esc(t('secAdd'))}</button>`}
   else{const ls=sortT(open);body=`<div class="list" data-sec="">${ls.length?ls.map(rowHTML).join(''):`<div class="empty">${esc(t('empty'))}</div>`}</div>`}
   const title=isP?p.name:isT?'#'+g.name:t(v);
@@ -767,7 +772,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.7</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -800,7 +805,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.7</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1267,7 +1272,7 @@ function settingsHTML(){
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.7</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.8</span></div>`;
 }
 function bindSettings(){
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
