@@ -1,4 +1,4 @@
-const CACHE='tivodoro-v1.11.10';
+const CACHE='tivodoro-v1.12.0';
 const ASSETS=['./','index.html','privacy.html','manifest.webmanifest',
 'icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/favicon-48.png','icons/apple-touch-icon.png',
 'fonts/plex-ar-400.woff2','fonts/plex-ar-500.woff2','fonts/plex-ar-700.woff2','fonts/plex-la-400.woff2','fonts/plex-la-500.woff2','fonts/plex-la-700.woff2',

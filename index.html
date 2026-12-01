@@ -288,6 +288,26 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .modal .mb{display:grid;gap:8px}
 .modal .mb button{min-height:42px;border:1px solid var(--line);font-weight:500}
 .modal .mb .dng{background:#c21d1d;color:#fff;border-color:#c21d1d}
+.ib.acct{position:relative}
+.ib.acct b{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;font-size:13px;font-weight:600}
+.ib.acct::after{content:'';position:absolute;bottom:4px;inset-inline-end:4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--card);display:none}
+.ib.acct[data-s=ok]::after{display:block;background:#2e9e57}.ib.acct[data-s=busy]::after{display:block;background:#e0a020}.ib.acct[data-s=err]::after{display:block;background:#c21d1d}
+#acct{z-index:47}#acct>div{position:relative;width:min(400px,92vw)}
+#acct .ax{position:absolute;top:10px;inset-inline-end:10px}
+#acct h3{padding-inline-end:36px}
+#acct .tabs{display:flex;gap:4px;background:var(--hover);border-radius:10px;padding:3px;margin:8px 0 14px}
+#acct .tabs button{flex:1;min-height:34px;border-radius:8px;color:var(--mute)}
+#acct .tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#acct .af{display:grid;gap:4px;margin-bottom:10px;font-size:13px;color:var(--mute)}
+#acct .af input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:15px;color:var(--ink);background:var(--bg)}
+#acct .aerr{color:#c21d1d;font-size:13px;margin:0 0 8px}#acct .aerr:empty{display:none}
+#acct .mb .pri{background:var(--red);color:#fff;border-color:var(--red)}
+#acct .mb .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;min-height:30px;font-weight:400}
+#acct .who{display:flex;align-items:center;gap:12px;margin:10px 0 12px}#acct .who small{display:block;color:var(--mute)}
+#acct .av{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;font-size:20px;flex:none}
+#acct .ast{color:#2e9e57}#acct .ast.bad{color:#c21d1d}
+#acct .anote{font-size:12.5px;margin:14px 0 0;line-height:1.6}
+
 .secbox{margin:14px 0}
 .secbox:not(.col){border:1.5px solid light-dark(#d6c9bf,#4a3c33);border-radius:14px;padding:6px 10px 12px}
 .secbox:not(.col)>.sech{margin:0 0 8px}
@@ -452,6 +472,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-all" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
@@ -499,6 +520,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
     <button class="ib" id="openSearch" data-i18n-title="search"><svg class="i"><use href="#i-search"/></svg></button>
     <button class="ib" id="openFocus" data-i18n-title="focusMode"><svg class="i"><use href="#i-timer"/></svg></button>
     <button class="ib" data-v="reports" data-i18n-title="tReports"><svg class="i"><use href="#i-chart"/></svg></button>
+    <button class="ib acct" id="acctBtn"></button>
     <button class="ib" data-v="settings" data-i18n-title="tSettings"><svg class="i"><use href="#i-gear"/></svg></button>
     <button class="ib" id="lang" style="width:auto;padding:0 10px;font-size:14px"></button>
   </header>
@@ -539,7 +561,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
   </div>
 </div>
 <input type="file" id="bgFile" accept="image/*" hidden><input type="file" id="sndFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" hidden>
-<div class="cmenu" id="cmenu" hidden role="menu"></div><div class="search" id="search" hidden role="dialog" aria-modal="true"><div><div class="sbar"><svg class="i"><use href="#i-search"/></svg><input id="sq" autocomplete="off"><kbd>Esc</kbd></div><div class="sres" id="sres" role="listbox"></div></div></div><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><input type="file" id="ctxImg" accept="image/*" hidden>
+<div class="cmenu" id="cmenu" hidden role="menu"></div><div class="modal" id="acct" hidden></div><div class="search" id="search" hidden role="dialog" aria-modal="true"><div><div class="sbar"><svg class="i"><use href="#i-search"/></svg><input id="sq" autocomplete="off"><kbd>Esc</kbd></div><div class="sres" id="sres" role="listbox"></div></div></div><div class="modal" id="modal" hidden role="dialog" aria-modal="true"></div><input type="file" id="ctxImg" accept="image/*" hidden>
 <div class="tour" id="tour" hidden><div class="thole" id="thole"></div><div class="tpop" id="tpop" role="dialog" aria-modal="true" aria-live="polite"></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo" hidden data-i18n="undo"></button></div>
 <script>
@@ -593,7 +615,7 @@ const proj=id=>state.projects.find(p=>p.id===id)||state.projects[0];
 const task=id=>state.tasks.find(x=>x.id===id);
 const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const today=()=>dayKey(Date.now());const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dayKey(d)};
-function save(){state.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function save(){state.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}if(typeof syncSoon==='function')syncSoon()}
 try{navigator.storage?.persist?.()}catch(e){}
 const fmtD=k=>{if(!k)return '';if(k===today())return t('today');if(k===addDays(1))return t('tomorrow');return new Date(k+'T00:00').toLocaleDateString(t('locale'),{day:'numeric',month:'short'})};
 const dur2=v=>{v=Math.round(v);const h=Math.floor(v/60),m=v%60;return h?`${h}${t('h')} ${m}${t('m')}`:`${m}${t('m')}`};
@@ -775,7 +797,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.10</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.0</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -808,7 +830,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.10</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.0</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1153,7 +1175,7 @@ function applyMiniBg(){const b=BG(),k=JSON.stringify(b)+'|'+bgKey()+'|'+T().mode
   m.classList.toggle('custom',true);m.classList.toggle('lightbg',b.t==='color'&&onCol(b.v)!=='#fff')}
 function applyBg(){const f=$('#focus'),el=$('#fbg'),b=BG();lastBg=JSON.stringify(b)+'|'+bgKey();el.innerHTML='';el.style.background='';
   if(b.t==='color')el.style.background=b.v;else if(b.t==='scene')el.innerHTML=scene(b.v,'bg');
-  else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else{setBgRaw(DEFBG);el.innerHTML=scene(DEFBG.v,'bg')}}
+  else if(b.t==='img'){let d=null;try{d=localStorage.getItem(bgKey())}catch(e){}if(d)el.style.background=`center/cover no-repeat url("${d}")`;else el.innerHTML=scene(DEFBG.v,'bg')}
   f.classList.toggle('custom',BG().t!=='auto');f.classList.toggle('lightbg',b.t==='color'&&onCol(b.v)!=='#fff')}
 function renderBgPop(){const b=BG(),p=$('#bgpop'),x=bgTask();let has=false;try{has=!!localStorage.getItem(bgKey())}catch(e){}
   p.innerHTML=`<div class="bgfor">${esc(x?t('bgFor'):t('bgForNone'))}${x?` <b></b>`:''}</div><button class="auto${b.t==='auto'?' on':''}" data-bg="auto"><i></i>${esc(t('bgAuto'))}</button>
@@ -1274,11 +1296,13 @@ function settingsHTML(){
   <div class="set">${n('focus',1,180)}${n('short',1,60)}${n('long',1,90)}${n('every',2,12)}${n('goal',1,30)}<span></span>${c('autoBreak','sAutoB')}${c('autoFocus','sAutoF')}${c('sound','sSound')}${c('notify','sNotify')}</div>
   <h2>${esc(t('projects'))}</h2><div class="projs" id="projs">${state.projects.map(p=>`<div data-id="${esc(p.id)}"><input type="color" value="${esc(p.color)}" aria-label="${esc(t('color'))}"><input value="${esc(p.name)}" aria-label="${esc(t('projName'))}"><button class="btn" data-a="pdel"${state.projects.length<2?' disabled':''}>${esc(t('del'))}</button></div>`).join('')}</div>
   <h2>${esc(t('tplsH'))}</h2><div class="tpls" id="tpls">${state.templates.length?state.templates.map(q=>`<div data-id="${esc(q.id)}">${ic('tpl')}<span>${esc(q.name)} <small>· ${esc(t('tplTasks',{n:q.tasks.length}))}</small></span><button class="btn" data-a="tdel">${esc(t('del'))}</button></div>`).join(''):`<p style="color:var(--mute);margin:0">${esc(t('tplNone'))}</p>`}</div>
+  <h2>${esc(t('acct'))}</h2><div class="btns"><button class="btn" id="acctOpen">${esc(auth?uname():t('aIn'))}</button></div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.11.10</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.0</span></div>`;
 }
 function bindSettings(){
+  $('#acctOpen')?.addEventListener('click',()=>openAcct());
   C.querySelector('.set').addEventListener('change',e=>{const i=e.target,k=i.dataset.k;if(!k)return;
     S()[k]=i.type==='checkbox'?i.checked:Math.max(+i.min||1,Math.min(+i.max||999,Math.round(+i.value)||1));if(i.type!=='checkbox')i.value=S()[k];
     if(k==='notify'&&i.checked)askNotify();if(!T().running&&T().mode===k)T().left=dur(k);save();renderTimer()});
@@ -1379,7 +1403,149 @@ $('#menu').addEventListener('click',()=>$('#side').classList.toggle('open'));
 document.addEventListener('pointerdown',e=>{if(sel&&e.button===0&&!e.target.closest('#detail,.row,.card,#pop,#mini,#toast,#focus,#search,#tour,.stbar,#fbpop'))closeDetail()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return}if(e.key==='Escape'){if(!$('#sndpop').hidden){$('#sndpop').hidden=true;return}if($('#pop'))closePomo();else if(!$('#bgpop').hidden)$('#bgpop').hidden=true;else if(!$('#focus').hidden)closeFocus();else if(sel&&!e.target.isContentEditable)closeDetail()}
   if(e.code==='Space'&&!e.target.closest('input,textarea,select,button')&&!e.target.isContentEditable&&active()){e.preventDefault();T().running?pauseT():startT();save();renderAll()}});
-window.addEventListener('storage',e=>{if(e.key===LS&&e.newValue){try{state=migrate(JSON.parse(e.newValue));applyLang();renderAll()}catch(err){}}});
+/* accounts & cloud sync (Supabase) */
+var SB='https://ytesfiauevcpevpsjnog.supabase.co',SBK='sb_publishable_u2cGYxISMGloofr0Dt4BzA_zOf4VPTH',AK='tivodoro.auth',SK='tivodoro.sync';
+Object.assign(I.ar,{acct:'الحساب',aIn:'تسجيل الدخول',aUp:'حساب جديد',aName:'اسم المستخدم',aEmail:'الإيميل',aPwL:'الباسورد',aPwHint:'6 حروف على الأقل',aGoIn:'دخول',aGoUp:'إنشاء الحساب',aForgot:'نسيت الباسورد؟',
+ aOpt:'الحساب اختياري. من غيره شغلك بيفضل على الجهاز ده بس. ومعاه تلاقي مهامك ومشاريعك على أي جهاز تسجّل منه.',aLocal:'الأصوات وخلفيات المهام اللي بترفعها بتفضل على الجهاز ده ومش بتترفع.',
+ aSentT:'افتح الإيميل بتاعك',aSent:'بعتنا لينك تأكيد على {e}. افتحه من الجهاز ده وهتلاقي نفسك مسجّل دخول.',aSentR:'بعتنا لينك تغيير الباسورد على {e}.',aSpam:'لو مش لاقيه، بص في الـ Spam.',aResend:'إعادة الإرسال',aResent:'اتبعت تاني',aBack:'رجوع',
+ aForgotT:'تغيير الباسورد',aSendLink:'ابعت اللينك',aNewPw:'باسورد جديد',aSave:'حفظ',aPwDone:'اتغيّر الباسورد',
+ aSynced:'متزامن · آخر مزامنة {t}',aSyncing:'جاري المزامنة…',aSyncErr:'المزامنة وقفت: {m}',aNever:'لسه',aSyncNow:'زامن دلوقتي',aOut:'تسجيل الخروج',aDel:'حذف الحساب',
+ aOutQ:'تسجيل الخروج؟',aOutB:'شغلك محفوظ في حسابك، وهيتمسح من الجهاز ده لحد ما تسجّل دخول تاني.',aOutWarn:'المزامنة مانجحتش، فآخر تعديلاتك على الجهاز ده ممكن تضيع لو خرجت دلوقتي.',aOutAny:'اخرج برضه',
+ aDelQ:'حذف الحساب نهائياً؟',aDelB:'هيتمسح حسابك وكل بياناتك اللي على السحابة، ومش هينفع ترجعها.',aDelGo:'احذف الحساب',aDeleted:'اتحذف الحساب',
+ aWelcome:'أهلاً {n}! شغلك بيتزامن دلوقتي',aBye:'سجّلت خروج',aLinkBad:'اللينك ده مش صالح أو انتهت صلاحيته',
+ eCred:'الإيميل أو الباسورد غلط',eConf:'لازم تأكد الإيميل الأول — افتح اللينك اللي بعتناه',eExists:'الإيميل ده عليه حساب بالفعل — سجّل دخول',eWeak:'الباسورد ضعيف — خليه 6 حروف على الأقل',eRate:'محاولات كتير — استنى شوية وجرّب تاني',eEmail:'الإيميل مكتوب غلط',eNet:'مفيش اتصال بالإنترنت',eName:'اكتب اسم مستخدم',eFill:'كمّل البيانات'});
+Object.assign(I.en,{acct:'Account',aIn:'Sign in',aUp:'New account',aName:'Username',aEmail:'Email',aPwL:'Password',aPwHint:'At least 6 characters',aGoIn:'Sign in',aGoUp:'Create account',aForgot:'Forgot password?',
+ aOpt:'An account is optional. Without one, your work stays on this device only. With one, your tasks and projects follow you to any device you sign in on.',aLocal:'Sounds and task backgrounds you upload stay on this device and are never uploaded.',
+ aSentT:'Check your email',aSent:'We sent a confirmation link to {e}. Open it on this device and you\'ll be signed in.',aSentR:'We sent a password reset link to {e}.',aSpam:'Can\'t find it? Check your spam folder.',aResend:'Resend',aResent:'Sent again',aBack:'Back',
+ aForgotT:'Reset password',aSendLink:'Send link',aNewPw:'New password',aSave:'Save',aPwDone:'Password changed',
+ aSynced:'Synced · last sync {t}',aSyncing:'Syncing…',aSyncErr:'Sync stopped: {m}',aNever:'not yet',aSyncNow:'Sync now',aOut:'Sign out',aDel:'Delete account',
+ aOutQ:'Sign out?',aOutB:'Your work is saved in your account and will be removed from this device until you sign in again.',aOutWarn:'Sync failed, so your latest changes on this device may be lost if you sign out now.',aOutAny:'Sign out anyway',
+ aDelQ:'Delete your account for good?',aDelB:'Your account and all your cloud data will be deleted. This can\'t be undone.',aDelGo:'Delete account',aDeleted:'Account deleted',
+ aWelcome:'Welcome {n}! Your work is syncing now',aBye:'Signed out',aLinkBad:'This link is invalid or has expired',
+ eCred:'Wrong email or password',eConf:'Please confirm your email first — open the link we sent you',eExists:'This email already has an account — sign in instead',eWeak:'Weak password — use at least 6 characters',eRate:'Too many attempts — wait a bit and try again',eEmail:'That email address isn\'t valid',eNet:'No internet connection',eName:'Enter a username',eFill:'Please fill in all fields'});
+var auth=null,syncM=null,syncT=0,syncing=false,syncErr='',lastSync=0,acctMode='in',sentTo='',aBusy=false;
+try{auth=JSON.parse(localStorage.getItem(AK))}catch(e){}
+try{syncM=JSON.parse(localStorage.getItem(SK))}catch(e){}
+function saveAuth(){try{auth?localStorage.setItem(AK,JSON.stringify(auth)):localStorage.removeItem(AK)}catch(e){}}
+function saveSync(){try{syncM?localStorage.setItem(SK,JSON.stringify(syncM)):localStorage.removeItem(SK)}catch(e){}}
+var SYNC_KEYS=['settings','projects','tasks','sections','tags','templates','sessions'];
+function pickS(s){const o={};SYNC_KEYS.forEach(k=>o[k]=s[k]||(k==='settings'?{}:[]));return o}
+const siteURL=()=>location.origin+location.pathname;
+const uname=()=>auth?.user?.user_metadata?.username||(auth?.user?.email||'').split('@')[0]||'?';
+async function sb(path,o={}){const tok=o.tok!==false;if(tok)await fresh();
+  const h={apikey:SBK,'Content-Type':'application/json',...(o.headers||{})};if(tok&&auth)h.Authorization='Bearer '+auth.access_token;
+  const r=await fetch(SB+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const er=new Error((j&&(j.msg||j.error_description||j.message||j.error))||('HTTP '+r.status));er.status=r.status;er.code=j&&(j.error_code||j.code);throw er}
+  return j}
+function setSession(j){auth={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,user:j.user||(auth&&auth.user)};saveAuth()}
+async function fresh(){if(!auth||Date.now()<auth.exp-60e3)return;
+  try{setSession(await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',tok:false,body:{refresh_token:auth.refresh_token}}))}
+  catch(e){if(e.status>=400&&e.status<500){auth=null;saveAuth();renderDot()}throw e}}
+/* three-way merge: base = what both sides had at the last sync */
+const kid=x=>x&&x.id!=null?x.id:'s'+x.t+'_'+(x.tid||'');
+function mergeArr(b,l,r,ln){const B=new Map((b||[]).map(x=>[kid(x),JSON.stringify(x)])),L=new Map((l||[]).map(x=>[kid(x),x])),R=new Map((r||[]).map(x=>[kid(x),x])),out=[],seen=new Set();
+  for(const x of ln?[...(l||[]),...(r||[])]:[...(r||[]),...(l||[])]){const k=kid(x);if(seen.has(k))continue;seen.add(k);const lx=L.get(k),rx=R.get(k),bx=B.get(k);
+    if(bx!==undefined){if(!lx||!rx)continue;const lc=JSON.stringify(lx)!==bx,rc=JSON.stringify(rx)!==bx;out.push(lc&&!rc?lx:rc&&!lc?rx:ln?lx:rx)}
+    else out.push(lx&&rx?(ln?lx:rx):lx||rx)}
+  return out}
+function mergeObj(b,l,r,ln){b=b||{};l=l||{};r=r||{};const o={...r,...l};for(const k in o){const J=JSON.stringify,lc=J(l[k])!==J(b[k]),rc=J(r[k])!==J(b[k]);o[k]=lc&&!rc?l[k]:rc&&!lc?r[k]:ln?l[k]:r[k];if(o[k]===undefined)delete o[k]}return o}
+function merge3(b,l,r,ln){b=b||{};const o={settings:mergeObj(b.settings,l.settings,r.settings,ln)};SYNC_KEYS.slice(1).forEach(k=>o[k]=mergeArr(b[k],l[k],r[k],ln));
+  if(!o.projects.length)o.projects=(ln?l:r).projects;return o}
+function pristine(s){const smp=[I.ar.sample,I.en.sample],dp=[...I.ar.defP,...I.en.defP];
+  return s.tasks.every(x=>smp.includes(x.title))&&s.projects.every(p=>dp.includes(p.name)&&!p.img)&&!(s.sections||[]).length&&!(s.tags||[]).length&&!(s.templates||[]).length&&!(s.sessions||[]).length}
+function writeLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function applyData(d,owner){const keep={v:state.v,u:state.u,lang:state.lang,ui:state.ui,timer:state.timer};const ns=migrate({...keep,...JSON.parse(JSON.stringify(d))});ns.owner=owner;
+  if(!ns.projects.length)ns.projects=migrate(defaults()).projects;
+  if(ns.timer.tid&&!ns.tasks.some(x=>x.id===ns.timer.tid)){ns.timer.tid=null}
+  if(sel&&!ns.tasks.some(x=>x.id===sel)){sel=null;$('#detail').hidden=true}
+  const at=document.activeElement?.id==='at'?$('#at'):null,av=at?.value,as=at?.selectionStart;
+  state=ns;writeLocal();applyLang();renderAll();if(at){const n=$('#at');if(n){n.value=av;n.focus();try{n.setSelectionRange(as,as)}catch(e){}}}}
+function editingNow(){const a=document.activeElement;return !!a&&a.id!=='at'&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))&&!a.closest('#acct')}
+var syncP=null;
+function doSync(force){if(!auth||!auth.user)return Promise.resolve();if(syncP){syncAgain=true;return syncP.then(()=>doSync(force))}syncP=doSync1(force).finally(()=>{syncP=null;if(syncAgain){syncAgain=false;syncSoon()}});return syncP}
+async function doSync1(force){syncing=true;renderDot();const me=auth;
+  try{const uid=auth.user.id,rows=await sb('/rest/v1/user_data?select=data,updated_at&user_id=eq.'+encodeURIComponent(uid)),row=rows&&rows[0],local=pickS(state);
+    const base=syncM&&syncM.uid===uid?syncM.base:null;let next=local;
+    if(row&&(!base||row.updated_at!==syncM.at)){
+      next=!base?((state.owner&&state.owner!==uid)||pristine(state)?row.data:merge3({},local,row.data,false)):merge3(base,local,row.data,(state.u||0)>Date.parse(row.updated_at));
+      if(auth!==me&&(!auth||auth.user?.id!==uid))throw new Error('stale');
+      if(JSON.stringify(next)!==JSON.stringify(local)){if(editingNow()&&!force){syncing=false;renderDot();clearTimeout(syncT);syncT=setTimeout(()=>doSync(),4000);return}applyData(next,uid)}}
+    else if(!row&&state.owner&&state.owner!==uid){next=pickS(migrate(defaults()));applyData(next,uid)}
+    state.owner=uid;writeLocal();
+    if(!row||JSON.stringify(next)!==JSON.stringify(row.data)){
+      if(!auth||auth.user?.id!==uid)throw new Error('stale');
+      const up=await sb('/rest/v1/user_data?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:{user_id:uid,data:next,updated_at:new Date().toISOString()}});
+      syncM={uid,at:up[0].updated_at,base:JSON.parse(JSON.stringify(next))}}
+    else syncM={uid,at:row.updated_at,base:JSON.parse(JSON.stringify(row.data))};
+    if(!auth||auth.user?.id!==uid)throw new Error('stale');saveSync();syncErr='';lastSync=Date.now()}
+  catch(e){if(e.message!=='stale')syncErr=aErr(e)}
+  syncing=false;renderDot();if(!$('#acct').hidden&&auth&&acctMode==='me')renderAcct()}
+var syncAgain=false;
+function syncSoon(){if(!auth||!auth.user)return;if(syncM&&syncM.uid===auth.user.id&&JSON.stringify(pickS(state))===JSON.stringify(syncM.base))return;clearTimeout(syncT);syncT=setTimeout(()=>doSync(),1500)}
+function pullMaybe(){if(auth&&document.visibilityState==='visible'&&Date.now()-lastSync>15e3)doSync()}
+document.addEventListener('visibilitychange',pullMaybe);window.addEventListener('focus',pullMaybe);window.addEventListener('online',()=>auth&&doSync());setInterval(pullMaybe,60e3);
+function aErr(e){const m=String(e&&e.message||'').toLowerCase(),c=String(e&&e.code||'');
+  if(c==='invalid_credentials'||m.includes('invalid login'))return t('eCred');
+  if(c==='email_not_confirmed'||m.includes('not confirmed'))return t('eConf');
+  if(c==='user_already_exists'||m.includes('already registered'))return t('eExists');
+  if(c==='weak_password'||m.includes('password should'))return t('eWeak');
+  if(e&&e.status===429||m.includes('rate limit'))return t('eRate');
+  if(c==='email_address_invalid'||c==='validation_failed'||m.includes('invalid format')||m.includes('is invalid'))return t('eEmail');
+  if(e instanceof TypeError||m.includes('failed to fetch')||m.includes('network'))return t('eNet');
+  return e&&e.message||'error'}
+function renderDot(){const b=$('#acctBtn');if(!b)return;b.innerHTML=auth?`<b>${esc(uname().slice(0,1).toUpperCase())}</b>`:ic('user');b.dataset.s=auth?(syncing?'busy':syncErr?'err':'ok'):'';
+  const tt=auth?uname()+' · '+(syncing?t('aSyncing'):syncErr?t('aSyncErr',{m:syncErr}):t('acct')):t('acct');b.title=tt;b.setAttribute('aria-label',tt)}
+function openAcct(mode){if(mode)acctMode=mode;else acctMode=auth?'me':(acctMode==='up'?'up':'in');$('#acct').hidden=false;renderAcct();setTimeout(()=>$('#acct input')?.focus(),30)}
+function closeAcct(){$('#acct').hidden=true}
+function renderAcct(){const m=$('#acct');if(!m)return;const E=esc,f=(id,type,lab,ac,hint)=>`<label class="af"><span>${E(t(lab))}${hint?` <small>· ${E(t(hint))}</small>`:''}</span><input id="${id}" type="${type}" autocomplete="${ac}" ${id==='aName'?'dir="auto" maxlength="30"':'dir="ltr"'} required></label>`,
+  err='<p class="aerr" id="aErr" role="alert"></p>',dis=aBusy?' disabled':'';let h='';
+  if(acctMode==='reset'&&auth)h=`<h3 id="aT">${E(t('aNewPw'))}</h3><form data-f="reset">${f('aPw','password','aPwL','new-password','aPwHint')}${err}<div class="mb"><button class="pri" type="submit"${dis}>${E(t('aSave'))}</button></div></form>`;
+  else if(acctMode==='del'&&auth)h=`<h3 id="aT">${E(t('aDelQ'))}</h3><p>${E(t('aDelB'))}</p>${err}<div class="mb"><button class="dng" data-k="delGo"${dis}>${E(t('aDelGo'))}</button><button data-k="me">${E(t('cancel'))}</button></div>`;
+  else if((acctMode==='out'||acctMode==='outWarn')&&auth)h=`<h3 id="aT">${E(t('aOutQ'))}</h3><p>${E(t(acctMode==='outWarn'?'aOutWarn':'aOutB'))}</p>${err}<div class="mb"><button class="${acctMode==='outWarn'?'dng':'pri'}" data-k="${acctMode==='outWarn'?'outAny':'outGo'}"${dis}>${E(t(acctMode==='outWarn'?'aOutAny':'aOut'))}</button><button data-k="me">${E(t('cancel'))}</button></div>`;
+  else if(auth){const st=syncing?t('aSyncing'):syncErr?t('aSyncErr',{m:syncErr}):t('aSynced',{t:lastSync?new Date(lastSync).toLocaleTimeString(t('locale'),{hour:'numeric',minute:'2-digit'}):t('aNever')});
+    h=`<h3 id="aT">${E(t('acct'))}</h3><div class="who"><b class="av">${E(uname().slice(0,1).toUpperCase())}</b><div><strong>${E(uname())}</strong><small dir="ltr">${E(auth.user?.email||'')}</small></div></div>
+    <p class="ast${syncErr?' bad':''}">${E(st)}</p><div class="mb"><button data-k="sync"${syncing?' disabled':''}>${E(t('aSyncNow'))}</button><button data-k="out">${E(t('aOut'))}</button><button class="lnk" data-k="del">${E(t('aDel'))}</button></div><p class="anote">${E(t('aLocal'))}</p>`}
+  else if(acctMode==='sent'||acctMode==='sentR')h=`<h3 id="aT">${E(t('aSentT'))}</h3><p>${E(t(acctMode==='sent'?'aSent':'aSentR',{e:sentTo}))}<br>${E(t('aSpam'))}</p>${err}<div class="mb">${acctMode==='sent'?`<button data-k="resend"${dis}>${E(t('aResend'))}</button>`:''}<button data-k="in">${E(t('aBack'))}</button></div>`;
+  else if(acctMode==='forgot')h=`<h3 id="aT">${E(t('aForgotT'))}</h3><form data-f="forgot">${f('aEm','email','aEmail','email')}${err}<div class="mb"><button class="pri" type="submit"${dis}>${E(t('aSendLink'))}</button><button type="button" data-k="in">${E(t('aBack'))}</button></div></form>`;
+  else{const up=acctMode==='up';h=`<h3 id="aT">${E(t('acct'))}</h3><div class="tabs" role="tablist"><button role="tab" data-k="in" aria-selected="${!up}" class="${up?'':'on'}">${E(t('aIn'))}</button><button role="tab" data-k="up" aria-selected="${up}" class="${up?'on':''}">${E(t('aUp'))}</button></div>
+    <form data-f="${up?'up':'in'}">${up?f('aName','text','aName','nickname'):''}${f('aEm','email','aEmail','email')}${f('aPw','password','aPwL',up?'new-password':'current-password',up?'aPwHint':'')}${err}
+    <div class="mb"><button class="pri" type="submit"${dis}>${E(t(up?'aGoUp':'aGoIn'))}</button>${up?'':`<button type="button" class="lnk" data-k="forgot">${E(t('aForgot'))}</button>`}</div></form><p class="anote">${E(t('aOpt'))}<br>${E(t('aLocal'))}</p>`}
+  const keep={};m.querySelectorAll('input').forEach(i=>keep[i.id]=i.value);
+  m.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="aT"><button class="ib ax" data-k="x" aria-label="${E(t('close'))}" title="${E(t('close'))}">${ic('x')}</button>${h}</div>`;
+  m.querySelectorAll('input').forEach(i=>{if(keep[i.id]&&i.type!=='password')i.value=keep[i.id]})}
+function aShow(msg){const p=$('#aErr');if(p)p.textContent=msg||''}
+async function aRun(fn){if(aBusy)return;aBusy=true;m0(true);try{await fn()}catch(e){aBusy=false;m0(false);aShow(aErr(e));return}aBusy=false;m0(false)}
+function m0(b){$$('#acct button[type=submit],#acct .pri,#acct .dng,#acct [data-k=resend]').forEach(x=>x.disabled=b)}
+async function afterLogin(){acctMode='me';closeAcct();renderDot();toast(t('aWelcome',{n:uname()}));await doSync(true)}
+function wipeLocal(){const lang=state.lang;clearTimeout(syncT);auth=null;syncM=null;saveAuth();saveSync();syncErr='';lastSync=0;sel=null;$('#detail').hidden=true;
+  state=migrate(defaults());state.lang=lang;state.ui.tourDone=true;writeLocal();applyLang();renderAll();renderDot()}
+$('#acct').addEventListener('submit',e=>{e.preventDefault();const k=e.target.dataset.f,v=id=>($('#'+id)?.value||'').trim(),pw=$('#aPw')?.value||'';
+  if(k==='in')aRun(async()=>{if(!v('aEm')||!pw)throw new Error(t('eFill'));setSession(await sb('/auth/v1/token?grant_type=password',{method:'POST',tok:false,body:{email:v('aEm'),password:pw}}));await afterLogin()});
+  else if(k==='up')aRun(async()=>{if(!v('aName'))throw new Error(t('eName'));if(!v('aEm')||!pw)throw new Error(t('eFill'));
+    const j=await sb('/auth/v1/signup?redirect_to='+encodeURIComponent(siteURL()),{method:'POST',tok:false,body:{email:v('aEm'),password:pw,data:{username:v('aName')}}});
+    if(j&&j.access_token){setSession(j);await afterLogin();return}
+    const u=j&&(j.user||j);if(u&&Array.isArray(u.identities)&&!u.identities.length)throw new Error(t('eExists'));
+    sentTo=v('aEm');acctMode='sent';renderAcct()});
+  else if(k==='forgot')aRun(async()=>{if(!v('aEm'))throw new Error(t('eFill'));await sb('/auth/v1/recover?redirect_to='+encodeURIComponent(siteURL()),{method:'POST',tok:false,body:{email:v('aEm')}});sentTo=v('aEm');acctMode='sentR';renderAcct()});
+  else if(k==='reset')aRun(async()=>{if(pw.length<6)throw new Error(t('eWeak'));const u=await sb('/auth/v1/user',{method:'PUT',body:{password:pw}});if(u&&u.id){auth.user=u;saveAuth()}acctMode='me';closeAcct();toast(t('aPwDone'));doSync()})});
+$('#acct').addEventListener('click',e=>{const m=$('#acct');if(e.target===m){closeAcct();return}const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  if(k==='x')return closeAcct();
+  if(k==='in'||k==='up'||k==='forgot'||k==='me'||k==='out'||k==='del'){acctMode=k;renderAcct();setTimeout(()=>$('#acct input')?.focus(),20);return}
+  if(k==='sync')return doSync(true).then(()=>renderAcct());
+  if(k==='resend')return aRun(async()=>{await sb('/auth/v1/resend',{method:'POST',tok:false,body:{type:'signup',email:sentTo,options:{emailRedirectTo:siteURL()}}});aShow(t('aResent'))});
+  if(k==='outGo')return aRun(async()=>{await doSync(true);if(syncErr){acctMode='outWarn';renderAcct();return}try{await sb('/auth/v1/logout',{method:'POST'})}catch(err){}closeAcct();wipeLocal();toast(t('aBye'))});
+  if(k==='outAny')return aRun(async()=>{try{await sb('/auth/v1/logout',{method:'POST'})}catch(err){}closeAcct();wipeLocal();toast(t('aBye'))});
+  if(k==='delGo')return aRun(async()=>{await sb('/rest/v1/rpc/delete_account',{method:'POST',body:{}});closeAcct();wipeLocal();toast(t('aDeleted'))})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#acct').hidden){e.stopImmediatePropagation();e.preventDefault();closeAcct()}},true);
+$('#acctBtn').addEventListener('click',()=>openAcct());
+(async function(){const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('access_token')){const typ=h.get('type');history.replaceState(null,'',location.pathname+location.search);
+    try{auth={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000,user:null};auth.user=await sb('/auth/v1/user');saveAuth();renderDot();
+      if(typ==='recovery'){openAcct('reset');doSync()}else{toast(t('aWelcome',{n:uname()}));doSync(true)}}catch(e){auth=null;saveAuth();renderDot();toast(t('aLinkBad'))}return}
+  if(h.get('error')||h.get('error_code')){history.replaceState(null,'',location.pathname+location.search);toast(t('aLinkBad'))}
+  renderDot();if(auth)doSync()})();
+window.addEventListener('storage',e=>{if(e.key===AK){try{auth=JSON.parse(e.newValue)}catch(err){auth=null}renderDot();return}if(e.key===LS&&e.newValue){try{state=migrate(JSON.parse(e.newValue));applyLang();renderAll()}catch(err){}}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 applyLang();
 if(T().running&&remaining()<=0)complete(true);
