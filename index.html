@@ -59,7 +59,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .addp{border-top:1px solid var(--line);padding:8px}
 .addp button{color:var(--red);display:flex;gap:8px;align-items:center;padding:8px 10px;width:100%;min-height:40px}
 .addp button:hover{background:var(--hover)}
-.addp .two{display:flex;gap:2px;align-items:center}#addtBtn{font-size:13px;opacity:.6;min-height:34px}#addtBtn svg{width:15px;height:15px}#addtBtn:hover{opacity:1}.sgrp .emo{font-size:14px;line-height:1;width:18px;text-align:center}.addp .two button{flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;padding:8px 8px;gap:6px}.addp .two button span{overflow:hidden;text-overflow:ellipsis}
+.addp .two{display:flex;gap:2px;align-items:center}#addtBtn{font-size:13px;opacity:.6;min-height:34px}#addtBtn svg{width:15px;height:15px}#addtBtn:hover{opacity:1}.addp .two button{flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;padding:8px 8px;gap:6px}.addp .two button span{overflow:hidden;text-overflow:ellipsis}
 .addp form{display:flex;gap:6px}.addp input{flex:1}.addp form button{width:36px;padding:0;justify-content:center;color:var(--mute)}
 .center{overflow:auto;padding:22px clamp(14px,3vw,36px) 110px;min-height:0}
 .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
@@ -474,6 +474,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-memo" viewBox="0 0 24 24"><path d="M13 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V12"/><path d="M8 8.5h4M8 12.5h2.5M8 16.5h8"/><path d="M18.2 2.8a1.9 1.9 0 0 1 2.7 2.7l-6.6 6.6-3.4.9.9-3.4z"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
@@ -638,7 +639,7 @@ function renderNav(){
   const act0=state.tasks.filter(x=>!x.completed&&!isArch(x.pid)&&x.due&&x.due<=today()).length;
   let h=item('dash',t('dash'),'dash','c-dash',act0)+'<div class="sep"></div>'+Object.entries(SMART).map(([k,s])=>item(k,t(k),s.ic,s.c,k==='completed'?viewTasks(k).length:viewTasks(k).filter(x=>!x.completed).length)).join('');
   const act=state.projects.filter(p=>!p.archived),arc=state.projects.filter(p=>p.archived);
-  h+=`<div class="sep"></div><div class="sgrp"><span class="emo" aria-hidden="true">📜</span>${esc(t('projects'))}</div>`+act.map(p=>item('p:'+p.id,p.name,'','',openIn(p.id),p.img||p.color,'',p.st)).join('');
+  h+=`<div class="sep"></div><div class="sgrp">${ic('memo')}${esc(t('projects'))}</div>`+act.map(p=>item('p:'+p.id,p.name,'','',openIn(p.id),p.img||p.color,'',p.st)).join('');
   if(state.tags.length)h+=`<div class="sep"></div><div class="sgrp">${ic('tag')}${esc(t('tagsH'))}</div>`+state.tags.map(g=>item('t:'+g.id,g.name,'#',g.color,viewTasks('t:'+g.id).filter(x=>!x.completed).length)).join('');
   if(arc.length)h+=`<div class="sep"></div><button class="sgrp" id="archTg">${ic(U().showArch?'down':'chev','flip')}${ic('arch')}${esc(t('archH'))} (<span class="dig">${arc.length}</span>)</button>`+(U().showArch?arc.map(p=>item('p:'+p.id,p.name,'','',openIn(p.id),p.img||p.color,' arch',p.st)).join(''):'');
   $('#nav').innerHTML=h;
@@ -799,7 +800,7 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -832,7 +833,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.2</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1301,7 +1302,7 @@ function settingsHTML(){
   <h2>${esc(t('acct'))}</h2><div class="btns"><button class="btn" id="acctOpen">${esc(auth?uname():t('aIn'))}</button></div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.2</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`;
 }
 function bindSettings(){
   $('#acctOpen')?.addEventListener('click',()=>openAcct());
