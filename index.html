@@ -101,6 +101,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .row:hover{border-color:light-dark(#dcd0c7,#4a3c33)}
 .row.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .chk{width:20px;height:20px;border-radius:50%;border:1.6px solid var(--mute);display:grid;place-content:center;padding:0;flex:none;color:#fff}
+.prf{display:inline-grid;place-content:center;flex:none}.prf svg{width:15px;height:15px;stroke-width:2}.prf.p1{color:#3463a8}.prf.p2{color:#e08a2e}.prf.p3{color:#c21d1d}.row.done .prf{opacity:.45}.hasfb .prf{background:#fff;border-radius:50%;width:22px;height:22px}
 .chk.p1{border-color:#3463a8}.chk.p2{border-color:#e08a2e}.chk.p3{border-color:#c21d1d;border-width:2px}
 .chk.on{background:var(--mute);border-color:var(--mute)}
 .chk svg{width:12px;height:12px;stroke-width:3}
@@ -490,6 +491,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-flagf" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5z" style="fill:currentColor"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
@@ -800,11 +802,12 @@ function renderCenter(){
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.4</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
 function renderToms(){const el=$('#toms');if(!el)return;el.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="${i+1}"><i class="tom${i<newEst?' on':''}"></i></button>`).join('')+(newEst>5?`<span class="x dig">+${newEst-5}</span>`:'')+`<button type="button" data-e="${newEst+1}" aria-label="+1">${ic('plus')}</button>`}
+const prF=x=>x.pri>0?`<span class="prf p${x.pri}" title="${esc(t('priority')+': '+t('pri')[x.pri])}" aria-label="${esc(t('priority')+': '+t('pri')[x.pri])}">${ic('flagf')}</span>`:'';
 function rowHTML(x,o={}){
   const T0=T(),cur=T0.tid===x.id&&T0.mode==='focus',run=cur&&T0.running,p=proj(x.pid),late=x.due&&x.due<today()&&!x.completed,v=U().view;
   const pips=Array.from({length:Math.min(8,Math.max(x.est,x.done))},(_,i)=>`<i class="${i<x.done?'f':''}"></i>`).join('');
@@ -813,12 +816,12 @@ function rowHTML(x,o={}){
   <span class="bpill"><button class="chk p${x.pri}${x.completed?' on':''}" data-a="toggle" aria-label="${esc(t('doneT'))}">${x.completed?ic('check'):''}</button>
   ${x.completed?`<button class="eye${x.shown?'':' off'}" data-a="eye" aria-label="${esc(t(x.shown?'eyeHide':'eyeShow'))}" title="${esc(t(x.shown?'eyeHide':'eyeShow'))}">${ic(x.shown?'eye':'eyeoff')}</button>`:`<button class="play${run?' run':''}" data-a="play" aria-label="${esc(run?t('pause'):t('start'))}" title="${esc(run?t('pause'):t('start'))}"><svg><use href="#i-${run?'pause':'play'}"/></svg></button>`}</span>
   <span class="tt" data-a="title" title="${esc(t('renameHint'))}"${stA(x.st)}>${esc(x.title)}</span><span class="fill"></span>
-  <span class="meta">${tg}${o.sec?(()=>{const z=state.sections.find(q=>q.id===x.sec&&q.pid===x.pid);return `<span class="stag${z?'':' nosec'}">${ic('folder')}${esc(z?z.name:t('noSecL'))}</span>`})():''}${!v.startsWith('p:')?`<span class="ptag">${p.img?`<img class="pimg" src="${esc(p.img)}" alt="">`:`<i class="pdot" style="background:${esc(p.color)}"></i>`}${esc(p.name)}</span>`:''}${x.repeat?`<span class="rep" title="${esc(t('reps')[x.repeat])}">${ic('rep')}</span>`:''}${x.subs.length?`<span class="dig ltr">${x.subs.filter(s=>s.done).length}/${x.subs.length}</span>`:''}<span class="mp">${pips}</span>${x.due?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}</span></div>`;
+  <span class="meta">${prF(x)}${tg}${o.sec?(()=>{const z=state.sections.find(q=>q.id===x.sec&&q.pid===x.pid);return `<span class="stag${z?'':' nosec'}">${ic('folder')}${esc(z?z.name:t('noSecL'))}</span>`})():''}${!v.startsWith('p:')?`<span class="ptag">${p.img?`<img class="pimg" src="${esc(p.img)}" alt="">`:`<i class="pdot" style="background:${esc(p.color)}"></i>`}${esc(p.name)}</span>`:''}${x.repeat?`<span class="rep" title="${esc(t('reps')[x.repeat])}">${ic('rep')}</span>`:''}${x.subs.length?`<span class="dig ltr">${x.subs.filter(s=>s.done).length}/${x.subs.length}</span>`:''}<span class="mp">${pips}</span>${x.due?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}</span></div>`;
 }
 function cardHTML(x,opt={}){const T0=T(),run=T0.tid===x.id&&T0.mode==='focus'&&T0.running,p=proj(x.pid),late=x.due&&x.due<today();
   const tg=x.tags.map(tagOf).filter(Boolean).filter(g=>g.id!==opt.skipTag).slice(0,3).map(g=>`<span class="tchip" style="background:${esc(g.color)}">${esc(g.name)}</span>`).join('');
   return `<div class="card${sel===x.id?' sel':''}${safeCol(x.st?.fb)?' hasfb':''}" data-id="${esc(x.id)}"${opt.drag?' draggable="true"':''}${x.st?.fb?` style="${esc(fbS(x.st))}"`:''}><div class="ct"><span class="bpill"><button class="chk p${x.pri}" data-a="toggle" aria-label="${esc(t('doneT'))}"></button><button class="play${run?' run':''}" data-a="play" aria-label="${esc(run?t('pause'):t('start'))}"><svg><use href="#i-${run?'pause':'play'}"/></svg></button></span><span class="tx"${stA(x.st)}>${esc(x.title)}</span></div>
-  <div class="cm"><span class="ptag">${p.img?`<img class="pimg" src="${esc(p.img)}" alt="">`:`<i class="pdot" style="background:${esc(p.color)}"></i>`}${esc(p.name)}</span>${tg}${x.repeat?`<span class="rep">${ic('rep')}</span>`:''}${x.due&&!opt.noDue?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}${x.est?`<span class="dig" dir="ltr">${x.done}/${x.est}</span>`:''}</div></div>`}
+  <div class="cm">${opt.noPri?'':prF(x)}<span class="ptag">${p.img?`<img class="pimg" src="${esc(p.img)}" alt="">`:`<i class="pdot" style="background:${esc(p.color)}"></i>`}${esc(p.name)}</span>${tg}${x.repeat?`<span class="rep">${ic('rep')}</span>`:''}${x.due&&!opt.noDue?`<span class="due${late?' late':x.due===today()?' tod':''}">${esc(fmtD(x.due))}</span>`:''}${x.est?`<span class="dig" dir="ltr">${x.done}/${x.est}</span>`:''}</div></div>`}
 function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid)),td=today();
   const over=sortT(live.filter(x=>x.due&&x.due<td)),tod=sortT(live.filter(x=>x.due===td));
   const doneT=state.tasks.filter(x=>x.completed&&x.completedAt&&dayKey(x.completedAt)===td).length,focM=state.sessions.filter(s=>dayKey(s.t)===td).reduce((a,s)=>a+s.min,0);
@@ -830,10 +833,10 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   <div class="dsec">${ic('today','c-today')}${esc(t('dTodayH'))}</div>
   <div class="today2">${col('late',t('dOver'),over,'','',t('dAllClear'))}${col('',t('dToday'),tod,'#2e9e57','',t('dTodayNone'),{noDue:true})}</div>
   <div class="dsec">${ic('flag')}${esc(t('dPriH'))} <small>· ${esc(t('dPriSub'))}</small></div>
-  ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
+  ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true,noPri:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.4</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1302,7 +1305,7 @@ function settingsHTML(){
   <h2>${esc(t('acct'))}</h2><div class="btns"><button class="btn" id="acctOpen">${esc(auth?uname():t('aIn'))}</button></div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.12.4</span></div>`;
 }
 function bindSettings(){
   $('#acctOpen')?.addEventListener('click',()=>openAcct());
