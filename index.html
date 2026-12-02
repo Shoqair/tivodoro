@@ -89,6 +89,8 @@ html[dir=ltr] :is(.tt,.tx,.sn,.lbl,.tchip,.ptag,.si .n,.cm,#dTitle,textarea,inpu
 .brush{width:30px;height:30px;display:grid;place-content:center;padding:0;color:var(--mute);flex:none;border-radius:8px}.brush:hover{background:var(--hover);color:var(--red)}.brush svg{width:17px;height:17px}
 .addbar input[type=text]{flex:1;border:0;background:none;padding:8px 4px;min-height:40px}
 .addbar input[type=text]:focus{outline:none}
+#at,.secin{flex:1;border:0;background:none;resize:none;overflow:hidden;field-sizing:content;font:inherit;color:inherit;line-height:1.45;padding:9px 4px;min-height:40px;max-height:40vh;overflow-y:auto}#at:focus,.secin:focus{outline:none}
+.tt,.tx{white-space:pre-wrap}
 .toms{display:flex;gap:1px;align-items:center}
 .toms button{width:24px;height:24px;display:grid;place-content:center;padding:0;color:var(--mute)}
 .toms button svg{width:14px;height:14px}
@@ -341,7 +343,7 @@ th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);font
 .addsec{display:flex;gap:8px;margin-top:14px;align-items:center;border-radius:10px;padding:2px}.addsec input{flex:1;min-height:40px}
 .secbtn{margin-top:16px;color:var(--mute);display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:14px}.secbtn:hover{background:var(--hover);color:var(--ink)}
 .addin{position:relative;display:flex;align-items:center;gap:8px;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:2px 12px;margin-top:6px}
-.addin .secin{flex:1;border:0;background:none;min-height:40px;padding:0 4px}.addin .secin:focus{outline:none}
+.addin .secin{flex:1;border:0;background:none;min-height:40px}.addin .secin:focus{outline:none}
 .row[draggable=true]{cursor:pointer}
 .row.dragging{opacity:.4}
 .row.db{box-shadow:0 -3px 0 var(--red)}.row.da{box-shadow:0 3px 0 var(--red)}
@@ -654,6 +656,7 @@ function viewTasks(v){v=v||U().view;if(v.startsWith('p:')){const id=v.slice(2);r
   const s=SMART[v];return s?state.tasks.filter(x=>!isArch(x.pid)&&s.f(x)):[]}
 const sortT=a=>a.sort((x,y)=>(y.pri-x.pri)||((x.due||'9')<(y.due||'9')?-1:(x.due||'9')>(y.due||'9')?1:0)||x.order-y.order);
 const byOrder=a=>a.sort((x,y)=>x.order-y.order);
+const normT=v=>String(v||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
 const tagOf=id=>state.tags.find(g=>g.id===id);
 function go(v){if(typeof mselClear==='function')mselClear(true);U().view=v;save();$('#side').classList.remove('open');renderAll();$('#center').scrollTop=0}
 
@@ -724,7 +727,7 @@ function secOpenPath(id){let c=state.sections.find(q=>q.id===id),n=0;while(c&&n+
 function secTree(pid){const out=[];const walk=(z,d)=>{out.push([z,d]);secKids(z).forEach(c=>walk(c,d+1))};secTop(pid).forEach(z=>walk(z,0));return out}
 const secFormHTML=par=>`<form class="addsec${par?' subf':''}" id="secF" data-par="${esc(par)}"><button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input id="secN" placeholder="${esc(t(par?'secSubName':'secName'))}" aria-label="${esc(t(par?'secSubName':'secName'))}" autocomplete="off"><button type="button" class="btn" id="secX">${esc(t('cancel'))}</button></form>`;
 function secHTML(z,vis){const sids=new Set([z.id,...secDesc(z).map(c=>c.id)]),allT=state.tasks.filter(x=>sids.has(x.sec)),dn=allT.length>0&&allT.every(x=>x.completed)&&allT.some(x=>x.shown),ts=byOrder(vis.filter(x=>x.sec===z.id)),cnt=ts.length+secDesc(z).reduce((n,c)=>n+vis.filter(x=>x.sec===c.id).length,0);return `<div class="secbox${z.collapsed?' col':''}${dn?' sdone':''}" data-box="${esc(z.id)}"><div class="sech${safeCol(z.st?.fb)?' hasfb':''}" data-sec="${esc(z.id)}" draggable="true"${z.st?.fb?` style="${esc(fbS(z.st))}"`:''}><button class="tg" data-s="tg" aria-expanded="${!z.collapsed}">${ic(z.collapsed?'chev':'down','flip')}</button><span class="grip" aria-hidden="true">${ic('grip')}</span><span class="sn" data-s="name" title="${esc(t('renameHint'))}"${stA(z.st)}>${esc(z.name)}</span>${dn?`<span class="sok" title="${esc(t('secDoneT'))}" aria-label="${esc(t('secDoneT'))}">${ic('check')}</span>`:''}<span class="c dig">${cnt}</span><span class="sp"></span><button class="ib" data-s="style" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button>${secDepth(z)<2?`<button class="ib" data-s="sub" title="${esc(t('secSub'))}" aria-label="${esc(t('secSub'))}">${ic('subsec')}</button>`:''}<button class="ib" data-s="add" title="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}">${ic('plus')}</button><button class="ib" data-s="del" title="${esc(t('secDel'))}" aria-label="${esc(t('secDel'))}">${ic('trash')}</button></div>
-      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${secItems(z,ts).map(q=>q.est!==undefined?rowHTML(q):secHTML(q,vis)).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input class="secin" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"><span class="toms" data-tf="sec" title="${esc(t('estS'))}"></span><label class="datebtn${NF.sec.due?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" class="adate" data-tf="sec" value="${esc(NF.sec.due)}" aria-label="${esc(t('dueDate'))}"></label></form>`:''}`}${z.collapsed?'':(secForm===z.id?secFormHTML(z.id):'')}</div>`}
+      ${z.collapsed?'':`<div class="list" data-sec="${esc(z.id)}">${secItems(z,ts).map(q=>q.est!==undefined?rowHTML(q):secHTML(q,vis)).join('')}</div>${addSec===z.id?`<form class="addin" data-addsec="${esc(z.id)}">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><textarea class="secin" rows="1" autocomplete="off" placeholder="${esc(t('secAddTask'))}" aria-label="${esc(t('secAddTask'))}"></textarea><span class="toms" data-tf="sec" title="${esc(t('estS'))}"></span><label class="datebtn${NF.sec.due?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" class="adate" data-tf="sec" value="${esc(NF.sec.due)}" aria-label="${esc(t('dueDate'))}"></label></form>`:''}`}${z.collapsed?'':(secForm===z.id?secFormHTML(z.id):'')}</div>`}
 
 function secStyle(id){const el=$(`.sech[data-sec="${CSS.escape(id)}"] .sn`),z=state.sections.find(q=>q.id===id);if(!el||!z)return;const c=el.isContentEditable?null:editInline(el,v=>{if(v)z.name=v;save();renderCenter()},z);setTimeout(()=>c?.open(),30)}
 function secRename(id){const el=$(`.sech[data-sec="${CSS.escape(id)}"] .sn`),z=state.sections.find(q=>q.id===id);if(el&&z&&!el.isContentEditable)editInline(el,v=>{if(v)z.name=v;save();renderCenter()},z)}
@@ -873,10 +876,10 @@ function renderCenter(){queueMicrotask(()=>{if(typeof mselSync==='function'&&mse
   c.innerHTML=`<div class="head">${isP?`<div class="pav"><button id="pimgBtn" class="${p.img?'has':''}" title="${esc(p.img?t('chgImg'):t('addImg'))}" aria-label="${esc(p.img?t('chgImg'):t('addImg'))}">${p.img?`<img src="${esc(p.img)}" alt="">`:ic('img')}</button>${p.img?`<button class="rm" id="pimgRm" title="${esc(t('rmImg'))}" aria-label="${esc(t('rmImg'))}">${ic('x')}</button>`:''}<input type="file" id="pimgF" accept="image/*" hidden></div>`:''}<h1 id="ptitle"${isP?` class="ed" data-nosz="1" data-nobi="1" title="${esc(t('renameHint'))}"${stA(p.st,true,true)}`:''}${isT?` style="color:${esc(g.color)}"`:''}>${esc(title)}</h1></div>
   ${isP&&p.archived?`<div class="banner">${ic('arch')}<span>${esc(t('archBanner'))}</span><span class="sp"></span><button class="btn" id="unarch">${esc(t('cUnarch'))}</button></div>`:''}
   <div class="stats"><div><b class="dig">${big(estM)}</b><span>${esc(t('estTime'))}</span></div><div><b class="dig">${open.length}</b><span>${esc(t('toDo'))}</span></div><div><b class="dig">${big(elM)}</b><span>${esc(t('elapsed'))}</span></div><div><b class="dig">${done.length}</b><span>${esc(t('doneCnt'))}</span></div></div>
-  ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><input type="text" id="at" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"><span class="toms" id="toms" data-tf="main" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" class="adate" data-tf="main" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
+  ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><textarea id="at" rows="1" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"></textarea><span class="toms" id="toms" data-tf="main" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" class="adate" data-tf="main" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.4</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -910,7 +913,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true,noPri:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.3</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.4</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const sh=e.target.closest('.sech');if(sh&&!e.target.isContentEditable){e.preventDefault();const b=sh.getBoundingClientRect();openSecCtx(sh.dataset.sec,e.clientX||b.left+40,e.clientY||b.bottom);return}const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -923,8 +926,8 @@ const maxOrder=()=>state.tasks.reduce((m,x)=>Math.max(m,x.order||0),0);
 function newTask(title,o){return Object.assign({id:uid(),title,pid:state.projects[0].id,est:0,done:0,due:'',pri:0,completed:false,created:Date.now(),order:maxOrder()+1,note:'',subs:[],remind:'',reminded:false,sec:'',tags:[],repeat:''},o)}
 C.addEventListener('submit',e=>{
   if(e.target.id==='secF'){e.preventDefault();const n=$('#secN').value.trim();if(!n)return;const par=e.target.dataset.par||'';if(par)secOpenPath(par);state.sections.push({id:uid(),pid:U().view.slice(2),name:n,collapsed:false,parent:par,...(pendS.st?{st:{...pendS.st}}:{})});secForm=false;closeABar();resetPendS();save();renderAll();return}
-  if(e.target.dataset.addsec){e.preventDefault();const inp=e.target.querySelector('input'),title=inp.value.trim();if(!title)return;const q=NF.sec;state.tasks.push(newTask(title,{pid:U().view.slice(2),sec:e.target.dataset.addsec,est:q.est,len:q.est?q.len:0,due:q.due,...(pend.st?{st:{...pend.st}}:{})}));NF.sec={est:0,len:0,due:''};resetPend();save();renderAll();return}
-  if(e.target.id!=='addf')return;e.preventDefault();const title=$('#at').value.trim();if(!title)return;
+  if(e.target.dataset.addsec){e.preventDefault();const inp=e.target.querySelector('.secin'),title=normT(inp.value);if(!title)return;const q=NF.sec;state.tasks.push(newTask(title,{pid:U().view.slice(2),sec:e.target.dataset.addsec,est:q.est,len:q.est?q.len:0,due:q.due,...(pend.st?{st:{...pend.st}}:{})}));NF.sec={est:0,len:0,due:''};resetPend();save();renderAll();return}
+  if(e.target.id!=='addf')return;e.preventDefault();const title=normT($('#at').value);if(!title)return;
   const v=U().view;let pid=state.projects.find(p=>!p.archived)?.id||state.projects[0].id,due=newDue,tags=[];
   if(v.startsWith('p:'))pid=v.slice(2);if(v.startsWith('t:'))tags=[v.slice(2)];if(!due){if(v==='today')due=today();else if(v==='tomorrow')due=addDays(1);else if(v==='week'||v==='planned')due=today()}
   state.tasks.push(newTask(title,{pid,est:newEst,len:newEst?newLen:0,due,tags,...(pend.st?{st:{...pend.st}}:{})}));
@@ -970,6 +973,7 @@ resetPend();resetPendS();
 function closeABar(){aCtl?.destroy();aCtl=null;aInp=null}
 function ensureA(inp){if(aInp===inp&&aCtl)return aCtl;closeABar();aInp=inp;const P=inp.id==='secN'?pendS:pend;inp.style.cssText=stCSS(P.st);const box=inp.closest('#addf,.addin,#secF');const fb=safeCol(P.st?.fb);if(box){box.style.background=fb;box.style.color=fb?onCol(fb):'';box.classList.toggle('hasfb',!!fb)}aCtl=lazyBar(inp,P,()=>inp.focus(),null,{field:true,box:()=>inp.closest('#addf,.addin,#secF')});return aCtl}
 C.addEventListener('focusin',e=>{const inp=e.target.closest('#at,.secin,#secN');if(inp)ensureA(inp)});
+C.addEventListener('keydown',e=>{const q=e.target;if(e.key!=='Enter'||e.shiftKey||e.isComposing||!(q.id==='at'||q.classList?.contains('secin')))return;e.preventDefault();q.form?.requestSubmit()});
 C.addEventListener('focusout',e=>{const inp=e.target.closest('#at,.secin,#secN');if(!inp||inp!==aInp)return;if(aCtl?.contains(e.relatedTarget)||e.relatedTarget?.closest?.('.brush'))return;setTimeout(()=>{if(!aCtl||aCtl.contains(document.activeElement)||document.activeElement===aInp||document.activeElement?.closest?.('.brush'))return;closeABar()},0)});
 C.addEventListener('pointerdown',e=>{if(e.target.closest('.brush'))e.preventDefault()});
 C.addEventListener('click',e=>{const b=e.target.closest('.brush');if(!b)return;const inp=b.closest('form').querySelector('#at,.secin,#secN');if(!inp)return;inp.focus();ensureA(inp).toggle()});
@@ -1056,10 +1060,11 @@ function editInline(el,done,obj){
   const old=el.textContent,oldSt=obj?JSON.stringify(obj.st||null):null;el.setAttribute('contenteditable','plaintext-only');if(!el.isContentEditable)el.setAttribute('contenteditable','true');el.focus();
   const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);
   let fin=false,bar=null,ctl=null;
-  const key=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};
+  const ml=!!obj&&obj.est!==undefined;
+  const key=e=>{if(e.key==='Enter'&&e.shiftKey&&ml){if(el.getAttribute('contenteditable')!=='plaintext-only'){e.preventDefault();document.execCommand('insertText',false,'\n')}return}if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end(false)}};
   const end=ok=>{if(fin)return;fin=true;bar?.remove();ctl?.destroy();document.removeEventListener('focusin',fin2);const rw=el.closest('.row');if(rw&&!rw.classList.contains('done'))rw.draggable=true;const sh=el.closest('.sech');if(sh)sh.draggable=true;el.removeEventListener('keydown',key);el.removeEventListener('blur',blur);el.removeAttribute('contenteditable');
     if(!ok&&obj){const o=JSON.parse(oldSt);if(o)obj.st=o;else delete obj.st}
-    const v=el.textContent.replace(/\s+/g,' ').trim();if(!ok||!v){el.textContent=old;if(obj){el.style.cssText=stCSS(obj.st,el.dataset.nosz==='1',el.dataset.nobi==='1')}if(!ok&&obj){save();renderAll()}return}
+    const v=ml?normT(el.innerText):el.textContent.replace(/\s+/g,' ').trim();if(!ok||!v){el.textContent=old;if(obj){el.style.cssText=stCSS(obj.st,el.dataset.nosz==='1',el.dataset.nobi==='1')}if(!ok&&obj){save();renderAll()}return}
     if(obj&&oldSt!==JSON.stringify(obj.st||null)){save();if(v===old){renderAll();return}}done(v!==old?v:null)};
   const inBar=n=>!!n&&((bar&&bar.contains(n))||(ctl&&ctl.contains(n)));
   const blur=e=>{if(inBar(e.relatedTarget))return;setTimeout(()=>{if(!fin&&!inBar(document.activeElement)&&document.activeElement!==el)end(true)},0)};
@@ -1232,12 +1237,12 @@ D.addEventListener('change',e=>{const x=task(sel);if(!x)return;const id=e.target
   else if(id==='dRep'){x.repeat=e.target.value;if(x.repeat&&!x.due)x.due=today();if(x.due)x.rday=new Date(x.due+'T00:00').getDate()}else if(id==='dPri')x.pri=+e.target.value;
   else if(id==='dRem'){x.remind=e.target.value;x.reminded=false;if(x.remind)askNotify()}
   else if(e.target.dataset.a==='subE'){const s=x.subs.find(s=>s.id===e.target.closest('[data-s]').dataset.s);s.title=e.target.value.trim()||s.title}
-  else if(id==='dTitle'){x.title=e.target.value.replace(/\s+/g,' ').trim()||x.title}
+  else if(id==='dTitle'){x.title=normT(e.target.value)||x.title}
   else if(id==='dNote'){x.note=e.target.value;save();return}
   else return;
   save();renderAll()});
 D.addEventListener('input',e=>{const x=task(sel);if(!x)return;if(e.target.id==='dNote'){x.note=e.target.value;$('#nlab').hidden=!x.note.trim();save()}if(e.target.id==='dTitle')fitTitle()});
-D.addEventListener('keydown',e=>{if(e.target.id==='dTitle'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+D.addEventListener('keydown',e=>{if(e.target.id==='dTitle'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.blur()}});
 D.addEventListener('submit',e=>{e.preventDefault();const x=task(sel);
   if(e.target.id==='tagF'){const v=$('#tagIn').value.trim().replace(/^#/,'');if(!x||!v)return;let g=state.tags.find(q=>q.name.toLowerCase()===v.toLowerCase());
     if(!g){g={id:uid(),name:v,color:SW[(state.tags.length+3)%SW.length]};state.tags.push(g)}if(!x.tags.includes(g.id))x.tags.push(g.id);$('#tagIn').value='';$('#tagIn').blur();save();renderAll();$('#tagIn')?.focus();return}const v=$('#subIn').value.trim();if(!x||!v)return;x.subs.push({id:uid(),title:v,done:false});$('#subIn').value='';$('#subIn').blur();save();renderAll();$('#subIn')?.focus()});
@@ -1444,7 +1449,7 @@ function settingsHTML(){
   <h2>${esc(t('acct'))}</h2><div class="btns"><button class="btn" id="acctOpen">${esc(auth?uname():t('aIn'))}</button></div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.3</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.4</span></div>`;
 }
 function bindSettings(){
   $('#acctOpen')?.addEventListener('click',()=>openAcct());
