@@ -118,6 +118,12 @@ body.marqing,body.marqing *{user-select:none!important;cursor:crosshair}
 .sok{display:inline-grid;place-content:center;width:20px;height:20px;border-radius:50%;background:#2e9e57;color:#fff;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,#2e9e57 18%,transparent)}.sok svg{width:13px;height:13px;stroke-width:3}
 .secbox.sdone>.sech .sn{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);opacity:.6}
 .secbox.sdone>.sech .c{opacity:.5}
+.dtp .dhl{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;color:var(--red);margin:-2px 0 6px}
+.dtp .dhi{display:inline-grid;place-content:center;width:26px;height:26px;border-radius:50%;background:var(--card)}.dtp .dhi svg{width:16px;height:16px}
+.dtp .dhi.bell svg,.dtp .aq>svg{transform-origin:50% 12%;animation:ring 2.2s ease-in-out infinite}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}5%{transform:rotate(16deg)}10%{transform:rotate(-14deg)}15%{transform:rotate(12deg)}20%{transform:rotate(-10deg)}25%{transform:rotate(7deg)}30%{transform:rotate(-5deg)}35%{transform:rotate(2deg)}40%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.dtp .dhi.bell svg,.dtp .aq>svg{animation:none}}
+.fld.fact{padding-inline:8px;margin-inline:-8px;background:color-mix(in srgb,var(--red) 9%,transparent);box-shadow:inset 3px 0 0 var(--red);border-radius:8px}[dir=rtl] .fld.fact{box-shadow:inset -3px 0 0 var(--red)}.fld.fact>span,.fld.fact>svg{color:var(--red)}.fld.fact .dtbtn{box-shadow:0 0 0 2px var(--red)}
 .dtp.dtask{width:310px}.dtp .aq{display:flex;gap:12px;align-items:flex-start}.dtp .aq>svg{width:22px;height:22px;flex:none;color:var(--red);margin-top:2px}.dtp .aq b{font-size:15px}.dtp .aq p{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.5}
 .dtbtn{border:0;background:var(--hover);border-radius:8px;padding:5px 10px;font-size:14px;color:var(--ink);cursor:pointer;max-width:220px;text-align:start}.dtbtn.ph{color:var(--mute)}.dtbtn:hover{background:color-mix(in srgb,var(--ink) 9%,var(--hover))}
 .dtp{position:fixed;z-index:70;width:300px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.2);padding:14px;user-select:none}
@@ -626,7 +632,7 @@ delT:'اتحذفت المهمة',eyeHide:'إخفاء من مكانها',eyeShow:
 kToday:'تركيز النهارده',kGoal:'جلسات النهارده من الهدف',kWeek:'تركيز آخر 7 أيام',kDone:'مهام منجزة',hDaily:'وقت التركيز يومياً',hProj:'توزيع الوقت على المشاريع (آخر 7 أيام)',hRecent:'آخر الجلسات',noWeek:'لسه مفيش جلسات الأسبوع ده',noRecent:'الجلسات الكاملة هتظهر هنا',cTask:'المهمة',cProj:'المشروع',cTime:'الوقت',cDur:'المدة',noTask:'بدون مهمة',
 h:'س',m:'د',sFocus:'مدة التركيز (دقيقة)',sShort:'الراحة القصيرة (دقيقة)',sLong:'الراحة الطويلة (دقيقة)',sEvery:'راحة طويلة بعد كل (جلسة)',sGoal:'هدف اليوم (جلسات)',sAutoB:'بدء الراحة تلقائياً',sAutoF:'بدء التركيز تلقائياً بعد الراحة',sSound:'صوت عند انتهاء الجلسة',sNotify:'إشعار ويندوز عند انتهاء الجلسة والتذكير',
 projects:'المشاريع',del:'حذف',color:'لون',projName:'اسم المشروع',backup:'نسخة احتياطية',export:'حفظ نسخة في ملف',import:'استرجاع من ملف',imported:'تم الاسترجاع',badFile:'الملف ده مش نسخة احتياطية صحيحة',exported:'اتحفظت النسخة الاحتياطية',projDel:'اتحذف المشروع ومهامه اتنقلت لـ',privacy:'سياسة الخصوصية',
-other:'English',locale:'ar-EG-u-nu-latn',remSet:'حدد ميعاد التذكير',dueSet:'حدد ميعاد المهمة',dtClrDue:'مسح الميعاد',qToday:'النهارده',qNextW:'الأسبوع الجاي',askRemT:'تحب نفكّرك بالمهمة دي؟',askRemB:'هنضبط تذكير على نفس الميعاد ({d})، وتقدر تغيّره.',askRemYes:'أيوه، ذكّرني',askRemNo:'لأ، شكراً',dtClr:'مسح التذكير',save:'حفظ',qIn1h:'بعد ساعة',qEve:'الساعة 6 م',qTom:'بكرة 9 ص',minW:'دقيقة',defP:['عام','العمل','الدراسة','شخصي'],sample:'مثال: دوس على المهمة عشان تشوف تفاصيلها'},
+other:'English',locale:'ar-EG-u-nu-latn',remSet:'حدد ميعاد التذكير',dueSet:'حدد ميعاد المهمة',dtHdRem:'ضبط التذكير',dtHdDue:'ضبط ميعاد المهمة',dtClrDue:'مسح الميعاد',qToday:'النهارده',qNextW:'الأسبوع الجاي',askRemT:'تحب نفكّرك بالمهمة دي؟',askRemB:'هنضبط تذكير على نفس الميعاد ({d})، وتقدر تغيّره.',askRemYes:'أيوه، ذكّرني',askRemNo:'لأ، شكراً',dtClr:'مسح التذكير',save:'حفظ',qIn1h:'بعد ساعة',qEve:'الساعة 6 م',qTom:'بكرة 9 ص',minW:'دقيقة',defP:['عام','العمل','الدراسة','شخصي'],sample:'مثال: دوس على المهمة عشان تشوف تفاصيلها'},
 en:{focus:'Focus',short:'Short break',long:'Long break',start:'Start',pause:'Pause',resume:'Resume',reset:'Reset',skip:'Skip',stop:'Stop',minimize:'Minimize',focusMode:'Focus mode',tReports:'Reports',tSettings:'Settings',
 today:'Today',tomorrow:'Tomorrow',week:'This Week',planned:'Planned',completed:'Completed',tasks:'Tasks',addProject:'Add Project',newProj:'Project name, then Enter',
 estTime:'Estimated Time',toDo:'Tasks to be Completed',elapsed:'Elapsed Time',doneCnt:'Completed Tasks',addTo:'Add a task to "{p}", press Enter to save',addPlain:'Add a task, press Enter to save',showDone:'Show completed',hideDone:'Hide completed',
@@ -636,7 +642,7 @@ delT:'Task deleted',eyeHide:'Hide from its place',eyeShow:'Return to its place',
 kToday:'Focus today',kGoal:'Sessions today vs goal',kWeek:'Focus, last 7 days',kDone:'Tasks completed',hDaily:'Daily focus time',hProj:'Time by project (last 7 days)',hRecent:'Recent sessions',noWeek:'No sessions this week yet',noRecent:'Completed sessions will show here',cTask:'Task',cProj:'Project',cTime:'Time',cDur:'Length',noTask:'No task',
 h:'h',m:'m',sFocus:'Focus length (min)',sShort:'Short break (min)',sLong:'Long break (min)',sEvery:'Long break every (sessions)',sGoal:'Daily goal (sessions)',sAutoB:'Start breaks automatically',sAutoF:'Start focus automatically after breaks',sSound:'Sound when a session ends',sNotify:'Windows notifications for sessions and reminders',
 projects:'Projects',del:'Delete',color:'Colour',projName:'Project name',backup:'Backup',export:'Save backup to file',import:'Restore from file',imported:'Restored',badFile:'That file is not a valid backup',exported:'Backup saved',projDel:'Project deleted; its tasks moved to',privacy:'Privacy policy',
-other:'العربية',locale:'en-GB',remSet:'Set a reminder',dueSet:'Set a due date',dtClrDue:'Remove date',qToday:'Today',qNextW:'Next week',askRemT:'Want a reminder for this task?',askRemB:'We\'ll set a reminder for the same time ({d}). You can adjust it.',askRemYes:'Yes, remind me',askRemNo:'Not now',dtClr:'Remove',save:'Save',qIn1h:'In 1 hour',qEve:'6 PM',qTom:'Tomorrow 9 AM',minW:'min',defP:['General','Work','Study','Personal'],sample:'Example: click this task to see its details'}
+other:'العربية',locale:'en-GB',remSet:'Set a reminder',dueSet:'Set a due date',dtHdRem:'Setting a reminder',dtHdDue:'Setting a due date',dtClrDue:'Remove date',qToday:'Today',qNextW:'Next week',askRemT:'Want a reminder for this task?',askRemB:'We\'ll set a reminder for the same time ({d}). You can adjust it.',askRemYes:'Yes, remind me',askRemNo:'Not now',dtClr:'Remove',save:'Save',qIn1h:'In 1 hour',qEve:'6 PM',qTom:'Tomorrow 9 AM',minW:'min',defP:['General','Work','Study','Personal'],sample:'Example: click this task to see its details'}
 };
 let state;
 try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
@@ -895,7 +901,7 @@ function renderCenter(){queueMicrotask(()=>{if(typeof mselSync==='function'&&mse
   ${v==='completed'?'':`<form class="addbar" id="addf">${ic('plus')}<button type="button" class="brush" title="${esc(t('stTitle'))}" aria-label="${esc(t('stTitle'))}">${ic('brush')}</button><textarea id="at" rows="1" autocomplete="off" placeholder="${esc(isP?t('addTo',{p:p.name}):t('addPlain'))}" aria-label="${esc(t('addPlain'))}"></textarea><span class="toms" id="toms" data-tf="main" title="${esc(t('estS'))}"></span><label class="datebtn${newDue?' set':''}" title="${esc(t('dueDate'))}">${ic('cal')}<input type="date" id="ad" class="adate" data-tf="main" value="${esc(newDue)}" aria-label="${esc(t('dueDate'))}"></label></form>`}
   ${body}
   ${v!=='completed'&&done.length?`<button class="more" id="tgDone">${ic(U().showDone?'down':'chev','flip')}${esc(U().showDone?t('hideDone'):t('showDone'))} (<span class="dig">${done.length}</span>)</button>${U().showDone?`<div class="list">${done.map(x=>rowHTML(x,{sec:true})).join('')}</div>`:''}`:''}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.6</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.7</span></div>`;
   renderToms();
   if(addSec)c.querySelector('.secin')?.focus();if(secForm)$('#secN')?.focus();
 }
@@ -929,7 +935,7 @@ function dashHTML(){const live=state.tasks.filter(x=>!x.completed&&!isArch(x.pid
   ${pr.length?`<div class="board">${P.map(([n,c])=>col('pcol',t('pri')[n],sortT(pr.filter(x=>x.pri===n)),c,`data-pri="${n}"`,t('dNone'),{drag:true,noPri:true})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoPri'))}</div></div>`}
   <div class="dsec">${ic('tag')}${esc(t('dTagH'))}</div>
   ${tagCols.length?`<div class="tboard">${tagCols.map(([g,l])=>col('',g.name,l,g.color,'','',{skipTag:g.id})).join('')}</div>`:`<div class="dcol"><div class="none">${esc(t('dNoTags'))}</div></div>`}
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.6</span></div>`}
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.7</span></div>`}
 const C=$('#center');
 C.addEventListener('contextmenu',e=>{const sh=e.target.closest('.sech');if(sh&&!e.target.isContentEditable){e.preventDefault();const b=sh.getBoundingClientRect();openSecCtx(sh.dataset.sec,e.clientX||b.left+40,e.clientY||b.bottom);return}const r=e.target.closest('.row,.card');if(!r||e.target.isContentEditable)return;e.preventDefault();const b=r.getBoundingClientRect();openTaskCtx(r.dataset.id,e.clientX||b.left+40,e.clientY||b.bottom)});
 C.addEventListener('click',e=>{const cd=e.target.closest('.card');if(!cd)return;const x=task(cd.dataset.id);if(!x)return;const a=e.target.closest('[data-a]')?.dataset.a;
@@ -1195,7 +1201,7 @@ const p2=n=>String(n).padStart(2,'0');
 const dtStr=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
 function fmtDue(x){const d=new Date(x.due+'T'+(x.dueTime||'00:00'));if(isNaN(d))return x.due;const ds=d.toLocaleDateString(t('locale'),{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});return x.dueTime?ds+' · '+d.toLocaleTimeString(t('locale'),{hour:'numeric',minute:'2-digit',hour12:true}):ds}
 function fmtDT(v){const d=new Date(v);if(isNaN(d))return v;return d.toLocaleDateString(t('locale'),{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString(t('locale'),{hour:'numeric',minute:'2-digit',hour12:true})}
-function closeDT(){$('#dtp')?.remove();document.removeEventListener('pointerdown',dtOut,true)}
+function closeDT(){$('#dtp')?.remove();$$('.fld.fact').forEach(f=>f.classList.remove('fact'));document.removeEventListener('pointerdown',dtOut,true)}
 function dtOut(e){const p=$('#dtp');if(p&&!p.contains(e.target)&&!e.target.closest('[data-a=remPick],[data-a=duePick]'))closeDT()}
 function openDT(anchor,val,onSave,o={}){if($('#dtp')){const same=$('#dtp').dataset.for===anchor.dataset.a;closeDT();if(same)return}
   const now=new Date();let d=val?new Date(val):(o.dflt!=null?new Date(now.getFullYear(),now.getMonth(),now.getDate(),o.dflt,0):new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()+1,0));if(isNaN(d))d=new Date();
@@ -1206,14 +1212,17 @@ function openDT(anchor,val,onSave,o={}){if($('#dtp')){const same=$('#dtp').datas
   const paint=()=>{const h=d.getHours(),h12=h%12||12,pm=h>=12,first=vm.getDay(),dim=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate(),tk=dayKey(new Date()),sk=dayKey(d);
     let g='';for(let i=0;i<first;i++)g+='<span></span>';
     for(let n=1;n<=dim;n++){const x=new Date(vm.getFullYear(),vm.getMonth(),n),k=dayKey(x);g+=`<button type="button" data-day="${n}" class="${k===sk?'on':''}${k===tk?' td':''}">${n}</button>`}
-    pop.innerHTML=`<div class="dth"><div class="dtt dig" dir="ltr"><div class="spin"><button type="button" data-k="h+" aria-label="+1h">${ic('down')}</button><input id="dtH" inputmode="numeric" maxlength="2" value="${h12}" aria-label="hour"><button type="button" data-k="h-" aria-label="-1h">${ic('down')}</button></div><b>:</b><div class="spin"><button type="button" data-k="m+" aria-label="+5m">${ic('down')}</button><input id="dtM" inputmode="numeric" maxlength="2" value="${p2(d.getMinutes())}" aria-label="minutes"><button type="button" data-k="m-" aria-label="-5m">${ic('down')}</button></div><div class="ap"><button type="button" data-k="am" class="${pm?'':'on'}">${esc(ampm[0])}</button><button type="button" data-k="pm" class="${pm?'on':''}">${esc(ampm[1])}</button></div></div>
+    pop.innerHTML=`<div class="dth"><div class="dhl">${o.title?`<span class="dhi">${ic('cal')}</span>`:`<span class="dhi bell">${ic('bell')}</span>`}<span>${esc(t(o.title?'dtHdDue':'dtHdRem'))}</span></div><div class="dtt dig" dir="ltr"><div class="spin"><button type="button" data-k="h+" aria-label="+1h">${ic('down')}</button><input id="dtH" inputmode="numeric" maxlength="2" value="${h12}" aria-label="hour"><button type="button" data-k="h-" aria-label="-1h">${ic('down')}</button></div><b>:</b><div class="spin"><button type="button" data-k="m+" aria-label="+5m">${ic('down')}</button><input id="dtM" inputmode="numeric" maxlength="2" value="${p2(d.getMinutes())}" aria-label="minutes"><button type="button" data-k="m-" aria-label="-5m">${ic('down')}</button></div><div class="ap"><button type="button" data-k="am" class="${pm?'':'on'}">${esc(ampm[0])}</button><button type="button" data-k="pm" class="${pm?'on':''}">${esc(ampm[1])}</button></div></div>
       <div class="dtd">${esc(d.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</div></div>
       <div class="dtq">${o.title?`<button type="button" data-q="td">${esc(t('qToday'))}</button><button type="button" data-q="tm">${esc(t('qTom'))}</button><button type="button" data-q="nw">${esc(t('qNextW'))}</button>`:`<button type="button" data-q="1h">${esc(t('qIn1h'))}</button><button type="button" data-q="ev">${esc(t('qEve'))}</button><button type="button" data-q="tm">${esc(t('qTom'))}</button>`}</div>
       <div class="dtm"><button type="button" data-k="mp" aria-label="prev">${ic('chev')}</button><b>${esc(vm.toLocaleDateString(L,{month:'long',year:'numeric'}))}</b><button type="button" data-k="mn" aria-label="next">${ic('chev')}</button></div>
       <div class="dtg">${wd.map(w=>`<i>${esc(w)}</i>`).join('')}${g}</div>
       <div class="dtf">${val?`<button type="button" data-k="clr" class="lnk">${esc(o.clear||t('dtClr'))}</button>`:''}<span></span><button type="button" data-k="x">${esc(t('cancel'))}</button><button type="button" data-k="save" class="pri">${esc(t('save'))}</button></div>`;
     place()};
-  const place=()=>{const r=anchor.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;let x=state.lang==='ar'?r.right-W:r.left,y=r.bottom+6;if(y+H>innerHeight-8)y=Math.max(8,r.top-H-6);x=Math.max(8,Math.min(x,innerWidth-W-8));pop.style.left=x+'px';pop.style.top=y+'px'};
+  const place=()=>{const r=anchor.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight,dp=anchor.closest('#detail')?.getBoundingClientRect(),rtl=document.documentElement.dir==='rtl';let x,y;
+    if(dp&&(rtl?innerWidth-dp.right:dp.left)>W+16){x=rtl?dp.right+10:dp.left-W-10;y=Math.min(Math.max(8,r.top+r.height/2-110),innerHeight-H-8)}
+    else{x=rtl?r.right-W:r.left;y=r.bottom+6;if(y+H>innerHeight-8)y=Math.max(8,r.top-H-6)}
+    x=Math.max(8,Math.min(x,innerWidth-W-8));pop.style.left=x+'px';pop.style.top=Math.max(8,y)+'px'};
   const readT=()=>{let h=parseInt($('#dtH')?.value,10),m=parseInt($('#dtM')?.value,10);if(!(h>=1&&h<=12))h=d.getHours()%12||12;if(!(m>=0&&m<=59))m=d.getMinutes();const pm=d.getHours()>=12;d.setHours((h%12)+(pm?12:0),m,0,0)};
   pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;readT();
     if(b.dataset.day){d.setFullYear(vm.getFullYear(),vm.getMonth(),+b.dataset.day)}
@@ -1233,10 +1242,10 @@ function openDT(anchor,val,onSave,o={}){if($('#dtp')){const same=$('#dtp').datas
     else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&(e.target.id==='dtH'||e.target.id==='dtM')){e.preventDefault();pop.querySelector(`[data-k="${e.target.id==='dtH'?'h':'m'}${e.key==='ArrowUp'?'+':'-'}"]`)?.click();$('#'+e.target.id)?.focus();$('#'+e.target.id)?.select()}});
   pop.addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
   pop.addEventListener('change',e=>{if(e.target.tagName==='INPUT'){readT();paint()}});
-  paint();setTimeout(()=>document.addEventListener('pointerdown',dtOut,true),0);pop.querySelector('[data-k=save]').focus()}
+  anchor.closest('.fld')?.classList.add('fact');paint();setTimeout(()=>document.addEventListener('pointerdown',dtOut,true),0);pop.querySelector('[data-k=save]').focus()}
 function askRemind(x,v){const btn=$('#detail [data-a=remPick]');if(!btn)return;closeDT();
   const pop=document.createElement('div');pop.id='dtp';pop.className='dtp dtask';pop.dataset.for='ask';pop.setAttribute('role','alertdialog');document.body.appendChild(pop);
-  pop.innerHTML=`<div class="aq">${ic('bell')}<div><b>${esc(t('askRemT'))}</b><p>${esc(t('askRemB',{d:fmtDT(v)}))}</p></div></div><div class="dtf"><span></span><button type="button" data-k="no">${esc(t('askRemNo'))}</button><button type="button" data-k="yes" class="pri">${esc(t('askRemYes'))}</button></div>`;
+  btn.closest('.fld')?.classList.add('fact');pop.innerHTML=`<div class="aq">${ic('bell')}<div><b>${esc(t('askRemT'))}</b><p>${esc(t('askRemB',{d:fmtDT(v)}))}</p></div></div><div class="dtf"><span></span><button type="button" data-k="no">${esc(t('askRemNo'))}</button><button type="button" data-k="yes" class="pri">${esc(t('askRemYes'))}</button></div>`;
   const r=btn.getBoundingClientRect(),W=pop.offsetWidth,H=pop.offsetHeight;let px=state.lang==='ar'?r.right-W:r.left,py=r.bottom+6;if(py+H>innerHeight-8)py=Math.max(8,r.top-H-6);pop.style.left=Math.max(8,Math.min(px,innerWidth-W-8))+'px';pop.style.top=py+'px';
   pop.addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;closeDT();if(k!=='yes')return;
     x.remind=v;x.reminded=false;askNotify();save();renderAll();
@@ -1524,7 +1533,7 @@ function settingsHTML(){
   <h2>${esc(t('acct'))}</h2><div class="btns"><button class="btn" id="acctOpen">${esc(auth?uname():t('aIn'))}</button></div>
   <h2>${esc(t('tour'))}</h2><div class="btns"><button class="btn" id="tourBtn">${esc(t('tourShow'))}</button></div>
   <h2>${esc(t('backup'))}</h2><div class="btns"><button class="btn" id="exp">${esc(t('export'))}</button><button class="btn" id="impb">${esc(t('import'))}</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.6</span></div>`;
+  <div class="foot"><a href="privacy.html">${esc(t('privacy'))}</a> · Tivodoro <span class="dig">1.16.7</span></div>`;
 }
 function bindSettings(){
   $('#acctOpen')?.addEventListener('click',()=>openAcct());
